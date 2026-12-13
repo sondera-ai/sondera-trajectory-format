@@ -1,0 +1,39 @@
+[package]
+name = "sondera-policy-logic-zetesis"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "Apache-2.0"
+description = "The zetesis answer-set solver as a sondera-policy-logic backend, CPU only"
+repository = "https://github.com/sondera-ai/sondera-trajectory-format"
+
+# zetesis is git-only (publish = false) and pinned to the commit tagged
+# v0.8.0. The exception and its risk are recorded in deny.toml.
+[dependencies]
+sondera-policy-logic = { workspace = true }
+zetesis-algebra = { git = "https://github.com/GregoryGelfond/zetesis", rev = "50a32b6a98a4679fb799d4069438a6c01940820c" }
+zetesis-core = { git = "https://github.com/GregoryGelfond/zetesis", rev = "50a32b6a98a4679fb799d4069438a6c01940820c" }
+zetesis-solve = { git = "https://github.com/GregoryGelfond/zetesis", rev = "50a32b6a98a4679fb799d4069438a6c01940820c", default-features = false }
+zetesis-stable = { git = "https://github.com/GregoryGelfond/zetesis", rev = "50a32b6a98a4679fb799d4069438a6c01940820c" }
+zetesis-themelios = { git = "https://github.com/GregoryGelfond/zetesis", rev = "50a32b6a98a4679fb799d4069438a6c01940820c" }
+
+# What the engine costs over program shapes; see
+# benches/asp_engine/README.md.
+[[bench]]
+name = "asp_engine"
+path = "benches/asp_engine/main.rs"
+harness = false
+
+[dev-dependencies]
+criterion = { workspace = true }
+jiff = { workspace = true }
+serde_json = { workspace = true }
+sondera-policy-logic = { workspace = true, features = ["test-fixtures"] }
+sondera-trajectory-record = { workspace = true }
+sondera-trajectory-transcript = { workspace = true }
+tempfile = { workspace = true }
+# The `zetesis` command line as a library, to replay bundles as the CLI does.
+zetesis-cli = { git = "https://github.com/GregoryGelfond/zetesis", rev = "50a32b6a98a4679fb799d4069438a6c01940820c", default-features = false }
+
+[lints]
+workspace = true

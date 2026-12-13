@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" href="data:," />
+		<title>STF Viewer</title>
+		<!-- Dark-first: apply the reader's saved theme before first paint. -->
+		<script nonce="%sveltekit.nonce%">
+			try {
+				const theme = localStorage.getItem('stf-viewer.theme');
+				if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+			} catch {}
+		</script>
+		%sveltekit.head%
+	</head>
+	<body data-sveltekit-preload-data="hover" class="bg-canvas text-foreground antialiased">
+		<div style="display: contents">%sveltekit.body%</div>
+	</body>
+</html>

@@ -1,0 +1,27 @@
+[package]
+name = "sondera-policy-logic"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "Apache-2.0"
+description = "Logic policy programs (stratified Datalog and answer set programming): the backend contract, queries, and the verdict under uncertain facts"
+repository = "https://github.com/sondera-ai/sondera-trajectory-format"
+
+[features]
+# Exposes the enrichment test fixtures (events built by hand) to other crates'
+# tests without shipping them in production builds.
+test-fixtures = []
+
+[dependencies]
+regex = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sondera-shell-effect = { workspace = true }
+sondera-trajectory-formats = { workspace = true }
+sondera-trajectory-record = { workspace = true }
+sondera-trajectory-scrub = { workspace = true }
+sondera-trajectory-transcript = { workspace = true }
+thiserror = { workspace = true }
+
+[lints]
+workspace = true

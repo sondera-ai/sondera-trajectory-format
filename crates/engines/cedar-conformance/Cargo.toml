@@ -1,0 +1,14 @@
+[package]
+name = "sondera-policy-cedar-conformance"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+description = "The outcomes a Cedar policy engine must return for the shared conformance cases"
+repository = "https://github.com/sondera-ai/sondera-trajectory-format"
+
+[dependencies]
+sondera-policy-engine-core = { workspace = true }
+sondera-trajectory-record = { workspace = true }
+
+[lints]
+workspace = true

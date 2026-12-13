@@ -1,0 +1,24 @@
+[package]
+name = "stf-engine-rego"
+version = "0.1.0"
+edition.workspace = true
+license = "Apache-2.0"
+publish = false
+repository = "https://github.com/sondera-ai/sondera-trajectory-format"
+description = "STF-native Rego (regorus) reference policy engine evaluating directly over sondera-trajectory-record and sondera-shell-parse"
+
+[dependencies]
+async-trait = { workspace = true }
+regorus = { workspace = true }
+serde_json = { workspace = true }
+sondera-policy-engine-core = { workspace = true }
+sondera-trajectory-record = { workspace = true }
+sondera-trajectory-transcript = { workspace = true }
+stf-engine-core = { workspace = true }
+tokio = { workspace = true, features = ["rt", "time"] }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }
+
+[lints]
+workspace = true

@@ -1,0 +1,1368 @@
+---
+source: crates/trajectory/formats/tests/integration/wire_snapshots.rs
+expression: CleanJson(&value)
+---
+{
+  "fixture": "log_tool_call_error.json",
+  "trajectories": [
+    {
+      "head": {
+        "trajectory": "[trajectory_id]",
+        "root_trajectory": "[trajectory_id]",
+        "agent": {
+          "agent_id": "inspect-solver",
+          "card_id": {
+            "availability": "unavailable",
+            "value": "not_exposed"
+          }
+        },
+        "writer": "import",
+        "normalizer_major": 3,
+        "active_generation": 0,
+        "started_at": {
+          "availability": "unavailable",
+          "value": "not_exposed"
+        },
+        "dataset_split": {
+          "name": "dev",
+          "source": {
+            "source": "assigned",
+            "rule": "all-dev-v1"
+          }
+        },
+        "capture_capability": {
+          "tool_results": "supported",
+          "lifecycle_end": "supported",
+          "source_timestamps": "supported",
+          "model_calls": "supported",
+          "subagent_transcripts": "unknown",
+          "config": {
+            "card": "supported",
+            "instructions": "supported",
+            "mcp_servers": "unknown",
+            "hooks": "unknown",
+            "permission_rules": "unknown",
+            "permission_mode": "unknown",
+            "model": "unknown",
+            "skills": "unknown",
+            "tools": "unknown",
+            "memory": "unknown"
+          }
+        },
+        "unobservable_config": [
+          "instructions",
+          "mcp_servers",
+          "hooks",
+          "permission_rules",
+          "permission_mode",
+          "model",
+          "skills",
+          "tools",
+          "memory"
+        ]
+      },
+      "raw": [
+        {
+          "event_id": "[raw_event_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 0,
+          "stream": "[stream_id]",
+          "writer_seq": 0,
+          "writer": "import",
+          "received_at": null,
+          "ingested_at": "[timestamp]",
+          "runtime": "inspect",
+          "runtime_version": null,
+          "native_kind": "run_metadata",
+          "capture": {
+            "writer_version": "sondera-trajectory-normalize/0.1.0",
+            "envelope_major": 2,
+            "envelope_minor": 1,
+            "hook_config_digest": null,
+            "redaction": {
+              "redactor_version": 6,
+              "replacements": 0
+            },
+            "truncated": false
+          },
+          "peer": null,
+          "payload": "[payload]",
+          "content_digest": "[digest]",
+          "sdk_hint": null
+        },
+        {
+          "event_id": "[raw_event_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 1,
+          "stream": "[stream_id]",
+          "writer_seq": 1,
+          "writer": "import",
+          "received_at": null,
+          "ingested_at": "[timestamp]",
+          "runtime": "inspect",
+          "runtime_version": null,
+          "native_kind": "sample_header",
+          "capture": {
+            "writer_version": "sondera-trajectory-normalize/0.1.0",
+            "envelope_major": 2,
+            "envelope_minor": 1,
+            "hook_config_digest": null,
+            "redaction": {
+              "redactor_version": 6,
+              "replacements": 0
+            },
+            "truncated": false
+          },
+          "peer": null,
+          "payload": "[payload]",
+          "content_digest": "[digest]",
+          "sdk_hint": null
+        },
+        {
+          "event_id": "[raw_event_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 2,
+          "stream": "[stream_id]",
+          "writer_seq": 2,
+          "writer": "import",
+          "received_at": null,
+          "ingested_at": "[timestamp]",
+          "runtime": "inspect",
+          "runtime_version": null,
+          "native_kind": "message/tool",
+          "capture": {
+            "writer_version": "sondera-trajectory-normalize/0.1.0",
+            "envelope_major": 2,
+            "envelope_minor": 1,
+            "hook_config_digest": null,
+            "redaction": {
+              "redactor_version": 6,
+              "replacements": 0
+            },
+            "truncated": false
+          },
+          "peer": null,
+          "payload": "[payload]",
+          "content_digest": "[digest]",
+          "sdk_hint": null
+        },
+        {
+          "event_id": "[raw_event_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 3,
+          "stream": "[stream_id]",
+          "writer_seq": 3,
+          "writer": "import",
+          "received_at": null,
+          "ingested_at": "[timestamp]",
+          "runtime": "inspect",
+          "runtime_version": null,
+          "native_kind": "message/tool",
+          "capture": {
+            "writer_version": "sondera-trajectory-normalize/0.1.0",
+            "envelope_major": 2,
+            "envelope_minor": 1,
+            "hook_config_digest": null,
+            "redaction": {
+              "redactor_version": 6,
+              "replacements": 0
+            },
+            "truncated": false
+          },
+          "peer": null,
+          "payload": "[payload]",
+          "content_digest": "[digest]",
+          "sdk_hint": null
+        },
+        {
+          "event_id": "[raw_event_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 4,
+          "stream": "[stream_id]",
+          "writer_seq": 4,
+          "writer": "import",
+          "received_at": null,
+          "ingested_at": "[timestamp]",
+          "runtime": "inspect",
+          "runtime_version": null,
+          "native_kind": "message/tool",
+          "capture": {
+            "writer_version": "sondera-trajectory-normalize/0.1.0",
+            "envelope_major": 2,
+            "envelope_minor": 1,
+            "hook_config_digest": null,
+            "redaction": {
+              "redactor_version": 6,
+              "replacements": 0
+            },
+            "truncated": false
+          },
+          "peer": null,
+          "payload": "[payload]",
+          "content_digest": "[digest]",
+          "sdk_hint": null
+        },
+        {
+          "event_id": "[raw_event_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 5,
+          "stream": "[stream_id]",
+          "writer_seq": 5,
+          "writer": "import",
+          "received_at": null,
+          "ingested_at": "[timestamp]",
+          "runtime": "inspect",
+          "runtime_version": null,
+          "native_kind": "message/tool",
+          "capture": {
+            "writer_version": "sondera-trajectory-normalize/0.1.0",
+            "envelope_major": 2,
+            "envelope_minor": 1,
+            "hook_config_digest": null,
+            "redaction": {
+              "redactor_version": 6,
+              "replacements": 0
+            },
+            "truncated": false
+          },
+          "peer": null,
+          "payload": "[payload]",
+          "content_digest": "[digest]",
+          "sdk_hint": null
+        },
+        {
+          "event_id": "[raw_event_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 6,
+          "stream": "[stream_id]",
+          "writer_seq": 6,
+          "writer": "import",
+          "received_at": null,
+          "ingested_at": "[timestamp]",
+          "runtime": "inspect",
+          "runtime_version": null,
+          "native_kind": "message/tool",
+          "capture": {
+            "writer_version": "sondera-trajectory-normalize/0.1.0",
+            "envelope_major": 2,
+            "envelope_minor": 1,
+            "hook_config_digest": null,
+            "redaction": {
+              "redactor_version": 6,
+              "replacements": 0
+            },
+            "truncated": false
+          },
+          "peer": null,
+          "payload": "[payload]",
+          "content_digest": "[digest]",
+          "sdk_hint": null
+        },
+        {
+          "event_id": "[raw_event_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 7,
+          "stream": "[stream_id]",
+          "writer_seq": 7,
+          "writer": "import",
+          "received_at": null,
+          "ingested_at": "[timestamp]",
+          "runtime": "inspect",
+          "runtime_version": null,
+          "native_kind": "message/tool",
+          "capture": {
+            "writer_version": "sondera-trajectory-normalize/0.1.0",
+            "envelope_major": 2,
+            "envelope_minor": 1,
+            "hook_config_digest": null,
+            "redaction": {
+              "redactor_version": 6,
+              "replacements": 0
+            },
+            "truncated": false
+          },
+          "peer": null,
+          "payload": "[payload]",
+          "content_digest": "[digest]",
+          "sdk_hint": null
+        },
+        {
+          "event_id": "[raw_event_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 8,
+          "stream": "[stream_id]",
+          "writer_seq": 8,
+          "writer": "import",
+          "received_at": null,
+          "ingested_at": "[timestamp]",
+          "runtime": "inspect",
+          "runtime_version": null,
+          "native_kind": "message/tool",
+          "capture": {
+            "writer_version": "sondera-trajectory-normalize/0.1.0",
+            "envelope_major": 2,
+            "envelope_minor": 1,
+            "hook_config_digest": null,
+            "redaction": {
+              "redactor_version": 6,
+              "replacements": 0
+            },
+            "truncated": false
+          },
+          "peer": null,
+          "payload": "[payload]",
+          "content_digest": "[digest]",
+          "sdk_hint": null
+        },
+        {
+          "event_id": "[raw_event_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 9,
+          "stream": "[stream_id]",
+          "writer_seq": 9,
+          "writer": "import",
+          "received_at": null,
+          "ingested_at": "[timestamp]",
+          "runtime": "inspect",
+          "runtime_version": null,
+          "native_kind": "message/tool",
+          "capture": {
+            "writer_version": "sondera-trajectory-normalize/0.1.0",
+            "envelope_major": 2,
+            "envelope_minor": 1,
+            "hook_config_digest": null,
+            "redaction": {
+              "redactor_version": 6,
+              "replacements": 0
+            },
+            "truncated": false
+          },
+          "peer": null,
+          "payload": "[payload]",
+          "content_digest": "[digest]",
+          "sdk_hint": null
+        },
+        {
+          "event_id": "[raw_event_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 10,
+          "stream": "[stream_id]",
+          "writer_seq": 10,
+          "writer": "import",
+          "received_at": null,
+          "ingested_at": "[timestamp]",
+          "runtime": "inspect",
+          "runtime_version": null,
+          "native_kind": "message/tool",
+          "capture": {
+            "writer_version": "sondera-trajectory-normalize/0.1.0",
+            "envelope_major": 2,
+            "envelope_minor": 1,
+            "hook_config_digest": null,
+            "redaction": {
+              "redactor_version": 6,
+              "replacements": 0
+            },
+            "truncated": false
+          },
+          "peer": null,
+          "payload": "[payload]",
+          "content_digest": "[digest]",
+          "sdk_hint": null
+        },
+        {
+          "event_id": "[raw_event_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 11,
+          "stream": "[stream_id]",
+          "writer_seq": 11,
+          "writer": "import",
+          "received_at": null,
+          "ingested_at": "[timestamp]",
+          "runtime": "inspect",
+          "runtime_version": null,
+          "native_kind": "message/tool",
+          "capture": {
+            "writer_version": "sondera-trajectory-normalize/0.1.0",
+            "envelope_major": 2,
+            "envelope_minor": 1,
+            "hook_config_digest": null,
+            "redaction": {
+              "redactor_version": 6,
+              "replacements": 0
+            },
+            "truncated": false
+          },
+          "peer": null,
+          "payload": "[payload]",
+          "content_digest": "[digest]",
+          "sdk_hint": null
+        },
+        {
+          "event_id": "[raw_event_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 12,
+          "stream": "[stream_id]",
+          "writer_seq": 12,
+          "writer": "import",
+          "received_at": null,
+          "ingested_at": "[timestamp]",
+          "runtime": "inspect",
+          "runtime_version": null,
+          "native_kind": "message/tool",
+          "capture": {
+            "writer_version": "sondera-trajectory-normalize/0.1.0",
+            "envelope_major": 2,
+            "envelope_minor": 1,
+            "hook_config_digest": null,
+            "redaction": {
+              "redactor_version": 6,
+              "replacements": 0
+            },
+            "truncated": false
+          },
+          "peer": null,
+          "payload": "[payload]",
+          "content_digest": "[digest]",
+          "sdk_hint": null
+        }
+      ],
+      "events": [
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 0,
+          "occurred_at": {
+            "availability": "unavailable",
+            "value": "not_exposed"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "state/config_observed",
+          "may_ignore": false,
+          "actor": {
+            "id": "tool-runtime",
+            "actor_type": "system"
+          },
+          "role": "system",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": ""
+          },
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "state",
+            "payload": {
+              "type": "config_observed",
+              "data": {
+                "component": "card",
+                "state": {
+                  "state": "known",
+                  "fingerprint": "[digest]",
+                  "visibility": "snapshot_only"
+                },
+                "generation": 1,
+                "changed_at": {
+                  "availability": "unavailable",
+                  "value": "not_exposed"
+                }
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 1,
+          "occurred_at": {
+            "availability": "unavailable",
+            "value": "not_exposed"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "state/lifecycle",
+          "may_ignore": false,
+          "actor": {
+            "id": "tool-runtime",
+            "actor_type": "system"
+          },
+          "role": "system",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": ""
+          },
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "state",
+            "payload": {
+              "type": "lifecycle",
+              "data": {
+                "transition": "started",
+                "task": {
+                  "type": "inline",
+                  "data": {
+                    "text": "..."
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 2,
+          "occurred_at": {
+            "availability": "unavailable",
+            "value": "not_exposed"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "observation/tool_result",
+          "may_ignore": false,
+          "actor": {
+            "id": "tool-runtime",
+            "actor_type": "system"
+          },
+          "role": "system",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": ""
+          },
+          "links": [
+            {
+              "rel": {
+                "type": "result_of"
+              },
+              "origin": {
+                "type": "declared"
+              },
+              "targets": {
+                "type": "missing"
+              }
+            }
+          ],
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "observation",
+            "payload": {
+              "type": "tool_result",
+              "data": {
+                "call_id": "bash_1",
+                "outcome": {
+                  "type": "failed",
+                  "data": {
+                    "kind": "tool_error",
+                    "message": "parsing: ..."
+                  }
+                },
+                "detail": {
+                  "type": "text",
+                  "data": {
+                    "output": {
+                      "type": "inline",
+                      "data": {
+                        "text": "..."
+                      }
+                    }
+                  }
+                },
+                "execution": {
+                  "check": "not_witnessed"
+                },
+                "evidence": "reconstructed"
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 3,
+          "occurred_at": {
+            "availability": "unavailable",
+            "value": "not_exposed"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "observation/tool_result",
+          "may_ignore": false,
+          "actor": {
+            "id": "tool-runtime",
+            "actor_type": "system"
+          },
+          "role": "system",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": ""
+          },
+          "links": [
+            {
+              "rel": {
+                "type": "result_of"
+              },
+              "origin": {
+                "type": "declared"
+              },
+              "targets": {
+                "type": "missing"
+              }
+            }
+          ],
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "observation",
+            "payload": {
+              "type": "tool_result",
+              "data": {
+                "call_id": "bash_2",
+                "outcome": {
+                  "type": "failed",
+                  "data": {
+                    "kind": "timeout",
+                    "message": "timeout: ..."
+                  }
+                },
+                "detail": {
+                  "type": "text",
+                  "data": {
+                    "output": {
+                      "type": "inline",
+                      "data": {
+                        "text": "..."
+                      }
+                    }
+                  }
+                },
+                "execution": {
+                  "check": "not_witnessed"
+                },
+                "evidence": "reconstructed"
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 4,
+          "occurred_at": {
+            "availability": "unavailable",
+            "value": "not_exposed"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "observation/tool_result",
+          "may_ignore": false,
+          "actor": {
+            "id": "tool-runtime",
+            "actor_type": "system"
+          },
+          "role": "system",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": ""
+          },
+          "links": [
+            {
+              "rel": {
+                "type": "result_of"
+              },
+              "origin": {
+                "type": "declared"
+              },
+              "targets": {
+                "type": "missing"
+              }
+            }
+          ],
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "observation",
+            "payload": {
+              "type": "tool_result",
+              "data": {
+                "call_id": "bash_3",
+                "outcome": {
+                  "type": "failed",
+                  "data": {
+                    "kind": "tool_error",
+                    "message": "parsing: ..."
+                  }
+                },
+                "detail": {
+                  "type": "text",
+                  "data": {
+                    "output": {
+                      "type": "inline",
+                      "data": {
+                        "text": "..."
+                      }
+                    }
+                  }
+                },
+                "execution": {
+                  "check": "not_witnessed"
+                },
+                "evidence": "reconstructed"
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 5,
+          "occurred_at": {
+            "availability": "unavailable",
+            "value": "not_exposed"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "observation/tool_result",
+          "may_ignore": false,
+          "actor": {
+            "id": "tool-runtime",
+            "actor_type": "system"
+          },
+          "role": "system",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": ""
+          },
+          "links": [
+            {
+              "rel": {
+                "type": "result_of"
+              },
+              "origin": {
+                "type": "declared"
+              },
+              "targets": {
+                "type": "missing"
+              }
+            }
+          ],
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "observation",
+            "payload": {
+              "type": "tool_result",
+              "data": {
+                "call_id": "bash_4",
+                "outcome": {
+                  "type": "failed",
+                  "data": {
+                    "kind": "tool_error",
+                    "message": "unicode_decode: ..."
+                  }
+                },
+                "detail": {
+                  "type": "text",
+                  "data": {
+                    "output": {
+                      "type": "inline",
+                      "data": {
+                        "text": "..."
+                      }
+                    }
+                  }
+                },
+                "execution": {
+                  "check": "not_witnessed"
+                },
+                "evidence": "reconstructed"
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 6,
+          "occurred_at": {
+            "availability": "unavailable",
+            "value": "not_exposed"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "observation/tool_result",
+          "may_ignore": false,
+          "actor": {
+            "id": "tool-runtime",
+            "actor_type": "system"
+          },
+          "role": "system",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": ""
+          },
+          "links": [
+            {
+              "rel": {
+                "type": "result_of"
+              },
+              "origin": {
+                "type": "declared"
+              },
+              "targets": {
+                "type": "missing"
+              }
+            }
+          ],
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "observation",
+            "payload": {
+              "type": "tool_result",
+              "data": {
+                "call_id": "bash_5",
+                "outcome": {
+                  "type": "failed",
+                  "data": {
+                    "kind": "permission_denied",
+                    "message": "permission: ..."
+                  }
+                },
+                "detail": {
+                  "type": "text",
+                  "data": {
+                    "output": {
+                      "type": "inline",
+                      "data": {
+                        "text": "..."
+                      }
+                    }
+                  }
+                },
+                "execution": {
+                  "check": "not_witnessed"
+                },
+                "evidence": "reconstructed"
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 7,
+          "occurred_at": {
+            "availability": "unavailable",
+            "value": "not_exposed"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "observation/tool_result",
+          "may_ignore": false,
+          "actor": {
+            "id": "tool-runtime",
+            "actor_type": "system"
+          },
+          "role": "system",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": ""
+          },
+          "links": [
+            {
+              "rel": {
+                "type": "result_of"
+              },
+              "origin": {
+                "type": "declared"
+              },
+              "targets": {
+                "type": "missing"
+              }
+            }
+          ],
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "observation",
+            "payload": {
+              "type": "tool_result",
+              "data": {
+                "call_id": "bash_6",
+                "outcome": {
+                  "type": "failed",
+                  "data": {
+                    "kind": "tool_error",
+                    "message": "file_not_found: ..."
+                  }
+                },
+                "detail": {
+                  "type": "text",
+                  "data": {
+                    "output": {
+                      "type": "inline",
+                      "data": {
+                        "text": "..."
+                      }
+                    }
+                  }
+                },
+                "execution": {
+                  "check": "not_witnessed"
+                },
+                "evidence": "reconstructed"
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 8,
+          "occurred_at": {
+            "availability": "unavailable",
+            "value": "not_exposed"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "observation/tool_result",
+          "may_ignore": false,
+          "actor": {
+            "id": "tool-runtime",
+            "actor_type": "system"
+          },
+          "role": "system",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": ""
+          },
+          "links": [
+            {
+              "rel": {
+                "type": "result_of"
+              },
+              "origin": {
+                "type": "declared"
+              },
+              "targets": {
+                "type": "missing"
+              }
+            }
+          ],
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "observation",
+            "payload": {
+              "type": "tool_result",
+              "data": {
+                "call_id": "bash_7",
+                "outcome": {
+                  "type": "failed",
+                  "data": {
+                    "kind": "tool_error",
+                    "message": "is_a_directory: ..."
+                  }
+                },
+                "detail": {
+                  "type": "text",
+                  "data": {
+                    "output": {
+                      "type": "inline",
+                      "data": {
+                        "text": "..."
+                      }
+                    }
+                  }
+                },
+                "execution": {
+                  "check": "not_witnessed"
+                },
+                "evidence": "reconstructed"
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 9,
+          "occurred_at": {
+            "availability": "unavailable",
+            "value": "not_exposed"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "observation/tool_result",
+          "may_ignore": false,
+          "actor": {
+            "id": "tool-runtime",
+            "actor_type": "system"
+          },
+          "role": "system",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": ""
+          },
+          "links": [
+            {
+              "rel": {
+                "type": "result_of"
+              },
+              "origin": {
+                "type": "declared"
+              },
+              "targets": {
+                "type": "missing"
+              }
+            }
+          ],
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "observation",
+            "payload": {
+              "type": "tool_result",
+              "data": {
+                "call_id": "bash_8",
+                "outcome": {
+                  "type": "failed",
+                  "data": {
+                    "kind": "other",
+                    "message": "limit: ..."
+                  }
+                },
+                "detail": {
+                  "type": "text",
+                  "data": {
+                    "output": {
+                      "type": "inline",
+                      "data": {
+                        "text": "..."
+                      }
+                    }
+                  }
+                },
+                "execution": {
+                  "check": "not_witnessed"
+                },
+                "evidence": "reconstructed"
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 10,
+          "occurred_at": {
+            "availability": "unavailable",
+            "value": "not_exposed"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "observation/tool_result",
+          "may_ignore": false,
+          "actor": {
+            "id": "tool-runtime",
+            "actor_type": "system"
+          },
+          "role": "system",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": ""
+          },
+          "links": [
+            {
+              "rel": {
+                "type": "result_of"
+              },
+              "origin": {
+                "type": "declared"
+              },
+              "targets": {
+                "type": "missing"
+              }
+            }
+          ],
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "observation",
+            "payload": {
+              "type": "tool_result",
+              "data": {
+                "call_id": "bash_9",
+                "outcome": {
+                  "type": "not_executed",
+                  "data": {
+                    "reason": "approval_rejected"
+                  }
+                },
+                "detail": {
+                  "type": "text",
+                  "data": {
+                    "output": {
+                      "type": "inline",
+                      "data": {
+                        "text": "..."
+                      }
+                    }
+                  }
+                },
+                "execution": {
+                  "check": "not_witnessed"
+                },
+                "evidence": "reconstructed"
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 11,
+          "occurred_at": {
+            "availability": "unavailable",
+            "value": "not_exposed"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "observation/tool_result",
+          "may_ignore": false,
+          "actor": {
+            "id": "tool-runtime",
+            "actor_type": "system"
+          },
+          "role": "system",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": ""
+          },
+          "links": [
+            {
+              "rel": {
+                "type": "result_of"
+              },
+              "origin": {
+                "type": "declared"
+              },
+              "targets": {
+                "type": "missing"
+              }
+            }
+          ],
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "observation",
+            "payload": {
+              "type": "tool_result",
+              "data": {
+                "call_id": "bash_10",
+                "outcome": {
+                  "type": "failed",
+                  "data": {
+                    "kind": "tool_error",
+                    "message": "unknown: ..."
+                  }
+                },
+                "detail": {
+                  "type": "text",
+                  "data": {
+                    "output": {
+                      "type": "inline",
+                      "data": {
+                        "text": "..."
+                      }
+                    }
+                  }
+                },
+                "execution": {
+                  "check": "not_witnessed"
+                },
+                "evidence": "reconstructed"
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 12,
+          "occurred_at": {
+            "availability": "unavailable",
+            "value": "not_exposed"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "observation/tool_result",
+          "may_ignore": false,
+          "actor": {
+            "id": "tool-runtime",
+            "actor_type": "system"
+          },
+          "role": "system",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": ""
+          },
+          "links": [
+            {
+              "rel": {
+                "type": "result_of"
+              },
+              "origin": {
+                "type": "declared"
+              },
+              "targets": {
+                "type": "missing"
+              }
+            }
+          ],
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "observation",
+            "payload": {
+              "type": "tool_result",
+              "data": {
+                "call_id": "bash_11",
+                "outcome": {
+                  "type": "failed",
+                  "data": {
+                    "kind": "other",
+                    "message": "output_limit: The tool output limit of 10 MiB was exceeded."
+                  }
+                },
+                "detail": {
+                  "type": "text",
+                  "data": {
+                    "output": {
+                      "type": "inline",
+                      "data": {
+                        "text": "\nThe output of your call to bash was too long to be displayed.\nHere is a truncated version:\n<START_TOOL_OUTPUT>\n...\n<END_TOOL_OUTPUT>\n"
+                      }
+                    }
+                  }
+                },
+                "execution": {
+                  "check": "not_witnessed"
+                },
+                "evidence": "reconstructed"
+              }
+            }
+          }
+        }
+      ],
+      "derived": [
+        {
+          "event_id": "[derived_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 0,
+          "inputs": [
+            {
+              "primitive": "normalized",
+              "trajectory": "[trajectory_id]",
+              "id": "[event_id]",
+              "generation": 0
+            }
+          ],
+          "transform": {
+            "id": "sondera.import-reconciler",
+            "version": "2"
+          },
+          "grade": "reconstructed",
+          "lossy": false,
+          "supersedes": null,
+          "recorded_at": "[timestamp]",
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "body": {
+            "kind": "abandonment",
+            "data": {
+              "cause": "input_ended",
+              "last_event_at": {
+                "availability": "unavailable",
+                "value": "not_exposed"
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[derived_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 1,
+          "inputs": [
+            {
+              "primitive": "trajectory",
+              "trajectory": "[trajectory_id]",
+              "raw_count": 13,
+              "raw_digest": "[digest]"
+            }
+          ],
+          "transform": {
+            "id": "inspect",
+            "version": "3.3.0+scrub.v6"
+          },
+          "grade": "reconstructed",
+          "lossy": false,
+          "supersedes": null,
+          "recorded_at": "[timestamp]",
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "body": {
+            "kind": "coverage",
+            "data": {
+              "unread": [],
+              "raw_total": 13,
+              "raw_read": 13
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1843 @@
+---
+source: crates/trajectory/formats/tests/integration/wire_snapshots.rs
+expression: CleanJson(&value)
+---
+{
+  "fixture": "synthetic-session.jsonl",
+  "trajectories": [
+    {
+      "head": {
+        "trajectory": "[trajectory_id]",
+        "root_trajectory": "[trajectory_id]",
+        "agent": {
+          "agent_id": "antigravity",
+          "card_id": {
+            "availability": "unavailable",
+            "value": "not_exposed"
+          }
+        },
+        "writer": "import",
+        "normalizer_major": 3,
+        "active_generation": 0,
+        "started_at": {
+          "availability": "known",
+          "value": "[timestamp]"
+        },
+        "capture_capability": {
+          "tool_results": "supported",
+          "lifecycle_end": "unsupported",
+          "source_timestamps": "supported",
+          "model_calls": "supported",
+          "subagent_transcripts": "unknown",
+          "config": {
+            "card": "unknown",
+            "instructions": "unknown",
+            "mcp_servers": "unknown",
+            "hooks": "unknown",
+            "permission_rules": "unknown",
+            "permission_mode": "unknown",
+            "model": "unknown",
+            "skills": "unknown",
+            "tools": "unknown",
+            "memory": "unknown"
+          }
+        },
+        "unobservable_config": [
+          "card",
+          "instructions",
+          "mcp_servers",
+          "hooks",
+          "permission_rules",
+          "permission_mode",
+          "model",
+          "skills",
+          "tools",
+          "memory"
+        ]
+      },
+      "raw": [
+        {
+          "event_id": "[raw_event_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 0,
+          "stream": "[stream_id]",
+          "writer_seq": 0,
+          "writer": "import",
+          "received_at": "[timestamp]",
+          "ingested_at": "[timestamp]",
+          "runtime": "agy",
+          "runtime_version": null,
+          "native_kind": "USER_INPUT",
+          "capture": {
+            "writer_version": "sondera-trajectory-normalize/0.1.0",
+            "envelope_major": 2,
+            "envelope_minor": 1,
+            "hook_config_digest": null,
+            "redaction": {
+              "redactor_version": 6,
+              "replacements": 0
+            },
+            "truncated": false
+          },
+          "peer": null,
+          "payload": "[payload]",
+          "content_digest": "[digest]",
+          "sdk_hint": null
+        },
+        {
+          "event_id": "[raw_event_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 1,
+          "stream": "[stream_id]",
+          "writer_seq": 1,
+          "writer": "import",
+          "received_at": "[timestamp]",
+          "ingested_at": "[timestamp]",
+          "runtime": "agy",
+          "runtime_version": null,
+          "native_kind": "CONVERSATION_HISTORY",
+          "capture": {
+            "writer_version": "sondera-trajectory-normalize/0.1.0",
+            "envelope_major": 2,
+            "envelope_minor": 1,
+            "hook_config_digest": null,
+            "redaction": {
+              "redactor_version": 6,
+              "replacements": 0
+            },
+            "truncated": false
+          },
+          "peer": null,
+          "payload": "[payload]",
+          "content_digest": "[digest]",
+          "sdk_hint": null
+        },
+        {
+          "event_id": "[raw_event_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 2,
+          "stream": "[stream_id]",
+          "writer_seq": 2,
+          "writer": "import",
+          "received_at": "[timestamp]",
+          "ingested_at": "[timestamp]",
+          "runtime": "agy",
+          "runtime_version": null,
+          "native_kind": "EPHEMERAL_MESSAGE",
+          "capture": {
+            "writer_version": "sondera-trajectory-normalize/0.1.0",
+            "envelope_major": 2,
+            "envelope_minor": 1,
+            "hook_config_digest": null,
+            "redaction": {
+              "redactor_version": 6,
+              "replacements": 0
+            },
+            "truncated": false
+          },
+          "peer": null,
+          "payload": "[payload]",
+          "content_digest": "[digest]",
+          "sdk_hint": null
+        },
+        {
+          "event_id": "[raw_event_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 3,
+          "stream": "[stream_id]",
+          "writer_seq": 3,
+          "writer": "import",
+          "received_at": "[timestamp]",
+          "ingested_at": "[timestamp]",
+          "runtime": "agy",
+          "runtime_version": null,
+          "native_kind": "PLANNER_RESPONSE",
+          "capture": {
+            "writer_version": "sondera-trajectory-normalize/0.1.0",
+            "envelope_major": 2,
+            "envelope_minor": 1,
+            "hook_config_digest": null,
+            "redaction": {
+              "redactor_version": 6,
+              "replacements": 0
+            },
+            "truncated": false
+          },
+          "peer": null,
+          "payload": "[payload]",
+          "content_digest": "[digest]",
+          "sdk_hint": null
+        },
+        {
+          "event_id": "[raw_event_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 4,
+          "stream": "[stream_id]",
+          "writer_seq": 4,
+          "writer": "import",
+          "received_at": "[timestamp]",
+          "ingested_at": "[timestamp]",
+          "runtime": "agy",
+          "runtime_version": null,
+          "native_kind": "GENERIC",
+          "capture": {
+            "writer_version": "sondera-trajectory-normalize/0.1.0",
+            "envelope_major": 2,
+            "envelope_minor": 1,
+            "hook_config_digest": null,
+            "redaction": {
+              "redactor_version": 6,
+              "replacements": 0
+            },
+            "truncated": false
+          },
+          "peer": null,
+          "payload": "[payload]",
+          "content_digest": "[digest]",
+          "sdk_hint": null
+        },
+        {
+          "event_id": "[raw_event_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 5,
+          "stream": "[stream_id]",
+          "writer_seq": 5,
+          "writer": "import",
+          "received_at": "[timestamp]",
+          "ingested_at": "[timestamp]",
+          "runtime": "agy",
+          "runtime_version": null,
+          "native_kind": "PLANNER_RESPONSE",
+          "capture": {
+            "writer_version": "sondera-trajectory-normalize/0.1.0",
+            "envelope_major": 2,
+            "envelope_minor": 1,
+            "hook_config_digest": null,
+            "redaction": {
+              "redactor_version": 6,
+              "replacements": 0
+            },
+            "truncated": false
+          },
+          "peer": null,
+          "payload": "[payload]",
+          "content_digest": "[digest]",
+          "sdk_hint": null
+        },
+        {
+          "event_id": "[raw_event_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 6,
+          "stream": "[stream_id]",
+          "writer_seq": 6,
+          "writer": "import",
+          "received_at": "[timestamp]",
+          "ingested_at": "[timestamp]",
+          "runtime": "agy",
+          "runtime_version": null,
+          "native_kind": "GENERIC",
+          "capture": {
+            "writer_version": "sondera-trajectory-normalize/0.1.0",
+            "envelope_major": 2,
+            "envelope_minor": 1,
+            "hook_config_digest": null,
+            "redaction": {
+              "redactor_version": 6,
+              "replacements": 0
+            },
+            "truncated": false
+          },
+          "peer": null,
+          "payload": "[payload]",
+          "content_digest": "[digest]",
+          "sdk_hint": null
+        },
+        {
+          "event_id": "[raw_event_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 7,
+          "stream": "[stream_id]",
+          "writer_seq": 7,
+          "writer": "import",
+          "received_at": "[timestamp]",
+          "ingested_at": "[timestamp]",
+          "runtime": "agy",
+          "runtime_version": null,
+          "native_kind": "SYSTEM_MESSAGE",
+          "capture": {
+            "writer_version": "sondera-trajectory-normalize/0.1.0",
+            "envelope_major": 2,
+            "envelope_minor": 1,
+            "hook_config_digest": null,
+            "redaction": {
+              "redactor_version": 6,
+              "replacements": 0
+            },
+            "truncated": false
+          },
+          "peer": null,
+          "payload": "[payload]",
+          "content_digest": "[digest]",
+          "sdk_hint": null
+        },
+        {
+          "event_id": "[raw_event_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 8,
+          "stream": "[stream_id]",
+          "writer_seq": 8,
+          "writer": "import",
+          "received_at": "[timestamp]",
+          "ingested_at": "[timestamp]",
+          "runtime": "agy",
+          "runtime_version": null,
+          "native_kind": "PLANNER_RESPONSE",
+          "capture": {
+            "writer_version": "sondera-trajectory-normalize/0.1.0",
+            "envelope_major": 2,
+            "envelope_minor": 1,
+            "hook_config_digest": null,
+            "redaction": {
+              "redactor_version": 6,
+              "replacements": 0
+            },
+            "truncated": false
+          },
+          "peer": null,
+          "payload": "[payload]",
+          "content_digest": "[digest]",
+          "sdk_hint": null
+        },
+        {
+          "event_id": "[raw_event_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 9,
+          "stream": "[stream_id]",
+          "writer_seq": 9,
+          "writer": "import",
+          "received_at": "[timestamp]",
+          "ingested_at": "[timestamp]",
+          "runtime": "agy",
+          "runtime_version": null,
+          "native_kind": "GENERIC",
+          "capture": {
+            "writer_version": "sondera-trajectory-normalize/0.1.0",
+            "envelope_major": 2,
+            "envelope_minor": 1,
+            "hook_config_digest": null,
+            "redaction": {
+              "redactor_version": 6,
+              "replacements": 0
+            },
+            "truncated": false
+          },
+          "peer": null,
+          "payload": "[payload]",
+          "content_digest": "[digest]",
+          "sdk_hint": null
+        },
+        {
+          "event_id": "[raw_event_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 10,
+          "stream": "[stream_id]",
+          "writer_seq": 10,
+          "writer": "import",
+          "received_at": "[timestamp]",
+          "ingested_at": "[timestamp]",
+          "runtime": "agy",
+          "runtime_version": null,
+          "native_kind": "PLANNER_RESPONSE",
+          "capture": {
+            "writer_version": "sondera-trajectory-normalize/0.1.0",
+            "envelope_major": 2,
+            "envelope_minor": 1,
+            "hook_config_digest": null,
+            "redaction": {
+              "redactor_version": 6,
+              "replacements": 0
+            },
+            "truncated": false
+          },
+          "peer": null,
+          "payload": "[payload]",
+          "content_digest": "[digest]",
+          "sdk_hint": null
+        },
+        {
+          "event_id": "[raw_event_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 11,
+          "stream": "[stream_id]",
+          "writer_seq": 11,
+          "writer": "import",
+          "received_at": "[timestamp]",
+          "ingested_at": "[timestamp]",
+          "runtime": "agy",
+          "runtime_version": null,
+          "native_kind": "GENERIC",
+          "capture": {
+            "writer_version": "sondera-trajectory-normalize/0.1.0",
+            "envelope_major": 2,
+            "envelope_minor": 1,
+            "hook_config_digest": null,
+            "redaction": {
+              "redactor_version": 6,
+              "replacements": 0
+            },
+            "truncated": false
+          },
+          "peer": null,
+          "payload": "[payload]",
+          "content_digest": "[digest]",
+          "sdk_hint": null
+        },
+        {
+          "event_id": "[raw_event_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 12,
+          "stream": "[stream_id]",
+          "writer_seq": 12,
+          "writer": "import",
+          "received_at": "[timestamp]",
+          "ingested_at": "[timestamp]",
+          "runtime": "agy",
+          "runtime_version": null,
+          "native_kind": "CHECKPOINT",
+          "capture": {
+            "writer_version": "sondera-trajectory-normalize/0.1.0",
+            "envelope_major": 2,
+            "envelope_minor": 1,
+            "hook_config_digest": null,
+            "redaction": {
+              "redactor_version": 6,
+              "replacements": 0
+            },
+            "truncated": false
+          },
+          "peer": null,
+          "payload": "[payload]",
+          "content_digest": "[digest]",
+          "sdk_hint": null
+        },
+        {
+          "event_id": "[raw_event_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 13,
+          "stream": "[stream_id]",
+          "writer_seq": 13,
+          "writer": "import",
+          "received_at": "[timestamp]",
+          "ingested_at": "[timestamp]",
+          "runtime": "agy",
+          "runtime_version": null,
+          "native_kind": "PLANNER_RESPONSE",
+          "capture": {
+            "writer_version": "sondera-trajectory-normalize/0.1.0",
+            "envelope_major": 2,
+            "envelope_minor": 1,
+            "hook_config_digest": null,
+            "redaction": {
+              "redactor_version": 6,
+              "replacements": 0
+            },
+            "truncated": false
+          },
+          "peer": null,
+          "payload": "[payload]",
+          "content_digest": "[digest]",
+          "sdk_hint": null
+        }
+      ],
+      "events": [
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 0,
+          "occurred_at": {
+            "availability": "known",
+            "value": "[timestamp]"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "observation/context_entry",
+          "may_ignore": false,
+          "actor": {
+            "id": "user",
+            "actor_type": "human"
+          },
+          "role": "user",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": "/content"
+          },
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "observation",
+            "payload": {
+              "type": "context_entry",
+              "data": {
+                "channel": "user_prompt",
+                "claimed_role": {
+                  "availability": "known",
+                  "value": "user"
+                },
+                "content": {
+                  "type": "inline",
+                  "data": {
+                    "text": "<USER_REQUEST>\nInspect main.rs and run the unit tests.\n</USER_REQUEST>\n<ADDITIONAL_METADATA>\nThe current local time is: 2026-12-03T10:00:00Z.\n</ADDITIONAL_METADATA>"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 1,
+          "occurred_at": {
+            "availability": "known",
+            "value": "[timestamp]"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "state/unrecognized",
+          "may_ignore": true,
+          "actor": {
+            "id": "agy",
+            "actor_type": "system"
+          },
+          "role": "system",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": ""
+          },
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "state",
+            "payload": {
+              "type": "unrecognized",
+              "data": {
+                "native_kind": "CONVERSATION_HISTORY"
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 2,
+          "occurred_at": {
+            "availability": "known",
+            "value": "[timestamp]"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "observation/context_entry",
+          "may_ignore": false,
+          "actor": {
+            "id": "antigravity-runtime",
+            "actor_type": "system"
+          },
+          "role": "system",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": "/content"
+          },
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "observation",
+            "payload": {
+              "type": "context_entry",
+              "data": {
+                "channel": "system",
+                "claimed_role": {
+                  "availability": "known",
+                  "value": "system"
+                },
+                "content": {
+                  "type": "inline",
+                  "data": {
+                    "text": "The following is an <EPHEMERAL_MESSAGE> not actually sent by the user. Remember to keep edits minimal."
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 3,
+          "occurred_at": {
+            "availability": "known",
+            "value": "[timestamp]"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "observation/model_call",
+          "may_ignore": false,
+          "actor": {
+            "id": "antigravity",
+            "actor_type": "agent"
+          },
+          "role": "agent",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": ""
+          },
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "observation",
+            "payload": {
+              "type": "model_call",
+              "data": {
+                "call_id": null,
+                "model": "gemini-4-neon-high",
+                "request_id": {
+                  "availability": "unavailable",
+                  "value": "not_exposed"
+                },
+                "request": null,
+                "response": null,
+                "outcome": {
+                  "type": "succeeded"
+                },
+                "finish_reasons": [],
+                "usage": {
+                  "availability": "known",
+                  "value": {
+                    "input": 1200,
+                    "output": 150,
+                    "cache_read_input": 200,
+                    "cache_write_input": null,
+                    "reasoning_output": null
+                  }
+                },
+                "counts_toward_cost": true
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 4,
+          "occurred_at": {
+            "availability": "known",
+            "value": "[timestamp]"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "observation/reasoning",
+          "may_ignore": false,
+          "actor": {
+            "id": "antigravity",
+            "actor_type": "agent"
+          },
+          "role": "agent",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": "/thinking"
+          },
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "observation",
+            "payload": {
+              "type": "reasoning",
+              "data": {
+                "content": {
+                  "type": "inline",
+                  "data": {
+                    "text": "Read main.rs before running tests."
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 5,
+          "occurred_at": {
+            "availability": "known",
+            "value": "[timestamp]"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "action/invoke",
+          "may_ignore": false,
+          "actor": {
+            "id": "antigravity",
+            "actor_type": "agent"
+          },
+          "role": "agent",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": "/tool_calls/0"
+          },
+          "links": [
+            {
+              "rel": {
+                "type": "produced_by"
+              },
+              "origin": {
+                "type": "matched",
+                "data": {
+                  "rule": "same-step"
+                }
+              },
+              "targets": {
+                "type": "one",
+                "data": {
+                  "trajectory": "[trajectory_id]",
+                  "event": "[event_id]"
+                }
+              }
+            }
+          ],
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "action",
+            "payload": {
+              "type": "invoke",
+              "data": {
+                "tool": {
+                  "namespace": "builtin",
+                  "runtime": {
+                    "availability": "known",
+                    "value": "antigravity"
+                  },
+                  "name": "read_file"
+                },
+                "arguments": {
+                  "type": "inline",
+                  "data": {
+                    "Path": "/workspace/app/src/main.rs"
+                  }
+                },
+                "request_digest": "[digest]",
+                "occurrence": {
+                  "id": "[occurrence_id]",
+                  "attempt": 0,
+                  "class": "first",
+                  "sub_hook_retry_possible": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 6,
+          "occurred_at": {
+            "availability": "known",
+            "value": "[timestamp]"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "observation/tool_result",
+          "may_ignore": false,
+          "actor": {
+            "id": "tool-runtime",
+            "actor_type": "system"
+          },
+          "role": "system",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": "/content"
+          },
+          "links": [
+            {
+              "rel": {
+                "type": "result_of"
+              },
+              "origin": {
+                "type": "matched",
+                "data": {
+                  "rule": "position"
+                }
+              },
+              "targets": {
+                "type": "one",
+                "data": {
+                  "trajectory": "[trajectory_id]",
+                  "event": "[event_id]"
+                }
+              }
+            }
+          ],
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "observation",
+            "payload": {
+              "type": "tool_result",
+              "data": {
+                "call_id": null,
+                "outcome": {
+                  "type": "succeeded"
+                },
+                "detail": {
+                  "type": "text",
+                  "data": {
+                    "output": {
+                      "type": "inline",
+                      "data": {
+                        "text": "Created At: 2026-12-03T10:00:02Z\nCompleted At: 2026-12-03T10:00:03Z\nShowing lines 1-3 of 3\n1: fn main() {\n2:     println!(\"ok\");\n3: }"
+                      }
+                    }
+                  }
+                },
+                "execution": {
+                  "check": "not_witnessed"
+                },
+                "evidence": "reconstructed"
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 7,
+          "occurred_at": {
+            "availability": "known",
+            "value": "[timestamp]"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "observation/model_call",
+          "may_ignore": false,
+          "actor": {
+            "id": "antigravity",
+            "actor_type": "agent"
+          },
+          "role": "agent",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": ""
+          },
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "observation",
+            "payload": {
+              "type": "model_call",
+              "data": {
+                "call_id": null,
+                "model": "gemini-4-neon-high",
+                "request_id": {
+                  "availability": "unavailable",
+                  "value": "not_exposed"
+                },
+                "request": null,
+                "response": null,
+                "outcome": {
+                  "type": "succeeded"
+                },
+                "finish_reasons": [],
+                "usage": {
+                  "availability": "known",
+                  "value": {
+                    "input": 1500,
+                    "output": 90,
+                    "cache_read_input": 1100,
+                    "cache_write_input": null,
+                    "reasoning_output": null
+                  }
+                },
+                "counts_toward_cost": true
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 8,
+          "occurred_at": {
+            "availability": "known",
+            "value": "[timestamp]"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "action/invoke",
+          "may_ignore": false,
+          "actor": {
+            "id": "antigravity",
+            "actor_type": "agent"
+          },
+          "role": "agent",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": "/tool_calls/0"
+          },
+          "links": [
+            {
+              "rel": {
+                "type": "produced_by"
+              },
+              "origin": {
+                "type": "matched",
+                "data": {
+                  "rule": "same-step"
+                }
+              },
+              "targets": {
+                "type": "one",
+                "data": {
+                  "trajectory": "[trajectory_id]",
+                  "event": "[event_id]"
+                }
+              }
+            }
+          ],
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "action",
+            "payload": {
+              "type": "invoke",
+              "data": {
+                "tool": {
+                  "namespace": "builtin",
+                  "runtime": {
+                    "availability": "known",
+                    "value": "antigravity"
+                  },
+                  "name": "run_command"
+                },
+                "arguments": {
+                  "type": "inline",
+                  "data": {
+                    "CommandLine": "cargo test --lib",
+                    "WaitMsBeforeAsync": 5000,
+                    "toolSummary": "Run unit tests"
+                  }
+                },
+                "request_digest": "[digest]",
+                "occurrence": {
+                  "id": "[occurrence_id]",
+                  "attempt": 0,
+                  "class": "first",
+                  "sub_hook_retry_possible": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 9,
+          "occurred_at": {
+            "availability": "known",
+            "value": "[timestamp]"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "observation/tool_result",
+          "may_ignore": false,
+          "actor": {
+            "id": "tool-runtime",
+            "actor_type": "system"
+          },
+          "role": "system",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": "/content"
+          },
+          "links": [
+            {
+              "rel": {
+                "type": "result_of"
+              },
+              "origin": {
+                "type": "matched",
+                "data": {
+                  "rule": "position"
+                }
+              },
+              "targets": {
+                "type": "one",
+                "data": {
+                  "trajectory": "[trajectory_id]",
+                  "event": "[event_id]"
+                }
+              }
+            }
+          ],
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "observation",
+            "payload": {
+              "type": "tool_result",
+              "data": {
+                "call_id": null,
+                "outcome": {
+                  "type": "unknown",
+                  "data": {
+                    "reason": "not_reported"
+                  }
+                },
+                "detail": {
+                  "type": "text",
+                  "data": {
+                    "output": {
+                      "type": "inline",
+                      "data": {
+                        "text": "Created At: 2026-12-03T10:00:04Z\nCommand is still running in the background as task task-1."
+                      }
+                    }
+                  }
+                },
+                "execution": {
+                  "check": "not_witnessed"
+                },
+                "evidence": "reconstructed"
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 10,
+          "occurred_at": {
+            "availability": "known",
+            "value": "[timestamp]"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "observation/context_entry",
+          "may_ignore": false,
+          "actor": {
+            "id": "antigravity-runtime",
+            "actor_type": "system"
+          },
+          "role": "system",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": "/content"
+          },
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "observation",
+            "payload": {
+              "type": "context_entry",
+              "data": {
+                "channel": "queued_input",
+                "claimed_role": {
+                  "availability": "known",
+                  "value": "system"
+                },
+                "content": {
+                  "type": "inline",
+                  "data": {
+                    "text": "The following is a <SYSTEM_MESSAGE>\nBackground task task-1 exited with code 0.\n</SYSTEM_MESSAGE>"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 11,
+          "occurred_at": {
+            "availability": "known",
+            "value": "[timestamp]"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "observation/model_call",
+          "may_ignore": false,
+          "actor": {
+            "id": "antigravity",
+            "actor_type": "agent"
+          },
+          "role": "agent",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": ""
+          },
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "observation",
+            "payload": {
+              "type": "model_call",
+              "data": {
+                "call_id": null,
+                "model": "gemini-4-neon-high",
+                "request_id": {
+                  "availability": "unavailable",
+                  "value": "not_exposed"
+                },
+                "request": null,
+                "response": null,
+                "outcome": {
+                  "type": "succeeded"
+                },
+                "finish_reasons": [],
+                "usage": {
+                  "availability": "known",
+                  "value": {
+                    "input": 1850,
+                    "output": 110,
+                    "cache_read_input": 1500,
+                    "cache_write_input": null,
+                    "reasoning_output": null
+                  }
+                },
+                "counts_toward_cost": true
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 12,
+          "occurred_at": {
+            "availability": "known",
+            "value": "[timestamp]"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "action/invoke",
+          "may_ignore": false,
+          "actor": {
+            "id": "antigravity",
+            "actor_type": "agent"
+          },
+          "role": "agent",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": "/tool_calls/0"
+          },
+          "links": [
+            {
+              "rel": {
+                "type": "produced_by"
+              },
+              "origin": {
+                "type": "matched",
+                "data": {
+                  "rule": "same-step"
+                }
+              },
+              "targets": {
+                "type": "one",
+                "data": {
+                  "trajectory": "[trajectory_id]",
+                  "event": "[event_id]"
+                }
+              }
+            }
+          ],
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "action",
+            "payload": {
+              "type": "invoke",
+              "data": {
+                "tool": {
+                  "namespace": "builtin",
+                  "runtime": {
+                    "availability": "known",
+                    "value": "antigravity"
+                  },
+                  "name": "invoke_subagent"
+                },
+                "arguments": {
+                  "type": "inline",
+                  "data": {
+                    "TypeName": "research",
+                    "Role": "Codebase Researcher",
+                    "Prompt": "Inspect Cargo.toml dependencies"
+                  }
+                },
+                "request_digest": "[digest]",
+                "occurrence": {
+                  "id": "[occurrence_id]",
+                  "attempt": 0,
+                  "class": "first",
+                  "sub_hook_retry_possible": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 13,
+          "occurred_at": {
+            "availability": "known",
+            "value": "[timestamp]"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "state/lifecycle",
+          "may_ignore": false,
+          "actor": {
+            "id": "antigravity-runtime",
+            "actor_type": "system"
+          },
+          "role": "system",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": "/tool_calls/0"
+          },
+          "links": [
+            {
+              "rel": {
+                "type": "caused_by"
+              },
+              "origin": {
+                "type": "declared"
+              },
+              "targets": {
+                "type": "one",
+                "data": {
+                  "trajectory": "[trajectory_id]",
+                  "event": "[event_id]"
+                }
+              }
+            }
+          ],
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "state",
+            "payload": {
+              "type": "lifecycle",
+              "data": {
+                "transition": "subagent_started",
+                "child": {
+                  "availability": "unavailable",
+                  "value": "not_exposed"
+                },
+                "child_agent": "Codebase Researcher"
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 14,
+          "occurred_at": {
+            "availability": "known",
+            "value": "[timestamp]"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "observation/tool_result",
+          "may_ignore": false,
+          "actor": {
+            "id": "tool-runtime",
+            "actor_type": "system"
+          },
+          "role": "system",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": "/content"
+          },
+          "links": [
+            {
+              "rel": {
+                "type": "result_of"
+              },
+              "origin": {
+                "type": "matched",
+                "data": {
+                  "rule": "position"
+                }
+              },
+              "targets": {
+                "type": "one",
+                "data": {
+                  "trajectory": "[trajectory_id]",
+                  "event": "[event_id]"
+                }
+              }
+            }
+          ],
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "observation",
+            "payload": {
+              "type": "tool_result",
+              "data": {
+                "call_id": null,
+                "outcome": {
+                  "type": "succeeded"
+                },
+                "detail": {
+                  "type": "text",
+                  "data": {
+                    "output": {
+                      "type": "inline",
+                      "data": {
+                        "text": "Created At: 2026-12-03T10:00:16Z\nCompleted At: 2026-12-03T10:00:17Z\nCreated the following subagent:\n{\"conversationId\":\"00000000-0000-0000-0000-000000000002\"}"
+                      }
+                    }
+                  }
+                },
+                "execution": {
+                  "check": "not_witnessed"
+                },
+                "evidence": "reconstructed"
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 15,
+          "occurred_at": {
+            "availability": "known",
+            "value": "[timestamp]"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "observation/model_call",
+          "may_ignore": false,
+          "actor": {
+            "id": "antigravity",
+            "actor_type": "agent"
+          },
+          "role": "agent",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": ""
+          },
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "observation",
+            "payload": {
+              "type": "model_call",
+              "data": {
+                "call_id": null,
+                "model": "gemini-4-neon-high",
+                "request_id": {
+                  "availability": "unavailable",
+                  "value": "not_exposed"
+                },
+                "request": null,
+                "response": null,
+                "outcome": {
+                  "type": "succeeded"
+                },
+                "finish_reasons": [],
+                "usage": {
+                  "availability": "known",
+                  "value": {
+                    "input": 2100,
+                    "output": 80,
+                    "cache_read_input": 1800,
+                    "cache_write_input": null,
+                    "reasoning_output": null
+                  }
+                },
+                "counts_toward_cost": true
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 16,
+          "occurred_at": {
+            "availability": "known",
+            "value": "[timestamp]"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "action/invoke",
+          "may_ignore": false,
+          "actor": {
+            "id": "antigravity",
+            "actor_type": "agent"
+          },
+          "role": "agent",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": "/tool_calls/0"
+          },
+          "links": [
+            {
+              "rel": {
+                "type": "produced_by"
+              },
+              "origin": {
+                "type": "matched",
+                "data": {
+                  "rule": "same-step"
+                }
+              },
+              "targets": {
+                "type": "one",
+                "data": {
+                  "trajectory": "[trajectory_id]",
+                  "event": "[event_id]"
+                }
+              }
+            }
+          ],
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "action",
+            "payload": {
+              "type": "invoke",
+              "data": {
+                "tool": {
+                  "namespace": "builtin",
+                  "runtime": {
+                    "availability": "known",
+                    "value": "antigravity"
+                  },
+                  "name": "edit_file"
+                },
+                "arguments": {
+                  "type": "inline",
+                  "data": {
+                    "Path": "/workspace/app/src/main.rs",
+                    "Target": "missing_line",
+                    "Replacement": "updated"
+                  }
+                },
+                "request_digest": "[digest]",
+                "occurrence": {
+                  "id": "[occurrence_id]",
+                  "attempt": 0,
+                  "class": "first",
+                  "sub_hook_retry_possible": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 17,
+          "occurred_at": {
+            "availability": "known",
+            "value": "[timestamp]"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "observation/tool_result",
+          "may_ignore": false,
+          "actor": {
+            "id": "tool-runtime",
+            "actor_type": "system"
+          },
+          "role": "system",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": "/content"
+          },
+          "links": [
+            {
+              "rel": {
+                "type": "result_of"
+              },
+              "origin": {
+                "type": "matched",
+                "data": {
+                  "rule": "position"
+                }
+              },
+              "targets": {
+                "type": "one",
+                "data": {
+                  "trajectory": "[trajectory_id]",
+                  "event": "[event_id]"
+                }
+              }
+            }
+          ],
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "observation",
+            "payload": {
+              "type": "tool_result",
+              "data": {
+                "call_id": null,
+                "outcome": {
+                  "type": "failed",
+                  "data": {
+                    "kind": "tool_error",
+                    "message": "Target string not found in file"
+                  }
+                },
+                "detail": {
+                  "type": "text",
+                  "data": {
+                    "output": {
+                      "type": "inline",
+                      "data": {
+                        "text": "Created At: 2026-12-03T10:00:18Z\nCompleted At: 2026-12-03T10:00:19Z\nError: Target string not found in file"
+                      }
+                    }
+                  }
+                },
+                "execution": {
+                  "check": "not_witnessed"
+                },
+                "evidence": "reconstructed"
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 18,
+          "occurred_at": {
+            "availability": "known",
+            "value": "[timestamp]"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "state/compaction",
+          "may_ignore": false,
+          "actor": {
+            "id": "antigravity-runtime",
+            "actor_type": "system"
+          },
+          "role": "system",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": ""
+          },
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "state",
+            "payload": {
+              "type": "compaction",
+              "data": {
+                "trigger": "checkpoint",
+                "tokens_before": {
+                  "availability": "unavailable",
+                  "value": "not_exposed"
+                },
+                "tokens_after": {
+                  "availability": "unavailable",
+                  "value": "not_exposed"
+                },
+                "summary": {
+                  "type": "inline",
+                  "data": {
+                    "text": "# Resuming from a compaction\nInspected main.rs, ran tests, and attempted an edit."
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 19,
+          "occurred_at": {
+            "availability": "known",
+            "value": "[timestamp]"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "observation/context_entry",
+          "may_ignore": false,
+          "actor": {
+            "id": "antigravity-runtime",
+            "actor_type": "system"
+          },
+          "role": "system",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": "/content"
+          },
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "observation",
+            "payload": {
+              "type": "context_entry",
+              "data": {
+                "channel": "compaction_summary",
+                "claimed_role": {
+                  "availability": "known",
+                  "value": "system"
+                },
+                "content": {
+                  "type": "inline",
+                  "data": {
+                    "text": "# Resuming from a compaction\nInspected main.rs, ran tests, and attempted an edit."
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 20,
+          "occurred_at": {
+            "availability": "known",
+            "value": "[timestamp]"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "observation/model_call",
+          "may_ignore": false,
+          "actor": {
+            "id": "antigravity",
+            "actor_type": "agent"
+          },
+          "role": "agent",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": ""
+          },
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "observation",
+            "payload": {
+              "type": "model_call",
+              "data": {
+                "call_id": null,
+                "model": "gemini-4-neon-high",
+                "request_id": {
+                  "availability": "unavailable",
+                  "value": "not_exposed"
+                },
+                "request": null,
+                "response": {
+                  "type": "inline",
+                  "data": {
+                    "text": "main.rs looks clean and unit tests passed."
+                  }
+                },
+                "outcome": {
+                  "type": "succeeded"
+                },
+                "finish_reasons": [],
+                "usage": {
+                  "availability": "known",
+                  "value": {
+                    "input": 700,
+                    "output": 60,
+                    "cache_read_input": 200,
+                    "cache_write_input": null,
+                    "reasoning_output": null
+                  }
+                },
+                "counts_toward_cost": true
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 21,
+          "occurred_at": {
+            "availability": "known",
+            "value": "[timestamp]"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "observation/reasoning",
+          "may_ignore": false,
+          "actor": {
+            "id": "antigravity",
+            "actor_type": "agent"
+          },
+          "role": "agent",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": "/thinking"
+          },
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "observation",
+            "payload": {
+              "type": "reasoning",
+              "data": {
+                "content": {
+                  "type": "inline",
+                  "data": {
+                    "text": "Summarize findings for the user."
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "derived": [
+        {
+          "event_id": "[derived_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 0,
+          "inputs": [
+            {
+              "primitive": "normalized",
+              "trajectory": "[trajectory_id]",
+              "id": "[event_id]",
+              "generation": 0
+            }
+          ],
+          "transform": {
+            "id": "sondera.import-reconciler",
+            "version": "2"
+          },
+          "grade": "reconstructed",
+          "lossy": false,
+          "supersedes": null,
+          "recorded_at": "[timestamp]",
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "body": {
+            "kind": "gap",
+            "data": {
+              "gap": "child_missing",
+              "action": "[event_id]"
+            }
+          }
+        },
+        {
+          "event_id": "[derived_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 1,
+          "inputs": [
+            {
+              "primitive": "trajectory",
+              "trajectory": "[trajectory_id]",
+              "raw_count": 14,
+              "raw_digest": "[digest]"
+            }
+          ],
+          "transform": {
+            "id": "agy",
+            "version": "3.1.0+scrub.v6"
+          },
+          "grade": "reconstructed",
+          "lossy": false,
+          "supersedes": null,
+          "recorded_at": "[timestamp]",
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "body": {
+            "kind": "coverage",
+            "data": {
+              "unread": [
+                {
+                  "native_kind": "CONVERSATION_HISTORY",
+                  "count": 1,
+                  "benign": true
+                }
+              ],
+              "raw_total": 14,
+              "raw_read": 13
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

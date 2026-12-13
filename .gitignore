@@ -1,0 +1,8 @@
+/target/
+node_modules/
+viewer/ui/build/
+viewer/ui/.svelte-kit/
+/store/
+.venv/
+__pycache__/
+.DS_Store

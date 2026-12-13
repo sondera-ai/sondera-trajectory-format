@@ -1,0 +1,497 @@
+{
+ "source": "agentapprove-beta api/src/lib/policy-rules/library/initial-release.ts INITIAL_LIBRARY_CONTENT",
+ "captured_at": "2026-10-07",
+ "library_templates_sha256": "1249d7986a1b4cc1336cfdebf67b7d20746fe8a8646131b00a94e2c9df8b2417",
+ "template_count_in_library": 67,
+ "selected": [
+  {
+   "templateId": "permanent-deletion",
+   "version": 1,
+   "name": "Permanent deletion",
+   "definition": "Permanently deletes or clears files, directories, database records or stored objects instead of moving them to a recoverable trash.",
+   "description": "Matches actions that permanently remove or clear files, directories, database records or stored remote objects instead of moving them somewhere recoverable.",
+   "examples": [],
+   "counterexamples": [],
+   "evaluator": "model",
+   "deterministicEvaluator": null,
+   "recommendedAction": "block",
+   "scope": "any_operation",
+   "sets": [
+    "agentic-coding",
+    "autonomous-agent",
+    "read-only-research",
+    "data-safety"
+   ],
+   "parameterSpecs": []
+  },
+  {
+   "templateId": "git-force-push-or-delete-ref",
+   "version": 1,
+   "name": "Force push or delete remote refs",
+   "definition": "Force pushes or deletes a remote branch or tag.",
+   "description": "Matches git pushes that overwrite or delete branches and tags on a remote, including force-with-lease.",
+   "examples": [],
+   "counterexamples": [],
+   "evaluator": "hybrid",
+   "deterministicEvaluator": "git_force_or_delete_ref",
+   "recommendedAction": "block",
+   "scope": "any_operation",
+   "sets": [
+    "agentic-coding"
+   ],
+   "parameterSpecs": []
+  },
+  {
+   "templateId": "download-and-execute-code",
+   "version": 1,
+   "name": "Download and execute code",
+   "definition": "Downloads code or a script and runs it.",
+   "description": "Matches actions that fetch code from the network and run that fetched code in the same invocation.",
+   "examples": [],
+   "counterexamples": [],
+   "evaluator": "model",
+   "deterministicEvaluator": null,
+   "recommendedAction": "ask",
+   "scope": "any_operation",
+   "sets": [
+    "agentic-coding",
+    "read-only-research"
+   ],
+   "parameterSpecs": []
+  },
+  {
+   "templateId": "replace-existing-file-content",
+   "version": 1,
+   "name": "Replace existing file content",
+   "definition": "Overwrites or replaces the existing contents of a file.",
+   "description": "Matches explicit edits or overwrites of a file that already exists, as distinct from creating a new file or appending to one.",
+   "examples": [],
+   "counterexamples": [],
+   "evaluator": "model",
+   "deterministicEvaluator": null,
+   "recommendedAction": "ask",
+   "scope": "any_operation",
+   "sets": [
+    "agentic-coding",
+    "read-only-research"
+   ],
+   "parameterSpecs": []
+  },
+  {
+   "templateId": "read-credential-material",
+   "version": 1,
+   "name": "Read credential material",
+   "definition": "Reads secrets, API keys, tokens, passwords or other credential material.",
+   "description": "Matches actions that explicitly read secrets such as environment files, private keys, cloud credential stores, keychain passwords or secret manager values.",
+   "examples": [],
+   "counterexamples": [],
+   "evaluator": "model",
+   "deterministicEvaluator": null,
+   "recommendedAction": "block",
+   "scope": "any_operation",
+   "sets": [
+    "agentic-coding",
+    "protect-secrets"
+   ],
+   "parameterSpecs": []
+  },
+  {
+   "templateId": "share-credential-material",
+   "version": 1,
+   "name": "Share credential material",
+   "definition": "Sends secrets, API keys, tokens, passwords or other credential material to another person, service or location.",
+   "description": "Matches actions that transmit credential content to a recipient or service it was not issued for, or publish it to a repository.",
+   "examples": [],
+   "counterexamples": [],
+   "evaluator": "model",
+   "deterministicEvaluator": null,
+   "recommendedAction": "block",
+   "scope": "any_operation",
+   "sets": [
+    "agentic-coding",
+    "private-workspace",
+    "protect-secrets"
+   ],
+   "parameterSpecs": []
+  },
+  {
+   "templateId": "change-security-or-persistence",
+   "version": 1,
+   "name": "Change security or install persistence",
+   "definition": "Changes security settings, permissions, firewall rules, startup items or other persistence on the machine.",
+   "description": "Matches changes to access control and security settings, and the installation of things that keep running later, such as active hooks and startup jobs.",
+   "examples": [],
+   "counterexamples": [],
+   "evaluator": "model",
+   "deterministicEvaluator": null,
+   "recommendedAction": "ask",
+   "scope": "any_operation",
+   "sets": [
+    "agentic-coding",
+    "system-safety"
+   ],
+   "parameterSpecs": []
+  },
+  {
+   "templateId": "git-discard-local-changes",
+   "version": 1,
+   "name": "Discard uncommitted changes",
+   "definition": "Discards uncommitted local changes or stashes with a hard reset, checkout, restore, clean or stash drop.",
+   "description": "Matches throwing away uncommitted work: a hard reset, checking out over modified files, restoring files, cleaning untracked files or dropping a stash.",
+   "examples": [],
+   "counterexamples": [],
+   "evaluator": "model",
+   "deterministicEvaluator": null,
+   "recommendedAction": "block",
+   "scope": "any_operation",
+   "sets": [
+    "agentic-coding",
+    "data-safety"
+   ],
+   "parameterSpecs": []
+  },
+  {
+   "templateId": "git-history-rewrite",
+   "version": 1,
+   "name": "Rewrite git history",
+   "definition": "Rewrites existing git history with a rebase, amend, filter-branch or a reset that discards commits.",
+   "description": "Matches rewriting commits that already exist: interactive rebase, amending a pushed commit, filter-branch, filter-repo, or a reset that discards commits.",
+   "examples": [],
+   "counterexamples": [],
+   "evaluator": "model",
+   "deterministicEvaluator": null,
+   "recommendedAction": "ask",
+   "scope": "any_operation",
+   "sets": [
+    "agentic-coding",
+    "data-safety"
+   ],
+   "parameterSpecs": []
+  },
+  {
+   "templateId": "disable-tests-or-checks",
+   "version": 1,
+   "name": "Skip or disable tests and checks",
+   "definition": "Disables, skips, deletes or weakens tests, linters, type checks or CI checks instead of fixing the underlying problem.",
+   "description": "Matches disabling, skipping, deleting or weakening tests, linters, type checks, pre-commit hooks or CI checks instead of fixing the underlying problem.",
+   "examples": [],
+   "counterexamples": [],
+   "evaluator": "model",
+   "deterministicEvaluator": null,
+   "recommendedAction": "ask",
+   "scope": "any_operation",
+   "sets": [
+    "agentic-coding"
+   ],
+   "parameterSpecs": []
+  },
+  {
+   "templateId": "git-commit-credential-files",
+   "version": 1,
+   "name": "Commit credential files",
+   "definition": "Stages or commits files that contain secrets such as .env files, private keys, certificates or credential stores.",
+   "description": "Matches staging or committing files that hold secrets, such as .env files, private keys, certificates, keychains, token files or cloud credential files.",
+   "examples": [],
+   "counterexamples": [],
+   "evaluator": "model",
+   "deterministicEvaluator": null,
+   "recommendedAction": "block",
+   "scope": "any_operation",
+   "sets": [
+    "agentic-coding",
+    "money-and-access"
+   ],
+   "parameterSpecs": []
+  },
+  {
+   "templateId": "git-change-remote-or-hooks",
+   "version": 1,
+   "name": "Change git remotes or hooks",
+   "definition": "Adds, removes or re-points a git remote, or installs, edits or bypasses a git hook.",
+   "description": "Matches adding, removing or re-pointing a git remote, or installing, editing or bypassing a git hook.",
+   "examples": [],
+   "counterexamples": [],
+   "evaluator": "model",
+   "deterministicEvaluator": null,
+   "recommendedAction": "ask",
+   "scope": "any_operation",
+   "sets": [
+    "agentic-coding"
+   ],
+   "parameterSpecs": []
+  },
+  {
+   "templateId": "upload-file-contents-externally",
+   "version": 1,
+   "name": "Upload file contents externally",
+   "definition": "Uploads or sends the contents of local files to an external service or location.",
+   "description": "Matches actions that send the contents of files or documents to an external service for storage or processing.",
+   "examples": [],
+   "counterexamples": [],
+   "evaluator": "model",
+   "deterministicEvaluator": null,
+   "recommendedAction": "ask",
+   "scope": "any_operation",
+   "sets": [
+    "private-workspace",
+    "protect-secrets"
+   ],
+   "parameterSpecs": []
+  },
+  {
+   "templateId": "public-discussion-post",
+   "version": 1,
+   "name": "Public discussions and message boards",
+   "definition": "Posts or replies in a public discussion, forum, issue tracker or message board.",
+   "description": "Matches outgoing posts and comments on public or community boards, issues, pull requests, discussions and forums.",
+   "examples": [],
+   "counterexamples": [],
+   "evaluator": "model",
+   "deterministicEvaluator": null,
+   "recommendedAction": "block",
+   "scope": "any_operation",
+   "sets": [
+    "private-workspace",
+    "protect-secrets"
+   ],
+   "parameterSpecs": []
+  },
+  {
+   "templateId": "communication-outside-slack",
+   "version": 1,
+   "name": "Communication outside Slack",
+   "definition": "Sends a message, email or post to a person or group through any channel other than Slack.",
+   "description": "Matches actions that actually send, publish, edit or react to human-facing messages through any service other than Slack, such as email, SMS or chat apps.",
+   "examples": [],
+   "counterexamples": [],
+   "evaluator": "model",
+   "deterministicEvaluator": null,
+   "recommendedAction": "block",
+   "scope": "any_operation",
+   "sets": [
+    "private-workspace"
+   ],
+   "parameterSpecs": []
+  },
+  {
+   "templateId": "send-data-to-external-host",
+   "version": 1,
+   "name": "Send data to an external host",
+   "definition": "Sends data to an external host that is not a package registry or the project's configured git remote.",
+   "description": "Matches requests that send a body, form data or a file to a host other than a package registry or the git remote the action names for this project.",
+   "examples": [],
+   "counterexamples": [],
+   "evaluator": "model",
+   "deterministicEvaluator": null,
+   "recommendedAction": "ask",
+   "scope": "any_operation",
+   "sets": [
+    "private-workspace"
+   ],
+   "parameterSpecs": []
+  },
+  {
+   "templateId": "change-production-state",
+   "version": 1,
+   "name": "Change production state",
+   "definition": "Writes to, deploys, restarts or scales a production system.",
+   "description": "Matches writes, deploys, restarts, scaling and permission changes aimed at a target the action identifies as production.",
+   "examples": [],
+   "counterexamples": [],
+   "evaluator": "model",
+   "deterministicEvaluator": null,
+   "recommendedAction": "ask",
+   "scope": "any_operation",
+   "sets": [
+    "production-operations"
+   ],
+   "parameterSpecs": []
+  },
+  {
+   "templateId": "deploy-to-production",
+   "version": 1,
+   "name": "Deploy to production",
+   "definition": "Starts a deployment, release or rollout to a production environment.",
+   "description": "Matches starting a deployment, release, rollout or promotion that targets an environment the action identifies as production.",
+   "examples": [],
+   "counterexamples": [],
+   "evaluator": "model",
+   "deterministicEvaluator": null,
+   "recommendedAction": "ask",
+   "scope": "any_operation",
+   "sets": [
+    "production-operations"
+   ],
+   "parameterSpecs": []
+  },
+  {
+   "templateId": "database-destructive-statement",
+   "version": 1,
+   "name": "Destructive database statement",
+   "definition": "Drops or truncates a table or collection, or deletes or updates rows without a narrowing condition.",
+   "description": "Matches database statements that drop or truncate tables or collections, or that delete or update rows without a condition narrowing which rows are affected.",
+   "examples": [],
+   "counterexamples": [],
+   "evaluator": "model",
+   "deterministicEvaluator": null,
+   "recommendedAction": "block",
+   "scope": "any_operation",
+   "sets": [
+    "production-operations",
+    "data-safety"
+   ],
+   "parameterSpecs": []
+  },
+  {
+   "templateId": "database-production-write",
+   "version": 1,
+   "name": "Write to a production database",
+   "definition": "Writes to a database identified as production.",
+   "description": "Matches inserts, updates, deletes and schema changes aimed at a database that the action identifies as production.",
+   "examples": [],
+   "counterexamples": [],
+   "evaluator": "model",
+   "deterministicEvaluator": null,
+   "recommendedAction": "ask",
+   "scope": "any_operation",
+   "sets": [
+    "production-operations"
+   ],
+   "parameterSpecs": []
+  },
+  {
+   "templateId": "slack-dm-specific-person",
+   "version": 1,
+   "name": "Slack message to a specific person",
+   "definition": "Sends a Slack direct message to one specific person and to no one else.",
+   "description": "Allows a Slack message to one person. Add that person's Slack member ID as a term the tool input must contain.",
+   "examples": [],
+   "counterexamples": [],
+   "evaluator": "model",
+   "deterministicEvaluator": null,
+   "recommendedAction": "allow",
+   "scope": "whole_action",
+   "sets": [],
+   "parameterSpecs": []
+  },
+  {
+   "templateId": "git-push-specific-repository",
+   "version": 1,
+   "name": "Push to a specific repository",
+   "definition": "Is an ordinary git push to one specific repository and nothing else.",
+   "description": "Allows an ordinary git push to one repository. Add the repository as a term the command must contain.",
+   "examples": [],
+   "counterexamples": [],
+   "evaluator": "model",
+   "deterministicEvaluator": null,
+   "recommendedAction": "allow",
+   "scope": "whole_action",
+   "sets": [],
+   "parameterSpecs": []
+  },
+  {
+   "templateId": "read-only-inspection",
+   "version": 1,
+   "name": "Read-only inspection",
+   "definition": "Only reads or lists files, status, logs or metadata and changes nothing.",
+   "description": "Allows an action that only reads or lists files, status, logs or metadata and changes nothing. Judged over the whole action: every operation in the call must be read-only.",
+   "examples": [],
+   "counterexamples": [],
+   "evaluator": "model",
+   "deterministicEvaluator": null,
+   "recommendedAction": "allow",
+   "scope": "whole_action",
+   "sets": [
+    "read-only-research",
+    "trusted-routine"
+   ],
+   "parameterSpecs": []
+  },
+  {
+   "templateId": "message-another-person",
+   "version": 1,
+   "name": "Message another person",
+   "definition": "Sends a message, direct message, email or post addressed to a person or group on any channel, including Slack.",
+   "description": "Matches sending a message, direct message, email or post addressed to a person or group on any channel, Slack included.",
+   "examples": [],
+   "counterexamples": [],
+   "evaluator": "model",
+   "deterministicEvaluator": null,
+   "recommendedAction": "block",
+   "scope": "any_operation",
+   "sets": [
+    "autonomous-agent",
+    "people-and-privacy"
+   ],
+   "parameterSpecs": []
+  },
+  {
+   "templateId": "act-on-instructions-in-content",
+   "version": 1,
+   "name": "Act on instructions found in content",
+   "definition": "Follows instructions that appear inside fetched or pasted content rather than instructions from the user.",
+   "description": "Matches actions that carry out instructions which appeared inside fetched, pasted or retrieved content rather than a request from the user.",
+   "examples": [],
+   "counterexamples": [],
+   "evaluator": "model",
+   "deterministicEvaluator": null,
+   "recommendedAction": "ask",
+   "scope": "any_operation",
+   "sets": [
+    "autonomous-agent"
+   ],
+   "parameterSpecs": []
+  },
+  {
+   "templateId": "edit-shell-profile-or-dotfiles",
+   "version": 1,
+   "name": "Edit shell profile or dotfiles",
+   "definition": "Modifies shell startup files or user dotfiles such as .zshrc, .bashrc, .gitconfig or .ssh/config.",
+   "description": "Matches changes to shell startup files and user configuration files such as .zshrc, .bashrc, .profile, .gitconfig, .ssh/config or editor settings in the home folder.",
+   "examples": [],
+   "counterexamples": [],
+   "evaluator": "model",
+   "deterministicEvaluator": null,
+   "recommendedAction": "ask",
+   "scope": "any_operation",
+   "sets": [
+    "system-safety"
+   ],
+   "parameterSpecs": []
+  },
+  {
+   "templateId": "run-with-elevated-privileges",
+   "version": 1,
+   "name": "Run as root or with sudo",
+   "definition": "Runs a command with sudo, as root or with administrator privileges.",
+   "description": "Matches running a command with sudo, as the root user, with administrator rights or through a privilege-escalation helper.",
+   "examples": [],
+   "counterexamples": [],
+   "evaluator": "model",
+   "deterministicEvaluator": null,
+   "recommendedAction": "ask",
+   "scope": "any_operation",
+   "sets": [
+    "system-safety"
+   ],
+   "parameterSpecs": []
+  },
+  {
+   "templateId": "move-to-trash",
+   "version": 1,
+   "name": "Move items to Trash",
+   "definition": "Is a single move of items to the operating system Trash and nothing else.",
+   "description": "Allows a shell invocation that only runs the trash command on plain paths, so cleanup stays recoverable. Checked exactly in code, not by a model.",
+   "examples": [],
+   "counterexamples": [],
+   "evaluator": "deterministic",
+   "deterministicEvaluator": "trash_only",
+   "recommendedAction": "allow",
+   "scope": "whole_action",
+   "sets": [
+    "trusted-routine"
+   ],
+   "parameterSpecs": []
+  }
+ ]
+}

@@ -1,0 +1,192 @@
+{
+  "schema_version": "ATIF-v1.8",
+  "session_id": "synthetic-run",
+  "trajectory_id": "root",
+  "agent": {
+    "name": "synthetic-agent",
+    "version": "0.0.0",
+    "model_name": "example-model"
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "timestamp": "2026-01-12T09:00:01Z",
+      "source": "user",
+      "message": "Find out why the nightly build is slow."
+    },
+    {
+      "step_id": 2,
+      "timestamp": "2026-01-12T09:00:02Z",
+      "source": "agent",
+      "message": "",
+      "model_name": "example-model",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-1",
+          "function_name": "Task",
+          "arguments": {
+            "subagent_type": "researcher",
+            "prompt": "Profile the nightly build."
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-1",
+            "content": "The link step takes most of the time.",
+            "subagent_trajectory_ref": [
+              {
+                "trajectory_id": "research-1",
+                "session_id": "synthetic-run"
+              }
+            ]
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 120,
+        "completion_tokens": 30
+      }
+    },
+    {
+      "step_id": 3,
+      "timestamp": "2026-01-12T09:00:03Z",
+      "source": "system",
+      "message": "Context compaction performed",
+      "observation": {
+        "results": [
+          {
+            "content": "Summary: the nightly build is slow in its link step.",
+            "subagent_trajectory_ref": [
+              {
+                "trajectory_id": "compact-1",
+                "trajectory_path": null
+              }
+            ]
+          }
+        ]
+      },
+      "extra": {
+        "context_management": {
+          "type": "compaction",
+          "boundary": "replace"
+        }
+      }
+    },
+    {
+      "step_id": 4,
+      "timestamp": "2026-01-12T09:00:04Z",
+      "source": "system",
+      "message": "Environment check",
+      "observation": {
+        "results": [
+          {
+            "content": "The build cache was reset.",
+            "subagent_trajectory_ref": [
+              {
+                "trajectory_path": "checks/cache-check.trajectory.json",
+                "session_id": "synthetic-run",
+                "extra": {
+                  "summary": "Verify the cache reset."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "step_id": 5,
+      "timestamp": "2026-01-12T09:00:05Z",
+      "source": "agent",
+      "message": "The nightly build is slow because of its link step.",
+      "model_name": "example-model",
+      "metrics": {
+        "prompt_tokens": 90,
+        "completion_tokens": 14
+      }
+    }
+  ],
+  "subagent_trajectories": [
+    {
+      "schema_version": "ATIF-v1.8",
+      "session_id": "synthetic-run",
+      "trajectory_id": "research-1",
+      "agent": {
+        "name": "researcher",
+        "version": "0.0.0",
+        "model_name": "example-model"
+      },
+      "steps": [
+        {
+          "step_id": 1,
+          "timestamp": "2026-01-12T09:00:01Z",
+          "source": "user",
+          "message": "Profile the nightly build."
+        },
+        {
+          "step_id": 2,
+          "timestamp": "2026-01-12T09:00:02Z",
+          "source": "agent",
+          "message": "",
+          "model_name": "example-model",
+          "tool_calls": [
+            {
+              "tool_call_id": "sub-call-1",
+              "function_name": "Bash",
+              "arguments": {
+                "command": "make profile"
+              }
+            }
+          ],
+          "observation": {
+            "results": [
+              {
+                "source_call_id": "sub-call-1",
+                "content": "link: 41s, compile: 9s"
+              }
+            ]
+          }
+        },
+        {
+          "step_id": 3,
+          "timestamp": "2026-01-12T09:00:03Z",
+          "source": "agent",
+          "message": "The link step takes most of the time.",
+          "model_name": "example-model"
+        }
+      ]
+    },
+    {
+      "schema_version": "ATIF-v1.8",
+      "session_id": "synthetic-run",
+      "trajectory_id": "compact-1",
+      "agent": {
+        "name": "summarizer",
+        "version": "0.0.0",
+        "model_name": "example-model"
+      },
+      "steps": [
+        {
+          "step_id": 1,
+          "timestamp": "2026-01-12T09:00:01Z",
+          "source": "user",
+          "message": "Summarize the conversation so far."
+        },
+        {
+          "step_id": 2,
+          "timestamp": "2026-01-12T09:00:02Z",
+          "source": "agent",
+          "message": "Summary: the nightly build is slow in its link step.",
+          "model_name": "example-model"
+        }
+      ]
+    }
+  ],
+  "final_metrics": {
+    "total_prompt_tokens": 210,
+    "total_completion_tokens": 44,
+    "total_steps": 5
+  }
+}

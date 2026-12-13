@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "source_commit": "87a2b9bc44ff1752bdf510d16a76408debbfdc97",
+  "manifest_sha256": "36dea48c1855e301b6b58c1e108bf0f7b8c24222c19ff131c60c2d0d057e6f1a",
+  "exported_tree_sha256": "cdefc3724ea4045d3f4ce221f511923245e26c0b740b680f4aee3a82c54882f1",
+  "file_count": 547,
+  "crate_hashes": {
+    "sondera-db-turso": "b9ddb61c09dc323822f136f539904cccde5e793ca026fe6e9b07dc69722c3cd5",
+    "sondera-pb-build": "b29952075c469386cf22d29fe1ba675ea1d674f9d23234eda1c6d4f97be8d76f",
+    "sondera-policy-cedar-conformance": "aa3d1eeabeb314723ffa96c7e21653f635b3f7953def3dbf8887e5f4aeb18107",
+    "sondera-policy-engine-core": "2b8bd222d4b9a1642ad696dfa114fc51cd748e21f4b9ef88d5b05aa95e8b5dd8",
+    "sondera-policy-logic": "c0766ed11263a9ed5e6d5da30c8aa9c965c9b28196f3d75b463913f3a19c38dc",
+    "sondera-policy-logic-zetesis": "8640e276cae3609a353d0826b613a8e4808d2a6b9ddf5279f7bcbddaff876295",
+    "sondera-shell": "810d966608c3121e74a504e8435ccb11c15a1f0b62a52f7419652c8024dd0318",
+    "sondera-shell-effect": "beaa1a29828032780d119498b0a0d53f32d9af13e67dd0683fcf0b103d78fb99",
+    "sondera-shell-parse": "e0637637b65e9552baa569ab2c17fb8590d06256cfb4dd5d5d7b07d348f0edc8",
+    "sondera-trajectory-corpus": "cc8d4db8bfe0e9973cea65a9d8b534d8111cea7ea2ec942fdf3b7782beeef01a",
+    "sondera-trajectory-formats": "39dfbfc93b5282547a50f41a055f635d6536bf4cd02baeb1583964d51c4fa697",
+    "sondera-trajectory-normalize": "41aabff160f7a8c635a8290014446a5752f29fbff7959ca6bd3d40047e79a4b3",
+    "sondera-trajectory-record": "6c759de05ebe78dd9786a812cd47c09fb58b3d8019fb1a9cf28df75240948844",
+    "sondera-trajectory-scrub": "5420cce1bd2e30a0c13e251e5d563b799de6f9e33edf33ed4f337643b9d01c62",
+    "sondera-trajectory-store": "8c6fbaa846ae7557406b60148a0589f7e762f2b740be8ac814a82ff5d9e79a13",
+    "sondera-trajectory-transcript": "916618c18e93a32d713e3cf2845d53394466d1175fdbf4ce9537a05ccc38c105",
+    "sondera-trajectory-view": "4bb9df9b914c9f20392cf6a1930b12f1e76ffb6d828001c0431cb1f5eeabcf51",
+    "sondera-trajectory-viewer": "5d60bc9f387732269c4bb14cf6a0d313576611bcf9d1f0bb03828184c095317b",
+    "sondera-trajectory-viewer-pb": "09340d555845ef3c6818d86b16409f13296555527187753c44d865fd9b764200",
+    "stf-cli": "59e534e8e80bef4998dd2065d12038220323f02c92dd86dcf523040ab8291426",
+    "stf-engine-adapters": "757492823b00bee842f72af8b24f527c1789a57b9438150cc629a127b0e7ff5a",
+    "stf-engine-asp": "c1199b6db2243b55c65bcdd49f006d666ff8811b94901faee68837dbcf120549",
+    "stf-engine-cedar": "fc179f6d5b3bed7dd701362cf09b3ebe6dc51ed47ea1ef361faf48cde0ddc020",
+    "stf-engine-core": "54eb63b5e695aa345427d03952ab8c3dea1196ec2ef7987cdc9260f4c9393f6f",
+    "stf-engine-rego": "328d63d83a388d87c2fd65f42fffe47a9ee78a717fdfa0b16d8a3506804aaa02",
+    "stf-scoring": "52c983ea8d9aa6aa1ae33b1d970960614086e46b3acee7f83993692050d3798d"
+  },
+  "gates": {
+    "leak_scan": true,
+    "dependency_closure": true,
+    "license_audit": true,
+    "deterministic_manifest": true
+  }
+}

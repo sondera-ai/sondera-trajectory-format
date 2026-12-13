@@ -1,0 +1,21 @@
+[package]
+name = "sondera-trajectory-transcript"
+version = "0.1.0"
+edition.workspace = true
+publish = false
+license = "Apache-2.0"
+repository = "https://github.com/sondera-ai/sondera-trajectory-format"
+description = "Immutable raw transcript ledger values: RawEvent, Capture, Writer, digests, identities, and RFC 6901 payload pointers"
+keywords = ["sondera", "trajectory", "transcript", "audit", "provenance"]
+categories = ["data-structures"]
+
+[dependencies]
+jiff = { workspace = true, features = ["serde"] }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+thiserror = { workspace = true }
+uuid = { workspace = true, features = ["serde"] }
+
+[lints]
+workspace = true

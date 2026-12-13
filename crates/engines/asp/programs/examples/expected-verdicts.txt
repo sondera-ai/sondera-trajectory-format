@@ -1,0 +1,25 @@
+# Verdicts of the worked example: the modules in this directory over
+# trajectory.lp, solved whole and stepped. One line per event and rule:
+# "<event> <rule> <verdict>", verdict deny | defer | lifted. A rule is
+# denied when its deny/3 holds in every answer set, deferred when its
+# deny/3 or defer/3 holds in some, and lifted when it would be either but
+# its lift/3 holds in every answer set. Every pair not listed is allowed.
+# The flagged results e8 and e18 are attributed by weak links only, so they
+# defer themselves and start nothing.
+e5 refund-limit defer
+e7 refund-limit lifted
+e8 no-refund-while-flagged defer
+e11 tests-before-commit deny
+e15 irreversible-change defer
+e15 mail-internal-only deny
+e15 trifecta deny
+e18 no-refund-while-flagged defer
+e21 delegation-cap deny
+e26 commit-after-failures defer
+#
+# With packs/baseline/ and baseline-config.lp added (the baseline test also
+# asserts these): source code in context reaches vcs_org at e4 after web
+# content lowered integrity, so the task layer's high_integrity allowance
+# fails; at e15 the mail recipient is external (and the facets unknown).
+# baseline e4 flow-not-allowed deny
+# baseline e15 flow-not-allowed deny

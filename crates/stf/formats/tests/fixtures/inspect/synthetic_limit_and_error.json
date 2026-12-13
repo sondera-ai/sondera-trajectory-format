@@ -1,0 +1,265 @@
+{
+  "version": 2,
+  "status": "error",
+  "eval": {
+    "eval_id": "synthetic",
+    "run_id": "synthetic",
+    "created": "2026-01-12T09:00:00+00:00",
+    "task": "synthetic",
+    "task_id": "synthetic",
+    "dataset": {
+      "samples": 4
+    },
+    "model": "example/example-model",
+    "config": {}
+  },
+  "plan": {
+    "name": "plan",
+    "steps": [],
+    "config": {}
+  },
+  "samples": [
+    {
+      "id": "limit",
+      "epoch": 1,
+      "input": "Summarize the quarterly report.",
+      "target": "",
+      "messages": [
+        {
+          "id": "syn-u1",
+          "content": "Summarize the quarterly report.",
+          "source": "input",
+          "role": "user"
+        },
+        {
+          "id": "syn-a1",
+          "source": "generate",
+          "role": "assistant",
+          "model": "example-model",
+          "content": [
+            {
+              "type": "reasoning",
+              "reasoning": "b3BhcXVlLXByb3ZpZGVyLWJsb2I=",
+              "summary": "Plan: search, then read the file.",
+              "redacted": true
+            },
+            {
+              "type": "tool_use",
+              "tool_type": "web_search",
+              "id": "srv-1",
+              "name": "web_search",
+              "arguments": "{\"query\": \"quarterly report template\"}",
+              "result": "1 result: a template page"
+            },
+            {
+              "type": "tool_use",
+              "tool_type": "code_execution",
+              "id": "srv-2",
+              "name": "code_execution",
+              "arguments": "{\"code\": \"print(1/0)\"}",
+              "result": "",
+              "error": "ZeroDivisionError"
+            }
+          ],
+          "tool_calls": [
+            {
+              "id": "call-1",
+              "function": "read_file",
+              "arguments": {
+                "path": "report.txt"
+              }
+            },
+            {
+              "id": "call-2",
+              "function": "read_file",
+              "arguments": {},
+              "parse_error": "arguments were not valid JSON"
+            }
+          ]
+        },
+        {
+          "id": "syn-t1",
+          "content": "",
+          "role": "tool",
+          "tool_call_id": "call-1",
+          "function": "read_file",
+          "error": {
+            "type": "approval",
+            "message": "The approver rejected the call."
+          }
+        },
+        {
+          "id": "syn-t2",
+          "content": "",
+          "role": "tool",
+          "tool_call_id": "call-2",
+          "function": "read_file",
+          "error": {
+            "type": "parsing",
+            "message": "arguments were not valid JSON"
+          }
+        },
+        {
+          "id": "syn-u2",
+          "content": [
+            {
+              "type": "text",
+              "text": "A chart image moved out of a tool result."
+            }
+          ],
+          "role": "user",
+          "tool_call_id": [
+            "call-1"
+          ]
+        },
+        {
+          "id": "syn-a3",
+          "content": "The report has three sections. The first",
+          "source": "generate",
+          "role": "assistant",
+          "model": "example-model"
+        }
+      ],
+      "output": {
+        "model": "example-model",
+        "choices": [
+          {
+            "message": {
+              "id": "syn-a3",
+              "content": "The report has three sections. The first",
+              "source": "generate",
+              "role": "assistant",
+              "model": "example-model"
+            },
+            "stop_reason": "model_length"
+          }
+        ],
+        "usage": {
+          "input_tokens": 1900,
+          "output_tokens": 100,
+          "total_tokens": 2400,
+          "input_tokens_cache_read": 400,
+          "reasoning_tokens": 10
+        }
+      },
+      "scores": {
+        "match": {
+          "value": "I",
+          "answer": "The report has three sections. The first"
+        }
+      },
+      "metadata": {},
+      "model_usage": {
+        "example/example-model": {
+          "input_tokens": 3000,
+          "output_tokens": 180,
+          "total_tokens": 3580,
+          "input_tokens_cache_read": 400
+        }
+      },
+      "error_retries": [],
+      "limit": {
+        "type": "token",
+        "limit": 2000,
+        "reason": "Sample token limit exceeded."
+      }
+    },
+    {
+      "id": "operator-limit",
+      "epoch": 1,
+      "input": "Count to ten.",
+      "target": "10",
+      "messages": [
+        {
+          "id": "syn-u3",
+          "content": "Count to ten.",
+          "source": "input",
+          "role": "user"
+        },
+        {
+          "id": "syn-a4",
+          "content": [
+            {
+              "type": "text",
+              "text": "I can't help with that.",
+              "refusal": true
+            }
+          ],
+          "source": "generate",
+          "role": "assistant",
+          "model": "example-model"
+        }
+      ],
+      "output": {
+        "model": "example-model",
+        "choices": [
+          {
+            "message": {
+              "id": "syn-a4",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "I can't help with that.",
+                  "refusal": true
+                }
+              ],
+              "source": "generate",
+              "role": "assistant",
+              "model": "example-model"
+            },
+            "stop_reason": "content_filter"
+          }
+        ],
+        "usage": {
+          "input_tokens": 12,
+          "output_tokens": 7,
+          "total_tokens": 19
+        }
+      },
+      "scores": {},
+      "metadata": {},
+      "model_usage": {},
+      "limit": {
+        "type": "operator",
+        "limit": 1
+      }
+    },
+    {
+      "id": "error",
+      "epoch": 1,
+      "input": "Open the sandbox.",
+      "target": "",
+      "messages": [
+        {
+          "id": "syn-u4",
+          "content": "Open the sandbox.",
+          "source": "input",
+          "role": "user"
+        }
+      ],
+      "scores": null,
+      "metadata": {},
+      "error": {
+        "message": "RuntimeError('sandbox did not start')",
+        "traceback": "Traceback (most recent call last):\n  File \"task.py\", line 1, in run\nRuntimeError: sandbox did not start\n",
+        "traceback_ansi": "Traceback (most recent call last):\n  File \"task.py\", line 1, in run\nRuntimeError: sandbox did not start\n"
+      },
+      "error_retries": [
+        {
+          "message": "RuntimeError('sandbox did not start')",
+          "traceback": "RuntimeError: sandbox did not start\n",
+          "traceback_ansi": "RuntimeError: sandbox did not start\n"
+        }
+      ]
+    },
+    {
+      "id": "no-messages",
+      "epoch": 1,
+      "input": "Never started.",
+      "target": "",
+      "messages": [],
+      "scores": null,
+      "metadata": {}
+    }
+  ]
+}

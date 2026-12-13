@@ -1,0 +1,9 @@
+agent_url: https://antigma.ai
+agent_display_name: "Ante"
+agent_org_display_name: "Antigma Labs"
+
+models:
+  - model_name: gemini-3-pro-preview
+    model_provider: Google
+    model_display_name: "Gemini 3 Pro"
+    model_org_display_name: "Google"

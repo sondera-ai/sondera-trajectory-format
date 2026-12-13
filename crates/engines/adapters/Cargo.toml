@@ -1,0 +1,29 @@
+[package]
+name = "stf-engine-adapters"
+version = "0.1.0"
+edition.workspace = true
+license = "Apache-2.0"
+publish = false
+repository = "https://github.com/sondera-ai/sondera-trajectory-format"
+description = "PolicyAdapter bridges for the STF-native reference engines, as stf-cli score and compare run them"
+
+[features]
+default = []
+
+[dependencies]
+sondera-trajectory-record = { workspace = true }
+sondera-trajectory-transcript = { workspace = true }
+stf-engine-cedar = { workspace = true }
+stf-engine-core = { workspace = true }
+stf-engine-rego = { workspace = true }
+stf-scoring = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true, features = ["rt"] }
+
+[dev-dependencies]
+serde_json = { workspace = true }
+sondera-trajectory-corpus = { workspace = true }
+tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }
+
+[lints]
+workspace = true

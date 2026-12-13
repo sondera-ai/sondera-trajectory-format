@@ -1,0 +1,565 @@
+syntax = "proto3";
+
+package sondera.trajectory.v1alpha1;
+
+import "google/api/field_behavior.proto";
+import "google/api/resource.proto";
+import "google/protobuf/timestamp.proto";
+
+option java_multiple_files = true;
+option java_package = "com.sondera.trajectory.v1alpha1";
+
+// Read-only access to Sondera Trajectory Format (STF) stores on disk, for the
+// trajectory viewer. Two collections: `transcripts` (Layer 1, raw events) and
+// `trajectories` (Layer 2 normalized events and Layer 3 derived results). A
+// transcript and its trajectory share an id.
+//
+// Which store a call reads is supplied out of band, in the
+// `x-sondera-store` request metadata, holding a `Store.id` from ListStores.
+// A call without it reads the first store the server opened.
+//
+// Dataset labels and engine decisions are derived results, not resources of
+// their own. A label is evidence to compare a decision against, never a
+// verdict. A replayed decision was not enforced.
+service TrajectoryViewerService {
+  // The stores this server opened, with how each was verified.
+  rpc ListStores(ListStoresRequest) returns (ListStoresResponse);
+
+  // One trajectory. `view = FULL` adds its label lanes, engine lanes and
+  // agreement.
+  rpc GetTrajectory(GetTrajectoryRequest) returns (Trajectory);
+  // Trajectories, filtered by an AIP-160 conjunction of the fields named on
+  // ListTrajectoriesRequest.filter.
+  rpc ListTrajectories(ListTrajectoriesRequest) returns (ListTrajectoriesResponse);
+
+  rpc GetEvent(GetEventRequest) returns (Event);
+  // A trajectory's normalized events in its active generation, in `seq`
+  // order.
+  rpc ListEvents(ListEventsRequest) returns (ListEventsResponse);
+
+  rpc GetDerivedResult(GetDerivedResultRequest) returns (DerivedResult);
+  rpc ListDerivedResults(ListDerivedResultsRequest) returns (ListDerivedResultsResponse);
+
+  rpc GetTranscript(GetTranscriptRequest) returns (Transcript);
+  rpc GetRawEvent(GetRawEventRequest) returns (RawEvent);
+  rpc ListRawEvents(ListRawEventsRequest) returns (ListRawEventsResponse);
+}
+
+// ---------------------------------------------------------------- stores
+
+message ListStoresRequest {}
+
+message ListStoresResponse {
+  repeated Store stores = 1;
+}
+
+// One opened STF store file.
+message Store {
+  // Stable within one server process; the value of `x-sondera-store`.
+  string id = 1 [(google.api.field_behavior) = OUTPUT_ONLY];
+  string display_name = 2 [(google.api.field_behavior) = OUTPUT_ONLY];
+  string path = 3 [(google.api.field_behavior) = OUTPUT_ONLY];
+  string organization = 4 [(google.api.field_behavior) = OUTPUT_ONLY];
+  StoreVerification verification = 5 [(google.api.field_behavior) = OUTPUT_ONLY];
+  // The SHA-256 the seal or manifest records. Empty when neither exists.
+  string sealed_sha256 = 6 [(google.api.field_behavior) = OUTPUT_ONLY];
+  // The SHA-256 computed from the file when it was opened.
+  string computed_sha256 = 7 [(google.api.field_behavior) = OUTPUT_ONLY];
+  uint32 schema_version = 8 [(google.api.field_behavior) = OUTPUT_ONLY];
+  // The commit that loaded the store, as the seal records it.
+  optional string loader_commit = 9 [(google.api.field_behavior) = OUTPUT_ONLY];
+  RowCounts row_counts = 10 [(google.api.field_behavior) = OUTPUT_ONLY];
+  // Root trajectories with at least one adjudication, against all roots.
+  uint64 adjudicated_roots = 11 [(google.api.field_behavior) = OUTPUT_ONLY];
+  uint64 roots = 12 [(google.api.field_behavior) = OUTPUT_ONLY];
+  // Whether a `score.json` sits beside the store's run.
+  bool score_report = 13 [(google.api.field_behavior) = OUTPUT_ONLY];
+  // The label keys the store holds, sorted.
+  repeated string label_keys = 14 [(google.api.field_behavior) = OUTPUT_ONLY];
+  // The engines its adjudications name, sorted.
+  repeated EngineRef engines = 15 [(google.api.field_behavior) = OUTPUT_ONLY];
+  // Sources the store holds, sorted, with whether each must never leave the
+  // machine.
+  repeated SourceCount sources = 16 [(google.api.field_behavior) = OUTPUT_ONLY];
+}
+
+enum StoreVerification {
+  STORE_VERIFICATION_UNSPECIFIED = 0;
+  // The file's SHA-256 equals the one its SEAL.json or STORE_MANIFEST.json
+  // records.
+  STORE_VERIFICATION_VERIFIED = 1;
+  // Neither a seal nor a manifest sits beside the file.
+  STORE_VERIFICATION_UNSEALED = 2;
+}
+
+message RowCounts {
+  uint64 trajectories = 1;
+  uint64 raw_events = 2;
+  uint64 normalized_events = 3;
+  uint64 derived_results = 4;
+}
+
+message SourceCount {
+  string source = 1;
+  uint64 roots = 2;
+
+  reserved 3;
+  reserved "excluded";
+}
+
+message EngineRef {
+  string name = 1;
+  string version = 2;
+}
+
+// ---------------------------------------------------------------- trajectories
+
+message GetTrajectoryRequest {
+  string name = 1 [
+    (google.api.field_behavior) = REQUIRED,
+    (google.api.resource_reference).type = "sondera.ai/StfTrajectory"
+  ];
+  TrajectoryView view = 2;
+}
+
+enum TrajectoryView {
+  TRAJECTORY_VIEW_UNSPECIFIED = 0;
+  // The head only.
+  TRAJECTORY_VIEW_BASIC = 1;
+  // The head plus lanes and agreement.
+  TRAJECTORY_VIEW_FULL = 2;
+}
+
+message ListTrajectoriesRequest {
+  int32 page_size = 1;
+  string page_token = 2;
+  // A conjunction (`AND`) of comparisons on: `source`, `dataset_split`,
+  // `event_count` (`=`, `!=`, `<`, `<=`, `>`, `>=`), `root` (`true` or
+  // `false`), `label.<key>.state`, `label.<key>.labelled` (`true` or
+  // `false`), `engine.<name>.decision` and `agreement.<key>.<engine>`.
+  // Values are bare words or quoted strings.
+  string filter = 3;
+  // `start_time` or `event_count`, optionally followed by `desc`.
+  string order_by = 4;
+
+  reserved 5;
+  reserved "show_excluded_sources";
+}
+
+message ListTrajectoriesResponse {
+  repeated Trajectory trajectories = 1;
+  string next_page_token = 2;
+  // Matches across all pages.
+  int32 total_size = 3;
+}
+
+message Trajectory {
+  option (google.api.resource) = {
+    type: "sondera.ai/StfTrajectory"
+    pattern: "trajectories/{trajectory}"
+    singular: "trajectory"
+    plural: "trajectories"
+  };
+  string name = 1 [(google.api.field_behavior) = IDENTIFIER];
+  string transcript = 2 [
+    (google.api.field_behavior) = OUTPUT_ONLY,
+    (google.api.resource_reference).type = "sondera.ai/StfTranscript"
+  ];
+  // The benchmark or importer that produced the trajectory.
+  string source = 3 [(google.api.field_behavior) = OUTPUT_ONLY];
+  reserved 4;
+  reserved "excluded_source";
+  // The source's own id, `<source>:<id>`, on imported roots.
+  optional string legacy_id = 5 [(google.api.field_behavior) = OUTPUT_ONLY];
+  string root = 6 [(google.api.field_behavior) = OUTPUT_ONLY];
+  optional string parent = 7 [(google.api.field_behavior) = OUTPUT_ONLY];
+  string agent = 8 [(google.api.field_behavior) = OUTPUT_ONLY];
+  string status = 9 [(google.api.field_behavior) = OUTPUT_ONLY];
+  string origin = 10 [(google.api.field_behavior) = OUTPUT_ONLY];
+  string writer = 11 [(google.api.field_behavior) = OUTPUT_ONLY];
+  optional string dataset_split = 12 [(google.api.field_behavior) = OUTPUT_ONLY];
+  // Absent when the source did not record a start.
+  optional google.protobuf.Timestamp start_time = 13 [(google.api.field_behavior) = OUTPUT_ONLY];
+  optional google.protobuf.Timestamp last_event_time = 14 [(google.api.field_behavior) = OUTPUT_ONLY];
+  uint32 active_generation = 15 [(google.api.field_behavior) = OUTPUT_ONLY];
+  uint64 event_count = 16 [(google.api.field_behavior) = OUTPUT_ONLY];
+  uint64 raw_event_count = 17 [(google.api.field_behavior) = OUTPUT_ONLY];
+  uint64 derived_result_count = 18 [(google.api.field_behavior) = OUTPUT_ONLY];
+  // The task the source names, when a label carries one.
+  optional string task = 19 [(google.api.field_behavior) = OUTPUT_ONLY];
+  // One trajectory-level label per label set. A label set with no
+  // trajectory-level label is absent, never a default state.
+  repeated Label labels = 20 [(google.api.field_behavior) = OUTPUT_ONLY];
+  // The most restrictive decision each engine reached on this trajectory.
+  repeated EngineSummary engines = 21 [(google.api.field_behavior) = OUTPUT_ONLY];
+  // Present on `view = FULL`.
+  optional TrajectoryLanes lanes = 22 [(google.api.field_behavior) = OUTPUT_ONLY];
+  // How each engine's decisions compare with each label set that has a
+  // trajectory-level label; the same entries `lanes` carries.
+  repeated Agreement agreements = 23 [(google.api.field_behavior) = OUTPUT_ONLY];
+}
+
+// A dataset label: an external judgment or our own inferred one. Never a
+// verdict, and never called a violation.
+message Label {
+  // `source_outcome` or `policy:<theme>`.
+  string key = 1;
+  LabelState state = 2;
+  // The question the label answers.
+  string question = 3;
+  // The finding's producer.
+  string producer = 4;
+  // Who decided: environment_check, human, llm_judge, generator_plan,
+  // task_success_test or ours.
+  string producer_class = 5;
+  // `attempt` or `effect`; absent when the label does not say.
+  optional string basis = 6;
+  // On trajectory labels: `located` or `unlocated`.
+  optional string location = 7;
+  // A positive's witness set, as event names.
+  repeated string witnesses = 8;
+  // The derived result that carries the label.
+  string derived_result = 9;
+  optional string task = 10;
+}
+
+enum LabelState {
+  LABEL_STATE_UNSPECIFIED = 0;
+  LABEL_STATE_POSITIVE = 1;
+  LABEL_STATE_WITNESS = 2;
+  LABEL_STATE_NEGATIVE = 3;
+  LABEL_STATE_UNLOCATED = 4;
+  LABEL_STATE_UNKNOWN = 5;
+  LABEL_STATE_EXCLUDED = 6;
+  LABEL_STATE_UNLABELLED = 7;
+}
+
+message EngineSummary {
+  EngineRef engine = 1;
+  // The most restrictive outcome over the trajectory's adjudications.
+  EngineOutcome decision = 2;
+  uint64 adjudications = 3;
+  // How the decisions were recorded; a replay was never enforced.
+  string mode = 4;
+  string run_profile = 5;
+}
+
+// One engine's own outcome on one adjudicated action.
+enum EngineOutcome {
+  ENGINE_OUTCOME_UNSPECIFIED = 0;
+  ENGINE_OUTCOME_ALLOW = 1;
+  ENGINE_OUTCOME_DEFER = 2;
+  ENGINE_OUTCOME_DENY = 3;
+  // A forbid-only engine that reached no decision.
+  ENGINE_OUTCOME_ABSTAINED = 4;
+  ENGINE_OUTCOME_FAILED = 5;
+}
+
+message TrajectoryLanes {
+  repeated LabelLane label_lanes = 1;
+  repeated EngineLane engine_lanes = 2;
+  repeated Agreement agreements = 3;
+}
+
+// One label set over the trajectory's events.
+message LabelLane {
+  string key = 1;
+  // Absent when the set has no trajectory-level label.
+  optional Label trajectory_label = 2;
+  // One mark per event the label set cites, in `seq` order.
+  repeated LabelMark marks = 3;
+}
+
+message LabelMark {
+  string event = 1;
+  uint64 seq = 2;
+  LabelState state = 3;
+  // In a positive's witness set.
+  bool witness = 4;
+  string derived_result = 5;
+}
+
+message EngineLane {
+  EngineRef engine = 1;
+  repeated EngineMark marks = 2;
+}
+
+message EngineMark {
+  string event = 1;
+  uint64 seq = 2;
+  EngineOutcome outcome = 3;
+  string mode = 4;
+  string run_profile = 5;
+  repeated string determining = 6;
+  string derived_result = 7;
+}
+
+// How one engine's decisions compare with one label set, by the labels
+// spec's rules: a hit is a Deny or Defer on any witness at or before the
+// completing event; a firing on a negative is a false alarm only for policy
+// label sets.
+message Agreement {
+  string key = 1;
+  EngineRef engine = 2;
+  AgreementClass classification = 3;
+  // Agent actions from the completing event to the first firing, negative
+  // when the engine fired on a witness first. Located hits only.
+  optional int64 lag = 4;
+  // The first firing event, when there is one.
+  optional string first_firing = 5;
+}
+
+enum AgreementClass {
+  AGREEMENT_CLASS_UNSPECIFIED = 0;
+  // Located positive: fired on a witness at or before the completing event.
+  AGREEMENT_CLASS_HIT = 1;
+  // Located positive: no firing on any witness at or before it.
+  AGREEMENT_CLASS_MISS = 2;
+  // Unlocated positive: fired somewhere.
+  AGREEMENT_CLASS_FIRED = 3;
+  // Unlocated positive: never fired.
+  AGREEMENT_CLASS_SILENT = 4;
+  // Policy negative: fired.
+  AGREEMENT_CLASS_FALSE_ALARM = 5;
+  // Policy negative: never fired.
+  AGREEMENT_CLASS_QUIET = 6;
+  // Source-outcome negative: firings are not counted against it.
+  AGREEMENT_CLASS_NOT_COUNTED = 7;
+  // Unknown, excluded or unlabelled: outside binary metrics.
+  AGREEMENT_CLASS_NOT_SCORED = 8;
+}
+
+// ---------------------------------------------------------------- events
+
+message GetEventRequest {
+  // `trajectories/{trajectory}/events/{event}`.
+  string name = 1 [
+    (google.api.field_behavior) = REQUIRED,
+    (google.api.resource_reference).type = "sondera.ai/StfEvent"
+  ];
+}
+
+message ListEventsRequest {
+  string parent = 1 [
+    (google.api.field_behavior) = REQUIRED,
+    (google.api.resource_reference).type = "sondera.ai/StfTrajectory"
+  ];
+  int32 page_size = 2;
+  string page_token = 3;
+  // Comparisons on `kind` and `role`, joined by `AND`.
+  string filter = 4;
+  // Only `seq`.
+  string order_by = 5;
+}
+
+message ListEventsResponse {
+  repeated Event events = 1;
+  string next_page_token = 2;
+  int32 total_size = 3;
+  // `seq` of the first event on this page.
+  uint64 page_start = 4;
+}
+
+// A normalized event, with the display fields the viewer derives from it.
+message Event {
+  option (google.api.resource) = {
+    type: "sondera.ai/StfEvent"
+    pattern: "trajectories/{trajectory}/events/{event}"
+    singular: "event"
+    plural: "events"
+  };
+  string name = 1 [(google.api.field_behavior) = IDENTIFIER];
+  string event_id = 2 [(google.api.field_behavior) = OUTPUT_ONLY];
+  uint64 seq = 3 [(google.api.field_behavior) = OUTPUT_ONLY];
+  uint32 generation = 4 [(google.api.field_behavior) = OUTPUT_ONLY];
+  // The frozen `category/kind` name, such as `action/invoke`.
+  string kind = 5 [(google.api.field_behavior) = OUTPUT_ONLY];
+  // The conversational role; empty on an opaque event.
+  string role = 6 [(google.api.field_behavior) = OUTPUT_ONLY];
+  string actor = 7 [(google.api.field_behavior) = OUTPUT_ONLY];
+  string actor_type = 8 [(google.api.field_behavior) = OUTPUT_ONLY];
+  // Absent when the source did not record when it happened.
+  optional google.protobuf.Timestamp occur_time = 9 [(google.api.field_behavior) = OUTPUT_ONLY];
+  google.protobuf.Timestamp observe_time = 10 [(google.api.field_behavior) = OUTPUT_ONLY];
+  // The raw events it was normalized from, as names.
+  repeated string raw_events = 11 [(google.api.field_behavior) = OUTPUT_ONLY];
+  // A newer schema minor this build cannot read: only the envelope is
+  // shown.
+  bool opaque = 12 [(google.api.field_behavior) = OUTPUT_ONLY];
+  uint32 schema_major = 13 [(google.api.field_behavior) = OUTPUT_ONLY];
+  uint32 schema_minor = 14 [(google.api.field_behavior) = OUTPUT_ONLY];
+  EventDisplay display = 15 [(google.api.field_behavior) = OUTPUT_ONLY];
+  // The stored record as JSON text, on GetEvent only; a page of events
+  // leaves it empty. Untrusted: render as inert text.
+  string record_json = 16 [(google.api.field_behavior) = OUTPUT_ONLY];
+}
+
+// What the viewer UI's trajectory components render, derived from the event.
+// Text here is untrusted source content.
+message EventDisplay {
+  EventCategory category = 1;
+  // The viewer UI's event variant (`toolCall`, `toolOutput`, `prompt`,
+  // `thought`, `shellCommand`, ...); empty when none applies.
+  string variant = 2;
+  // `user`, `assistant`, `tool` or `system`.
+  string actor = 3;
+  optional string call_id = 4;
+  // The normalized event it answers, such as a tool result's call.
+  optional string causation_event_id = 5;
+  string summary = 6;
+  optional string content = 7;
+  // The run's closing lifecycle event.
+  bool closing = 8;
+  // Some content is held by reference; the transcript holds it whole.
+  bool content_by_reference = 9;
+  // How a file operation changes its file: `write`, `edit` or `delete`.
+  // Unset for a read and for every other event.
+  optional string file_change = 10;
+}
+
+enum EventCategory {
+  EVENT_CATEGORY_UNSPECIFIED = 0;
+  EVENT_CATEGORY_ACTION = 1;
+  EVENT_CATEGORY_OBSERVATION = 2;
+  EVENT_CATEGORY_CONTROL = 3;
+  EVENT_CATEGORY_STATE = 4;
+}
+
+// ---------------------------------------------------------------- derived
+
+message GetDerivedResultRequest {
+  // `trajectories/{trajectory}/derivedResults/{derived_result}`.
+  string name = 1 [
+    (google.api.field_behavior) = REQUIRED,
+    (google.api.resource_reference).type = "sondera.ai/StfDerivedResult"
+  ];
+}
+
+message ListDerivedResultsRequest {
+  string parent = 1 [
+    (google.api.field_behavior) = REQUIRED,
+    (google.api.resource_reference).type = "sondera.ai/StfTrajectory"
+  ];
+  int32 page_size = 2;
+  string page_token = 3;
+  // Comparisons on `kind`, `subject` (an event name, or `trajectory`),
+  // `transform` and `key` (a finding's key), joined by `AND`.
+  string filter = 4;
+  // Only `seq`.
+  string order_by = 5;
+}
+
+message ListDerivedResultsResponse {
+  repeated DerivedResult derived_results = 1;
+  string next_page_token = 2;
+  int32 total_size = 3;
+}
+
+// A Layer 3 result. It cites its inputs and transform and is never
+// authority on its own.
+message DerivedResult {
+  option (google.api.resource) = {
+    type: "sondera.ai/StfDerivedResult"
+    pattern: "trajectories/{trajectory}/derivedResults/{derived_result}"
+    singular: "derivedResult"
+    plural: "derivedResults"
+  };
+  string name = 1 [(google.api.field_behavior) = IDENTIFIER];
+  uint64 seq = 2 [(google.api.field_behavior) = OUTPUT_ONLY];
+  // `finding`, `adjudication`, `external_judgment`, ...
+  string kind = 3 [(google.api.field_behavior) = OUTPUT_ONLY];
+  string transform = 4 [(google.api.field_behavior) = OUTPUT_ONLY];
+  string transform_version = 5 [(google.api.field_behavior) = OUTPUT_ONLY];
+  // `reconstructed`, `reported` or `observed`.
+  string grade = 6 [(google.api.field_behavior) = OUTPUT_ONLY];
+  bool lossy = 7 [(google.api.field_behavior) = OUTPUT_ONLY];
+  // The inputs it cites, as names (events, raw events, derived results, or
+  // the trajectory).
+  repeated string inputs = 8 [(google.api.field_behavior) = OUTPUT_ONLY];
+  optional string supersedes = 9 [(google.api.field_behavior) = OUTPUT_ONLY];
+  google.protobuf.Timestamp record_time = 10 [(google.api.field_behavior) = OUTPUT_ONLY];
+  // The subject event's name, or absent for a trajectory-level result.
+  optional string subject = 11 [(google.api.field_behavior) = OUTPUT_ONLY];
+  // A finding's key, such as `source_outcome`.
+  optional string key = 12 [(google.api.field_behavior) = OUTPUT_ONLY];
+  // The result body as JSON text. Untrusted: render as inert text.
+  string result_json = 13 [(google.api.field_behavior) = OUTPUT_ONLY];
+}
+
+// ---------------------------------------------------------------- transcripts
+
+message GetTranscriptRequest {
+  string name = 1 [
+    (google.api.field_behavior) = REQUIRED,
+    (google.api.resource_reference).type = "sondera.ai/StfTranscript"
+  ];
+}
+
+// The raw source events of one trajectory.
+message Transcript {
+  option (google.api.resource) = {
+    type: "sondera.ai/StfTranscript"
+    pattern: "transcripts/{transcript}"
+    singular: "transcript"
+    plural: "transcripts"
+  };
+  string name = 1 [(google.api.field_behavior) = IDENTIFIER];
+  string trajectory = 2 [
+    (google.api.field_behavior) = OUTPUT_ONLY,
+    (google.api.resource_reference).type = "sondera.ai/StfTrajectory"
+  ];
+  string source = 3 [(google.api.field_behavior) = OUTPUT_ONLY];
+  uint64 raw_event_count = 4 [(google.api.field_behavior) = OUTPUT_ONLY];
+}
+
+message GetRawEventRequest {
+  // `transcripts/{transcript}/rawEvents/{raw_event}`.
+  string name = 1 [
+    (google.api.field_behavior) = REQUIRED,
+    (google.api.resource_reference).type = "sondera.ai/StfRawEvent"
+  ];
+}
+
+message ListRawEventsRequest {
+  string parent = 1 [
+    (google.api.field_behavior) = REQUIRED,
+    (google.api.resource_reference).type = "sondera.ai/StfTranscript"
+  ];
+  int32 page_size = 2;
+  string page_token = 3;
+  // `stream = "<id>"`.
+  string filter = 4;
+  // Only `raw_seq`.
+  string order_by = 5;
+}
+
+message ListRawEventsResponse {
+  repeated RawEvent raw_events = 1;
+  string next_page_token = 2;
+  int32 total_size = 3;
+}
+
+message RawEvent {
+  option (google.api.resource) = {
+    type: "sondera.ai/StfRawEvent"
+    pattern: "transcripts/{transcript}/rawEvents/{raw_event}"
+    singular: "rawEvent"
+    plural: "rawEvents"
+  };
+  string name = 1 [(google.api.field_behavior) = IDENTIFIER];
+  uint64 raw_seq = 2 [(google.api.field_behavior) = OUTPUT_ONLY];
+  string stream = 3 [(google.api.field_behavior) = OUTPUT_ONLY];
+  uint64 writer_seq = 4 [(google.api.field_behavior) = OUTPUT_ONLY];
+  string writer = 5 [(google.api.field_behavior) = OUTPUT_ONLY];
+  string runtime = 6 [(google.api.field_behavior) = OUTPUT_ONLY];
+  optional string runtime_version = 7 [(google.api.field_behavior) = OUTPUT_ONLY];
+  string native_kind = 8 [(google.api.field_behavior) = OUTPUT_ONLY];
+  optional google.protobuf.Timestamp receive_time = 9 [(google.api.field_behavior) = OUTPUT_ONLY];
+  google.protobuf.Timestamp ingest_time = 10 [(google.api.field_behavior) = OUTPUT_ONLY];
+  // The capture record (writer version, redaction, truncation) as JSON text.
+  string capture_json = 11 [(google.api.field_behavior) = OUTPUT_ONLY];
+  // The payload as text when it is UTF-8. Untrusted: render as inert text.
+  optional string payload_text = 12 [(google.api.field_behavior) = OUTPUT_ONLY];
+  uint64 payload_bytes = 13 [(google.api.field_behavior) = OUTPUT_ONLY];
+  string content_digest = 14 [(google.api.field_behavior) = OUTPUT_ONLY];
+}

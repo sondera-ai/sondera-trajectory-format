@@ -1,0 +1,25 @@
+{
+  "name": "stf-viewer",
+  "private": true,
+  "packageManager": "bun@1.4.4",
+  "workspaces": [
+    "ui",
+    "packages/*"
+  ],
+  "scripts": {
+    "generate": "bun run --cwd packages/trajectory-proto generate",
+    "check": "bun run --cwd packages/trajectory-proto check && bun run --cwd ui check",
+    "build": "bun run --cwd packages/trajectory-proto generate && bun run --cwd ui build",
+    "dev": "bun run --cwd packages/trajectory-proto generate && bun run --cwd ui dev"
+  },
+  "overrides": {
+    "@types/lodash": "4.17.26",
+    "argparse": "2.0.1",
+    "cookie": "0.7.2",
+    "dompurify": "3.4.17",
+    "ip-address": "10.7.4",
+    "undici": "7.29.1",
+    "uuid": "11.1.1",
+    "zod": "4.6.6"
+  }
+}

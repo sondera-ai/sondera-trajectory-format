@@ -1,0 +1,36 @@
+# Each step, solved by `zetesis solve <step> --all --json` from this
+# directory. One line per fact: "<step> <key> <value>...".
+#   route <route>        how zetesis certified the answer sets
+#   readings <n>         answer sets checked, before any #project
+#   answer_sets <n>      answer sets published, after #project
+#   optima <n>           tied optimal answer sets, the optimum proved
+#   verdict <event> <v>  per rule: deny when its deny/3 holds in every
+#                        answer set, defer when its deny/3 or defer/3 holds
+#                        in some, lifted when it would be either and its
+#                        lift/3 holds in every answer set. An event takes
+#                        the strongest of deny, defer, lifted; an event
+#                        with none is allow, listed or not.
+1-facts.lp route positive_consequences
+1-facts.lp readings 1
+1-facts.lp verdict e5 deny
+1-facts.lp verdict e7 deny
+1-facts.lp verdict e8 allow
+2-state.lp route stratified_consequences
+2-state.lp readings 1
+2-state.lp verdict e5 allow
+2-state.lp verdict e7 deny
+2-state.lp verdict e8 allow
+3-exception.lp route stratified_consequences
+3-exception.lp readings 1
+3-exception.lp verdict e7 allow
+3-lift.lp route stratified_consequences
+3-lift.lp readings 1
+3-lift.lp verdict e7 lifted
+4-choice.lp route tight_support
+4-choice.lp readings 8
+4-choice.lp answer_sets 2
+4-choice.lp verdict e5 defer
+4-choice.lp verdict e7 deny
+4-choice.lp verdict e8 allow
+5-select.lp route tight_support
+5-select.lp optima 2

@@ -1,0 +1,952 @@
+/* `source(none)` turns OFF Tailwind v4's automatic content detection, and the
+   sources are named explicitly instead — here and by each consumer.
+   Auto-detection resolves its scan root by walking up to the enclosing git
+   repository, so what Tailwind read depended on where the tree happened to sit.
+   Checked out on its own that was this package; built inside a larger
+   repository the sweep took all of it, build output included, and the build
+   was SIGKILLed part-way through `transforming...` with no diagnostic.
+   Declaring the sources makes the scan a property of the stylesheet rather than
+   of the build's working directory. */
+@import 'tailwindcss' source(none);
+@import 'tw-animate-css';
+
+/* Theme is driven by the `data-theme` attribute on <html> — set pre-paint by the
+   inline script in app.html and reactively by the app — NOT by the OS
+   prefers-color-scheme. Wire Tailwind's dark:/light: variants to that attribute
+   so utilities like `light:border-black/10` target the *active* theme. Dark is
+   the default, so bare utilities are the dark treatment and `light:` is the
+   override. */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+@custom-variant light (&:where([data-theme='light'], [data-theme='light'] *));
+
+/* ═══════════════════════════════════════════════════════════════
+   FONTS — all self-hosted, SIL OFL 1.1, served from /fonts (static/fonts,
+   each with its licence text beside it).
+     • Overused Grotesk — the sans + display face (variable 300–900 +
+       true italics). The main body font, everywhere.
+     • Commit Mono — the mono face (numerics / ids / code / timestamps).
+   ═══════════════════════════════════════════════════════════════ */
+@font-face {
+	font-family: 'Commit Mono';
+	src: url('/fonts/CommitMono-400.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Commit Mono';
+	src: url('/fonts/CommitMono-500.woff2') format('woff2');
+	font-weight: 500;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Commit Mono';
+	src: url('/fonts/CommitMono-700.woff2') format('woff2');
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}
+
+/* Overused Grotesk — the body / sans + display face (self-hosted, SIL OFL 1.1).
+   One variable woff2 supplies the full 300–900 weight axis (so font-medium /
+   font-semibold render as TRUE 500 / 600, not a 400/700 fallback); true italics
+   load as statics since the VF has no italic axis. */
+@font-face {
+	font-family: 'Overused Grotesk';
+	src: url('/fonts/OverusedGrotesk-VF.woff2') format('woff2');
+	font-weight: 300 900;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Overused Grotesk';
+	src: url('/fonts/OverusedGrotesk-Italic.woff2') format('woff2');
+	font-weight: 400;
+	font-style: italic;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Overused Grotesk';
+	src: url('/fonts/OverusedGrotesk-BoldItalic.woff2') format('woff2');
+	font-weight: 700;
+	font-style: italic;
+	font-display: swap;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   DESIGN TOKENS  —  dark-first, fluid surfaces
+   ───────────────────────────────────────────────────────────────
+   Two ideas define the visual language:
+
+     1. FLUID SURFACES (borderless elevation).
+        Depth is carried by an 8-level surface ramp + a cumulative
+        shadow ladder (1·3·6·12·24·48·96 blur), NOT by a hard 1px
+        border. A translucent shadow RING is the hairline. Dark
+        steps an even cool-graphite ramp; light flattens to white
+        by level 3 and lets the shadow carry elevation.
+        Level 1 = app canvas. Use the lowest level that still reads
+        above the layer beneath it (panel 2, card 3, popover 4,
+        drawer/dialog 5–6, toast 6, tooltip 7).
+
+     2. TYPE AS IDENTITY.
+        Overused Grotesk uppercase eyebrows (text-2xs) label sections;
+        Commit Mono tabular-nums for numerics/CLI. Quiet chrome +
+        loud typography keeps users oriented across many panels.
+
+   Brand green is unchanged — it still ENCODES MEANING, never
+   decorates: electric=action/allow/success, amber=warn/monitor,
+   blue=info/observe, coral=deny/destructive, violet=numeric/rare.
+
+   Older token NAMES are kept and pointed onto the ramp
+   (canvas→elev-1, surface/panel→elev-2, card→elev-3, raised→elev-4)
+   so primitives using them keep resolving alongside
+   `bg-elev-*` / `shadow-elev-*` and the <Surface> primitive.
+   ═══════════════════════════════════════════════════════════════ */
+
+:root,
+[data-theme='dark'] {
+	color-scheme: dark;
+
+	/* ── Brand palette (mint is primary) ──────────────────────── */
+	--brand-electric: #81ddb4; /* primary action, success, allow */
+	--brand-tactile: #569378; /* hover/pressed of the primary */
+	--brand-deep: #1e3a2f; /* tinted brand backgrounds */
+	--brand-glow: rgba(129, 221, 180, 0.4);
+	--brand-glow-soft: rgba(129, 221, 180, 0.12);
+
+	/* Secondary brand accent — olive chartreuse. A second
+	   brand note alongside the mint; use sparingly (highlights, data). */
+	--brand-olive: #b5c055;
+	--brand-olive-soft: rgba(181, 192, 85, 0.14);
+
+	/* ── Semantic accents ────────────────────────────────────────
+	   coral=deny/destructive · critical=hardest deny / critical severity ·
+	   orange=high / escalate · amber=warn/monitor · blue=info/observe (steel) ·
+	   cyan=live / bright info · success=healthy (sage) · violet=numeric/rare */
+	--accent-amber: #ffbe4e; /* warning, escalate, monitor */
+	--accent-blue: #98c7de; /* info, observe (desaturated steel) */
+	--accent-cyan: #55c3fa; /* live, bright info, real-time */
+	--accent-coral: #ff5c5c; /* destructive, deny, error */
+	--accent-critical: #ff2a2a; /* critical severity, hardest deny */
+	--accent-orange: #ff8569; /* high severity, escalate */
+	--accent-success: #8bc69a; /* healthy / pass (distinct sage green) */
+	--accent-violet: #c8a0ff; /* numerics, rare states */
+
+	/* Tinted info-badge surfaces */
+	--tint-teal: #2d474f;
+	--tint-navy: #1b2c3b;
+
+	/* ── Neutral ramp (COOL GRAPHITE — a whisper of green-blue so it
+	      harmonizes with electric green; not a warm ramp).
+	      DARK-THEME-ONLY raw palette: these are never re-declared under
+	      [data-theme='light'], so `bg-neutral-*` utilities silently paint
+	      graphite in light mode. Components must use the semantic tokens
+	      (elev-*, fg-*, well) — the raw ramp exists only to derive them. ── */
+	--neutral-1000: #08090a;
+	--neutral-950: #0e1011;
+	--neutral-900: #141618;
+	--neutral-850: #191c1e;
+	--neutral-800: #1f2224;
+	--neutral-750: #25282b;
+	--neutral-700: #2b2f32;
+	--neutral-600: #33373b;
+	--neutral-500: #444a4f;
+	--neutral-400: #626a70;
+	--neutral-300: #8b949b;
+	--neutral-200: #b0b8be;
+	--neutral-100: #d3d8dc;
+	--neutral-50: #e6e9eb;
+	--neutral-0: #f7f8f9;
+
+	/* ── Fluid surface ramp — 8 levels, even cool-graphite steps ──
+	      Level 1 IS the canvas. Each step ≈ +6 luminance: enough to
+	      read a layer boundary, small enough not to fragment. */
+	--elev-1: #0e1011; /* app canvas / page ground */
+	--elev-2: #141618; /* panels, fixed chrome, sidebar */
+	--elev-3: #191c1e; /* cards inside panels */
+	--elev-4: #1f2224; /* popovers, dropdowns, palette */
+	--elev-5: #25282b; /* dialogs, drawers */
+	--elev-6: #2b2f32; /* toasts, stacked overlays */
+	--elev-7: #313539; /* tooltips, top of the stack */
+	--elev-8: #383c40; /* max lift */
+	--well: #090a0b; /* recessed — inputs, code (below canvas) */
+
+	/* ── Legacy surface aliases (re-pointed onto the fluid ramp) ── */
+	--canvas: var(--elev-1);
+	--surface: var(--elev-2);
+	--panel: var(--elev-2);
+	--card: var(--elev-3);
+	--raised: var(--elev-4);
+
+	/* ── Foreground ─────────────────────────────────────────── */
+	--fg: var(--neutral-50); /* primary text — AAA on every surface */
+	--fg-muted: #9aa3aa; /* secondary text — AA ≈6.5:1 (lifted from neutral-300 #8b949b for legibility) */
+	--fg-subtle: #838c93; /* tertiary / metadata — AA ≥4.7:1 (was neutral-400 #626a70, which FAILED AA) */
+	--fg-disabled: var(--neutral-500); /* de-emphasized on purpose; disabled text is WCAG-exempt */
+	--fg-inverse: var(--neutral-1000); /* on green / on light */
+
+	/* ── Borders — translucent RINGS, not opaque lines (borderless) ─
+	      Elevation is the primary separator; these are the faint
+	      hairline glints that ride on top of a surface at any level. */
+	--hairline: rgba(
+		255,
+		255,
+		255,
+		0.09
+	); /* row / internal dividers — lifted for legibility on dark surfaces */
+	--border: rgba(
+		255,
+		255,
+		255,
+		0.12
+	); /* default surface ring — lifted for legibility on dark surfaces */
+	--border-strong: rgba(255, 255, 255, 0.16); /* focused inputs, active */
+	--border-bright: rgba(255, 255, 255, 0.06); /* top-edge glint */
+
+	/* ── Element overlays (state washes that read at ANY level) ──
+	      A <Surface> sets --surface-bg to its level color; interactive
+	      children tint off it with color-mix so hover/selected look
+	      consistent whether the surface is elev-2 or elev-6. */
+	--surface-bg: var(--elev-1);
+	--element-hover: color-mix(in srgb, var(--surface-bg), #fff 4%);
+	--element-active: color-mix(in srgb, var(--surface-bg), #fff 8%);
+	--element-selected: color-mix(in srgb, var(--brand-electric) 12%, transparent);
+
+	/* ── Semantic shadcn-svelte aliases ─────────────────────── */
+	--background: var(--canvas);
+	--foreground: var(--fg);
+	--card-bg: var(--card);
+	--card-foreground: var(--fg);
+	--popover: var(--raised);
+	--popover-foreground: var(--fg);
+	--primary: var(--brand-electric);
+	--primary-foreground: var(--fg-inverse);
+	--secondary: var(--elev-4);
+	--secondary-foreground: var(--fg);
+	--muted: var(--elev-3);
+	--muted-foreground: var(--fg-muted);
+	--accent: var(--brand-glow-soft);
+	--accent-foreground: var(--fg);
+	--destructive: var(--accent-coral);
+	--destructive-foreground: var(--fg-inverse);
+	--success: var(--brand-electric);
+	--warning: var(--accent-amber);
+	--info: var(--accent-blue);
+	--input: var(--well);
+	--ring: var(--brand-glow);
+
+	/* ── Chart palette ──────────────────────────────────────── */
+	--chart-1: var(--brand-electric);
+	--chart-2: var(--accent-blue);
+	--chart-3: var(--accent-amber);
+	--chart-4: var(--accent-coral);
+	--chart-5: var(--accent-violet);
+
+	/* ── Radii (softened toward the new language) ───────────── */
+	--radius-none: 0;
+	--radius-xs: 2px; /* chips, technical refs */
+	--radius-sm: 4px; /* small controls, badges */
+	--radius-md: 8px; /* cards, inputs, buttons (default) */
+	--radius-lg: 10px; /* panels, large buttons */
+	--radius-xl: 14px; /* dialogs, drawers */
+	--radius-pill: 9999px;
+	--radius: var(--radius-md);
+
+	/* ── Typography (unchanged — the type IS the identity) ──── */
+	--font-sans:
+		'Overused Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+		'Helvetica Neue', Arial, sans-serif;
+	--font-display: var(--font-sans); /* Overused Grotesk — one grotesk for body + display */
+	--font-mono:
+		'Commit Mono', ui-monospace, 'SF Mono', 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+
+	/* ── Fluid elevation shadow ladder ──────────────────────────
+	   Borderless: the base ring (a translucent 1px box-shadow) REPLACES
+	   the CSS border, plus a top-edge highlight. Higher levels stack a
+	   larger, softer drop (fluid's 1·3·6·12·24·48·96 blur ladder). Bind
+	   these to `shadow-elev-1..8`; pair with a `bg-elev-N` at the same N,
+	   or just use the <Surface level={N}> primitive. */
+	--elev-ring: inset 0 1px 0 0 rgba(255, 255, 255, 0.05), 0 0 0 1px rgba(255, 255, 255, 0.06);
+	--shadow-elev-1: var(--elev-ring);
+	--shadow-elev-2: var(--elev-ring), 0 1px 1px -0.5px rgba(0, 0, 0, 0.24);
+	--shadow-elev-3:
+		var(--elev-ring), 0 1px 1px -0.5px rgba(0, 0, 0, 0.24), 0 3px 3px -1.5px rgba(0, 0, 0, 0.24);
+	--shadow-elev-4:
+		var(--elev-ring), 0 1px 1px -0.5px rgba(0, 0, 0, 0.24), 0 3px 3px -1.5px rgba(0, 0, 0, 0.24),
+		0 6px 6px -3px rgba(0, 0, 0, 0.26);
+	--shadow-elev-5:
+		var(--elev-ring), 0 1px 1px -0.5px rgba(0, 0, 0, 0.24), 0 3px 3px -1.5px rgba(0, 0, 0, 0.24),
+		0 6px 6px -3px rgba(0, 0, 0, 0.26), 0 12px 12px -6px rgba(0, 0, 0, 0.28);
+	--shadow-elev-6:
+		var(--elev-ring), 0 1px 1px -0.5px rgba(0, 0, 0, 0.24), 0 3px 3px -1.5px rgba(0, 0, 0, 0.24),
+		0 6px 6px -3px rgba(0, 0, 0, 0.26), 0 12px 12px -6px rgba(0, 0, 0, 0.28),
+		0 24px 24px -12px rgba(0, 0, 0, 0.3);
+	--shadow-elev-7:
+		var(--elev-ring), 0 1px 1px -0.5px rgba(0, 0, 0, 0.24), 0 3px 3px -1.5px rgba(0, 0, 0, 0.24),
+		0 6px 6px -3px rgba(0, 0, 0, 0.26), 0 12px 12px -6px rgba(0, 0, 0, 0.28),
+		0 24px 24px -12px rgba(0, 0, 0, 0.3), 0 48px 48px -24px rgba(0, 0, 0, 0.32);
+	--shadow-elev-8:
+		var(--elev-ring), 0 1px 1px -0.5px rgba(0, 0, 0, 0.24), 0 3px 3px -1.5px rgba(0, 0, 0, 0.24),
+		0 6px 6px -3px rgba(0, 0, 0, 0.26), 0 12px 12px -6px rgba(0, 0, 0, 0.28),
+		0 24px 24px -12px rgba(0, 0, 0, 0.3), 0 48px 48px -24px rgba(0, 0, 0, 0.32),
+		0 96px 96px -48px rgba(0, 0, 0, 0.34);
+
+	/* ── Control shadow — the ONE tactile shadow (mostly-flat now) ──
+	   No pronounced neumorphism. Interactive controls get a
+	   crisp edge ring + a small seat drop; the faux top/bottom-gradient
+	   layering is gone. */
+	--control-ring: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+	--control-seat: 0 1px 2px rgba(0, 0, 0, 0.3);
+	--shadow-control: var(--control-ring), var(--control-seat);
+	--shadow-control-hover: inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 2px 4px rgba(0, 0, 0, 0.34);
+	--shadow-control-inset: inset 0 1px 2px rgba(0, 0, 0, 0.4);
+
+	/* Primary (brand) button — flat solid: crisp edge ring in the brand
+	   colour + a small seat drop. No faux gradient. */
+	--btn-primary-shadow:
+		inset 0 0 0 1px color-mix(in srgb, var(--brand-electric), #000 22%),
+		0 1px 2px rgba(0, 0, 0, 0.28);
+	--btn-primary-shadow-hover:
+		inset 0 0 0 1px color-mix(in srgb, var(--brand-tactile), #000 12%),
+		0 2px 5px rgba(0, 0, 0, 0.32);
+	--btn-primary-shadow-active: inset 0 1px 2px rgba(0, 0, 0, 0.28);
+	--btn-primary-active-filter: brightness(0.95) saturate(1.04);
+
+	/* ── Motion — Searchlight's discipline, expressed as tokens ──────
+	   Static state swaps (brightness / colour) should be SNAPPY: use
+	   --dur-fast with --ease-standard, or no transition at all. Real
+	   movement (reveals, sliding indicators, popovers) uses --ease-pop
+	   with a spring-like curve. Never transition colour AND transform on
+	   the same slow duration. Disabled under prefers-reduced-motion. */
+	--dur-instant: 0ms;
+	--dur-fast: 120ms; /* hover/press state swaps */
+	--dur-base: 180ms; /* most transitions */
+	--dur-slow: 280ms; /* panel/detail reveals */
+	--ease-standard: cubic-bezier(0.2, 0, 0, 1); /* accelerate-out */
+	--ease-pop: cubic-bezier(0.22, 1, 0.36, 1); /* spring-like, overshoot-free */
+	--ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+	/* ── Interaction overlays (raw-CSS washes; theme-aware) ────── */
+	--wash-subtle: rgba(255, 255, 255, 0.02);
+	--wash-hover: rgba(255, 255, 255, 0.04);
+	--wash-active: rgba(255, 255, 255, 0.08);
+	--edge-glint: rgba(255, 255, 255, 0.22);
+	--edge-inset: rgba(255, 255, 255, 0.18);
+	--cell-hover-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+	--dot-grid: rgba(255, 255, 255, 0.05);
+	--shadow-drag: 0 20px 48px rgba(0, 0, 0, 0.55);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   LIGHT THEME  —  fluid surfaces flatten to white; shadow carries lift
+   ───────────────────────────────────────────────────────────────
+   Panels are pure white and pop off a cool-gray canvas. Elevation
+   reads by SHADOW + translucent ring, not by getting lighter (you hit
+   the white ceiling by level 3). `well` is the one recessed surface.
+   Brand + accents re-tune DEEPER so the pastels legible on near-black
+   don't wash out on white — charts, badges, text-brand-electric all
+   inherit these from one place.
+   ═══════════════════════════════════════════════════════════════ */
+[data-theme='light'] {
+	color-scheme: light;
+
+	--brand-electric: #127f59; /* deepened — white-on-fill now AA (4.99:1) */
+	--brand-tactile: #0b6a49; /* hover/pressed — kept a clear step below electric */
+	--brand-deep: #d7efe4;
+	--brand-glow: rgba(18, 127, 89, 0.32);
+	--brand-glow-soft: rgba(18, 127, 89, 0.1);
+
+	--brand-olive: #6f7a1e; /* deeper olive that reads on white */
+	--brand-olive-soft: rgba(111, 122, 30, 0.14);
+
+	/* Accents — deepened so each clears WCAG AA (>=4.5:1) as small
+	   text on white, which also fixes white-text-on-fill for solid badges. */
+	--accent-amber: #99650a; /* 4.98:1 */
+	--accent-blue: #3d6b86; /* deep steel — 5.76:1 */
+	--accent-cyan: #0d77ac; /* deep cyan — 4.94:1 */
+	--accent-coral: #d1352c; /* 4.93:1 */
+	--accent-critical: #c81a12; /* deep hot red — 5.81:1 */
+	--accent-orange: #c2492a; /* deep orange — 4.91:1 */
+	--accent-success: #26804a; /* deep sage — 4.92:1 */
+	--accent-violet: #7c46c6; /* 5.92:1 */
+
+	--tint-teal: #dcecf0; /* pale teal info-badge bg */
+	--tint-navy: #e3e9f1; /* pale navy info-badge bg */
+
+	/* Fluid surfaces — flatten to white by L3 */
+	--elev-1: #eef1f5; /* canvas */
+	--elev-2: #f7f9fb; /* panels, chrome */
+	--elev-3: #ffffff; /* cards */
+	--elev-4: #ffffff; /* popovers */
+	--elev-5: #ffffff; /* dialogs, drawers */
+	--elev-6: #ffffff;
+	--elev-7: #ffffff;
+	--elev-8: #ffffff;
+	--well: #e7ebf1; /* the one recessed surface */
+
+	--canvas: var(--elev-1);
+	--surface: var(--elev-2);
+	--panel: var(--elev-2);
+	--card: var(--elev-3);
+	--raised: var(--elev-4);
+
+	--fg: #10131a;
+	--fg-muted: #4d5765; /* AA ≈6.5–7.3:1 */
+	--fg-subtle: #646d7b; /* tertiary / metadata — AA ≥4.6:1 (was #6c7686 = 4.05, failed on canvas) */
+	--fg-disabled: #a3acb9; /* de-emphasized on purpose; WCAG-exempt */
+	--fg-inverse: #ffffff;
+
+	--hairline: rgba(15, 23, 42, 0.07);
+	--border: rgba(15, 23, 42, 0.1);
+	--border-strong: rgba(15, 23, 42, 0.2);
+	--border-bright: rgba(255, 255, 255, 0.7);
+
+	--surface-bg: var(--elev-1);
+	--element-hover: color-mix(in srgb, var(--surface-bg), #000 3%);
+	--element-active: color-mix(in srgb, var(--surface-bg), #000 6%);
+	--element-selected: color-mix(in srgb, var(--brand-electric) 12%, transparent);
+
+	--background: var(--canvas);
+	--foreground: var(--fg);
+	--card-bg: var(--card);
+	--card-foreground: var(--fg);
+	--popover: var(--raised);
+	--popover-foreground: var(--fg);
+	--primary: var(--brand-electric);
+	--primary-foreground: #ffffff;
+	--secondary: #e9edf3;
+	--secondary-foreground: var(--fg);
+	--muted: #e9edf3;
+	--muted-foreground: var(--fg-muted);
+	--accent: rgba(21, 151, 106, 0.12);
+	--accent-foreground: var(--brand-tactile);
+	--destructive: var(--accent-coral);
+	--destructive-foreground: #ffffff;
+	--success: var(--brand-electric);
+	--warning: var(--accent-amber);
+	--info: var(--accent-blue);
+	--input: #ffffff;
+	--ring: var(--brand-glow);
+
+	/* Fluid elevation — white top-edge highlight + dark ring + soft drop */
+	--elev-ring: inset 0 1px 0 0 rgba(255, 255, 255, 0.9), 0 0 0 1px rgba(15, 23, 42, 0.07);
+	--shadow-elev-1: var(--elev-ring);
+	--shadow-elev-2: var(--elev-ring), 0 1px 1px -0.5px rgba(15, 23, 42, 0.06);
+	--shadow-elev-3:
+		var(--elev-ring), 0 1px 1px -0.5px rgba(15, 23, 42, 0.06),
+		0 3px 3px -1.5px rgba(15, 23, 42, 0.06);
+	--shadow-elev-4:
+		var(--elev-ring), 0 1px 1px -0.5px rgba(15, 23, 42, 0.06),
+		0 3px 3px -1.5px rgba(15, 23, 42, 0.06), 0 6px 6px -3px rgba(15, 23, 42, 0.08);
+	--shadow-elev-5:
+		var(--elev-ring), 0 1px 1px -0.5px rgba(15, 23, 42, 0.06),
+		0 3px 3px -1.5px rgba(15, 23, 42, 0.06), 0 6px 6px -3px rgba(15, 23, 42, 0.08),
+		0 12px 12px -6px rgba(15, 23, 42, 0.1);
+	--shadow-elev-6:
+		var(--elev-ring), 0 1px 1px -0.5px rgba(15, 23, 42, 0.06),
+		0 3px 3px -1.5px rgba(15, 23, 42, 0.06), 0 6px 6px -3px rgba(15, 23, 42, 0.08),
+		0 12px 12px -6px rgba(15, 23, 42, 0.1), 0 24px 24px -12px rgba(15, 23, 42, 0.12);
+	--shadow-elev-7:
+		var(--elev-ring), 0 1px 1px -0.5px rgba(15, 23, 42, 0.06),
+		0 3px 3px -1.5px rgba(15, 23, 42, 0.06), 0 6px 6px -3px rgba(15, 23, 42, 0.08),
+		0 12px 12px -6px rgba(15, 23, 42, 0.1), 0 24px 24px -12px rgba(15, 23, 42, 0.12),
+		0 48px 48px -24px rgba(15, 23, 42, 0.14);
+	--shadow-elev-8:
+		var(--elev-ring), 0 1px 1px -0.5px rgba(15, 23, 42, 0.06),
+		0 3px 3px -1.5px rgba(15, 23, 42, 0.06), 0 6px 6px -3px rgba(15, 23, 42, 0.08),
+		0 12px 12px -6px rgba(15, 23, 42, 0.1), 0 24px 24px -12px rgba(15, 23, 42, 0.12),
+		0 48px 48px -24px rgba(15, 23, 42, 0.14), 0 96px 96px -48px rgba(15, 23, 42, 0.16);
+
+	--control-ring: inset 0 0 0 1px rgba(15, 23, 42, 0.12);
+	--control-seat: 0 1px 2px rgba(15, 23, 42, 0.08);
+	--shadow-control: var(--control-ring), var(--control-seat);
+	--shadow-control-hover: inset 0 0 0 1px rgba(15, 23, 42, 0.16), 0 2px 5px rgba(15, 23, 42, 0.12);
+	--shadow-control-inset: inset 0 1px 2px rgba(15, 23, 42, 0.1);
+
+	--btn-primary-shadow:
+		inset 0 0 0 1px color-mix(in srgb, var(--brand-electric), #000 10%),
+		0 1px 2px rgba(15, 23, 42, 0.12);
+	--btn-primary-shadow-hover:
+		inset 0 0 0 1px color-mix(in srgb, var(--brand-tactile), #000 6%),
+		0 2px 5px rgba(15, 23, 42, 0.16);
+	--btn-primary-shadow-active: inset 0 1px 2px rgba(15, 23, 42, 0.14);
+	--btn-primary-active-filter: brightness(0.97) saturate(1.03);
+
+	--wash-subtle: rgba(15, 23, 42, 0.03);
+	--wash-hover: rgba(15, 23, 42, 0.05);
+	--wash-active: rgba(15, 23, 42, 0.09);
+	--edge-glint: rgba(15, 23, 42, 0.22);
+	--edge-inset: rgba(15, 23, 42, 0.16);
+	--cell-hover-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
+	--dot-grid: rgba(15, 23, 42, 0.11);
+	--shadow-drag: 0 20px 48px rgba(15, 23, 42, 0.2);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   TAILWIND THEME BINDINGS
+   Maps tokens → utilities:
+     bg-elev-1 … bg-elev-8            (fluid surface ramp)
+     shadow-elev-1 … shadow-elev-8    (cumulative elevation ladder)
+     shadow-control / -hover / -inset (the one tactile control shadow)
+   Kept: bg-canvas/surface/panel/card/raised/well, text-fg-*, border-*,
+   text-brand-*, font-*, radii.
+   ═══════════════════════════════════════════════════════════════ */
+
+@theme inline {
+	/* ── Spacing — a REAL 4px grid ─────────────────────────────────
+	   Tailwind's default is 0.25rem, which against our 15px root made
+	   1 unit = 3.75px — every p-* / gap-* / h-* landed off-pixel and the
+	   effective grid was ~1.9px. Pinning the base to 4px puts every
+	   spacing utility (including the *.5 steps, which become whole
+	   2px increments) on the grid regardless of root font size. */
+	--spacing: 4px;
+
+	/* ── Type scale — the ONLY sanctioned font sizes ───────────────
+	   Whole-pixel sizes with paired line-heights, defined in px so the
+	   15px root can't push them onto fractional pixels (text-sm would
+	   otherwise render at 13.125px). Four UI sizes carry the product:
+	     2xs 10px — eyebrows, micro-labels, dense badges (the floor;
+	                nothing renders below 10px)
+	     xs  11px — secondary metadata, table annotations
+	     sm  13px — the workhorse: controls, rows, body-in-panels
+	     base 15px — prose, reading surfaces
+	   Arbitrary `text-[Npx]` values are banned. */
+	--text-2xs: 10px;
+	--text-2xs--line-height: 14px;
+	--text-xs: 11px;
+	--text-xs--line-height: 16px;
+	--text-sm: 13px;
+	--text-sm--line-height: 20px;
+	--text-base: 15px;
+	--text-base--line-height: 22px;
+	--text-lg: 17px;
+	--text-lg--line-height: 24px;
+	--text-xl: 19px;
+	--text-xl--line-height: 26px;
+	--text-2xl: 22px;
+	--text-2xl--line-height: 28px;
+	--text-3xl: 28px;
+	--text-3xl--line-height: 34px;
+	--text-4xl: 34px;
+	--text-4xl--line-height: 40px;
+
+	/* radii */
+	/* Bare `rounded` used to fall through to Tailwind's 0.25rem default
+	   (3.75px at our root) — silently off-scale. Pin it to the sm step. */
+	--radius-DEFAULT: var(--radius-sm);
+	--radius-none: var(--radius-none);
+	--radius-xs: var(--radius-xs);
+	--radius-sm: var(--radius-sm);
+	--radius-md: var(--radius-md);
+	--radius-lg: var(--radius-lg);
+	--radius-xl: var(--radius-xl);
+	--radius-pill: var(--radius-pill);
+
+	/* fonts */
+	--font-sans: var(--font-sans);
+	--font-display: var(--font-display);
+	--font-mono: var(--font-mono);
+
+	/* fluid surface ramp */
+	--color-elev-1: var(--elev-1);
+	--color-elev-2: var(--elev-2);
+	--color-elev-3: var(--elev-3);
+	--color-elev-4: var(--elev-4);
+	--color-elev-5: var(--elev-5);
+	--color-elev-6: var(--elev-6);
+	--color-elev-7: var(--elev-7);
+	--color-elev-8: var(--elev-8);
+
+	/* legacy surface aliases */
+	--color-canvas: var(--canvas);
+	--color-surface: var(--surface);
+	--color-panel: var(--panel);
+	--color-card: var(--card);
+	--color-raised: var(--raised);
+	--color-well: var(--well);
+
+	/* element overlays */
+	--color-element-hover: var(--element-hover);
+	--color-element-active: var(--element-active);
+	--color-element-selected: var(--element-selected);
+
+	/* foreground */
+	--color-foreground: var(--fg);
+	--color-fg-muted: var(--fg-muted);
+	--color-fg-subtle: var(--fg-subtle);
+	--color-fg-disabled: var(--fg-disabled);
+	--color-fg-inverse: var(--fg-inverse);
+
+	/* borders */
+	--color-hairline: var(--hairline);
+	--color-border: var(--border);
+	--color-border-strong: var(--border-strong);
+	--color-border-bright: var(--border-bright);
+
+	/* brand */
+	--color-brand-electric: var(--brand-electric);
+	--color-brand-tactile: var(--brand-tactile);
+	--color-brand-deep: var(--brand-deep);
+	--color-brand-glow: var(--brand-glow);
+	--color-brand-glow-soft: var(--brand-glow-soft);
+	--color-brand-olive: var(--brand-olive);
+	--color-brand-olive-soft: var(--brand-olive-soft);
+
+	/* accent */
+	--color-accent-amber: var(--accent-amber);
+	--color-accent-blue: var(--accent-blue);
+	--color-accent-cyan: var(--accent-cyan);
+	--color-accent-coral: var(--accent-coral);
+	--color-accent-critical: var(--accent-critical);
+	--color-accent-orange: var(--accent-orange);
+	--color-accent-success: var(--accent-success);
+	--color-accent-violet: var(--accent-violet);
+
+	/* tinted info-badge surfaces */
+	--color-tint-teal: var(--tint-teal);
+	--color-tint-navy: var(--tint-navy);
+
+	/* neutral ramp */
+	--color-neutral-1000: var(--neutral-1000);
+	--color-neutral-950: var(--neutral-950);
+	--color-neutral-900: var(--neutral-900);
+	--color-neutral-850: var(--neutral-850);
+	--color-neutral-800: var(--neutral-800);
+	--color-neutral-750: var(--neutral-750);
+	--color-neutral-700: var(--neutral-700);
+	--color-neutral-600: var(--neutral-600);
+	--color-neutral-500: var(--neutral-500);
+	--color-neutral-400: var(--neutral-400);
+	--color-neutral-300: var(--neutral-300);
+	--color-neutral-200: var(--neutral-200);
+	--color-neutral-100: var(--neutral-100);
+	--color-neutral-50: var(--neutral-50);
+
+	/* semantic */
+	--color-background: var(--background);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-destructive: var(--destructive);
+	--color-destructive-foreground: var(--destructive-foreground);
+	--color-success: var(--success);
+	--color-warning: var(--warning);
+	--color-info: var(--info);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+	--color-chart-1: var(--chart-1);
+	--color-chart-2: var(--chart-2);
+	--color-chart-3: var(--chart-3);
+	--color-chart-4: var(--chart-4);
+	--color-chart-5: var(--chart-5);
+
+	/* fluid elevation shadows */
+	--shadow-elev-1: var(--shadow-elev-1);
+	--shadow-elev-2: var(--shadow-elev-2);
+	--shadow-elev-3: var(--shadow-elev-3);
+	--shadow-elev-4: var(--shadow-elev-4);
+	--shadow-elev-5: var(--shadow-elev-5);
+	--shadow-elev-6: var(--shadow-elev-6);
+	--shadow-elev-7: var(--shadow-elev-7);
+	--shadow-elev-8: var(--shadow-elev-8);
+
+	/* control shadows */
+	--shadow-control: var(--shadow-control);
+	--shadow-control-hover: var(--shadow-control-hover);
+	--shadow-control-inset: var(--shadow-control-inset);
+
+	/* motion */
+	--ease-standard: var(--ease-standard);
+	--ease-pop: var(--ease-pop);
+	--ease-in-out: var(--ease-in-out);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   FOCUS — one recipe, everywhere.
+   `focus-ring` is THE keyboard-focus treatment for buttons, toggles,
+   rows, triggers, and links: a crisp 2px brand outline, offset 2px.
+   `focus-ring-inset` is the clip-safe variant for items inside
+   overflow-hidden menus/lists. Text fields keep their own single
+   recipe (`focus-within:ring-2 focus-within:ring-brand-glow/50`) —
+   an attached glow reads better on a well than an offset outline.
+   No other focus styling is sanctioned.
+   ═══════════════════════════════════════════════════════════════ */
+@utility focus-ring {
+	&:focus-visible {
+		outline: 2px solid var(--brand-electric);
+		outline-offset: 2px;
+	}
+}
+@utility focus-ring-inset {
+	&:focus-visible {
+		outline: 2px solid var(--brand-electric);
+		outline-offset: -2px;
+	}
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   BASE
+   ═══════════════════════════════════════════════════════════════ */
+
+@layer base {
+	* {
+		border-color: var(--border);
+		outline-color: rgb(from var(--ring) r g b / 0.5);
+	}
+	html,
+	body {
+		background: var(--canvas);
+		color: var(--fg);
+		font-family: var(--font-sans);
+		font-size: 15px;
+		line-height: 1.55;
+		font-feature-settings:
+			'cv11' on,
+			'ss01' on,
+			'ss03' on;
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+	}
+	button,
+	[role='button'],
+	a,
+	[type='button'],
+	[type='submit'] {
+		cursor: pointer;
+	}
+	button:disabled,
+	[type='button']:disabled {
+		cursor: not-allowed;
+	}
+	::selection {
+		background: rgb(from var(--brand-electric) r g b / 0.25);
+		color: var(--fg);
+	}
+
+	/* eyebrow utility — uppercase micro-label (matches text-2xs) */
+	.eyebrow {
+		font-family: var(--font-display);
+		font-size: 10px;
+		font-weight: 500;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--fg-muted);
+	}
+	.mono {
+		font-family: var(--font-mono);
+		font-variant-numeric: tabular-nums;
+	}
+	/* Commit Mono runs ~7% larger than the sans face at the same px (x/em 0.54 vs
+	   0.505). Pin ONLY mono toward sans (0.52 — a gentle nudge, not a full match to
+	   0.505 which read too small); sans keeps its natural size. Tune this one value
+	   if mono still feels off. Degrades gracefully where unsupported. */
+	.mono,
+	code,
+	kbd,
+	pre,
+	[class~='font-mono'] {
+		font-size-adjust: 0.52;
+	}
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   GRID BACKGROUND (a "blueprint" feel)
+   ═══════════════════════════════════════════════════════════════ */
+
+.grid-canvas {
+	background-color: var(--canvas);
+	background-image:
+		linear-gradient(rgba(255, 255, 255, 0.012) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(255, 255, 255, 0.012) 1px, transparent 1px);
+	background-size: 32px 32px;
+	background-position: -1px -1px;
+}
+[data-theme='light'] .grid-canvas {
+	background-color: var(--canvas);
+	background-image:
+		linear-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SCROLLBARS — thin, theme-aware
+   ═══════════════════════════════════════════════════════════════ */
+
+::-webkit-scrollbar {
+	width: 6px;
+	height: 6px;
+}
+::-webkit-scrollbar-track {
+	background: transparent;
+}
+::-webkit-scrollbar-thumb {
+	background: var(--neutral-600);
+	border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+	background: var(--brand-tactile);
+}
+* {
+	scrollbar-width: thin;
+	scrollbar-color: var(--neutral-600) transparent;
+}
+[data-theme='light'] ::-webkit-scrollbar-thumb {
+	background: #c0c4cb;
+}
+[data-theme='light'] ::-webkit-scrollbar-thumb:hover {
+	background: var(--brand-tactile);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SURFACE + PANEL HELPERS
+   The <Surface> primitive is the preferred way to get fluid elevation
+   in Svelte; these classes back it and cover raw-markup cases. A
+   surface sets --surface-bg so element overlays tint from the right
+   level. Borderless: the ring lives in the shadow, not a CSS border.
+   ═══════════════════════════════════════════════════════════════ */
+
+@layer components {
+	.surface {
+		position: relative;
+		background: var(--surface-bg, var(--elev-2));
+		border-radius: var(--radius-lg);
+		box-shadow: var(--shadow-elev-2);
+	}
+
+	/* Flat panel — borderless fluid surface, sharp-ish corners, dense rows */
+	.panel {
+		--surface-bg: var(--panel);
+		background: var(--surface-bg);
+		border-radius: var(--radius-md);
+		box-shadow: var(--shadow-elev-2);
+	}
+	.panel-header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 8px;
+		padding: 6px 8px;
+		border-bottom: 1px solid var(--hairline);
+		font-family: var(--font-display);
+		font-size: 10px;
+		font-weight: 500;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--fg-muted);
+	}
+	.panel-row {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		padding: 6px 8px;
+		/* Sans by default — rows hold words. Add `.mono` to the value/ID cell
+		   only. */
+		font-family: var(--font-sans);
+		font-size: 13px;
+		color: var(--fg);
+		border-bottom: 1px solid var(--hairline);
+	}
+	.panel-row:last-child {
+		border-bottom: 0;
+	}
+	.panel-row:hover {
+		background: color-mix(in srgb, var(--brand-electric) 6%, transparent);
+	}
+	.panel-row[data-active='true'] {
+		background: color-mix(in srgb, var(--brand-electric) 12%, transparent);
+		color: var(--brand-electric);
+	}
+
+	/* Glowing primary accent line (used under section headers) */
+	.accent-line {
+		height: 1px;
+		background: linear-gradient(
+			90deg,
+			color-mix(in srgb, var(--brand-electric) 60%, transparent) 0%,
+			color-mix(in srgb, var(--brand-electric) 15%, transparent) 40%,
+			transparent 100%
+		);
+	}
+
+	/* ── Motion utilities ─────────────────────────────────────────────
+	   Movement/opacity only (never colour), disabled under reduced-motion.
+	   `motion-rise` for a freshly-mounted panel/detail view; `-sm` for
+	   smaller in-place swaps; `motion-pop` for menus/popovers (origin-aware
+	   rise + scale — set `--pop-origin`, e.g. `top right`; it owns
+	   `transform`, so centre with a negative margin, not `-translate-*`). */
+	.motion-rise {
+		animation: rise-in var(--dur-slow) var(--ease-pop) both;
+	}
+	.motion-rise-sm {
+		animation: rise-in var(--dur-base) var(--ease-pop) both;
+	}
+	.motion-pop {
+		animation: pop-in var(--dur-fast) var(--ease-pop) both;
+		transform-origin: var(--pop-origin, top center);
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.motion-rise,
+		.motion-rise-sm,
+		.motion-pop {
+			animation: none;
+		}
+	}
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ANIMATIONS
+   ═══════════════════════════════════════════════════════════════ */
+
+@keyframes pulse-glow {
+	0%,
+	100% {
+		box-shadow: 0 0 0 0 rgba(129, 221, 180, 0);
+	}
+	50% {
+		box-shadow: 0 0 24px rgba(129, 221, 180, 0.18);
+	}
+}
+.animate-pulse-glow {
+	animation: pulse-glow 2.4s ease-in-out infinite;
+}
+
+@keyframes blink {
+	0%,
+	49% {
+		opacity: 1;
+	}
+	50%,
+	100% {
+		opacity: 0;
+	}
+}
+.animate-blink {
+	animation: blink 1s step-end infinite;
+}
+
+@keyframes rise-in {
+	from {
+		opacity: 0;
+		transform: translateY(6px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+@keyframes pop-in {
+	from {
+		opacity: 0;
+		transform: translateY(-4px) scale(0.97);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+}

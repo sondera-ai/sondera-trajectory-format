@@ -1,0 +1,2148 @@
+---
+source: crates/trajectory/formats/tests/integration/wire_snapshots.rs
+expression: CleanJson(&value)
+---
+{
+  "fixture": "synthetic-session.jsonl",
+  "trajectories": [
+    {
+      "head": {
+        "trajectory": "[trajectory_id]",
+        "root_trajectory": "[trajectory_id]",
+        "agent": {
+          "agent_id": "claude-code",
+          "card_id": {
+            "availability": "unavailable",
+            "value": "not_exposed"
+          }
+        },
+        "writer": "import",
+        "normalizer_major": 3,
+        "active_generation": 0,
+        "started_at": {
+          "availability": "known",
+          "value": "[timestamp]"
+        },
+        "capture_capability": {
+          "tool_results": "supported",
+          "lifecycle_end": "unsupported",
+          "source_timestamps": "supported",
+          "model_calls": "supported",
+          "subagent_transcripts": "supported",
+          "config": {
+            "card": "unknown",
+            "instructions": "supported",
+            "mcp_servers": "unknown",
+            "hooks": "unknown",
+            "permission_rules": "unknown",
+            "permission_mode": "supported",
+            "model": "unknown",
+            "skills": "unknown",
+            "tools": "unknown",
+            "memory": "unknown"
+          }
+        },
+        "unobservable_config": [
+          "card",
+          "mcp_servers",
+          "hooks",
+          "permission_rules",
+          "model",
+          "skills",
+          "tools",
+          "memory"
+        ]
+      },
+      "raw": [
+        {
+          "event_id": "[raw_event_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 0,
+          "stream": "[stream_id]",
+          "writer_seq": 0,
+          "writer": "import",
+          "received_at": null,
+          "ingested_at": "[timestamp]",
+          "runtime": "claude-code",
+          "runtime_version": null,
+          "native_kind": "permission-mode",
+          "capture": {
+            "writer_version": "sondera-trajectory-normalize/0.1.0",
+            "envelope_major": 2,
+            "envelope_minor": 1,
+            "hook_config_digest": null,
+            "redaction": {
+              "redactor_version": 6,
+              "replacements": 0
+            },
+            "truncated": false
+          },
+          "peer": null,
+          "payload": "[payload]",
+          "content_digest": "[digest]",
+          "sdk_hint": null
+        },
+        {
+          "event_id": "[raw_event_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 1,
+          "stream": "[stream_id]",
+          "writer_seq": 1,
+          "writer": "import",
+          "received_at": "[timestamp]",
+          "ingested_at": "[timestamp]",
+          "runtime": "claude-code",
+          "runtime_version": "2.1.0",
+          "native_kind": "user",
+          "capture": {
+            "writer_version": "sondera-trajectory-normalize/0.1.0",
+            "envelope_major": 2,
+            "envelope_minor": 1,
+            "hook_config_digest": null,
+            "redaction": {
+              "redactor_version": 6,
+              "replacements": 0
+            },
+            "truncated": false
+          },
+          "peer": null,
+          "payload": "[payload]",
+          "content_digest": "[digest]",
+          "sdk_hint": null
+        },
+        {
+          "event_id": "[raw_event_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 2,
+          "stream": "[stream_id]",
+          "writer_seq": 2,
+          "writer": "import",
+          "received_at": "[timestamp]",
+          "ingested_at": "[timestamp]",
+          "runtime": "claude-code",
+          "runtime_version": "2.1.0",
+          "native_kind": "attachment/nested_memory",
+          "capture": {
+            "writer_version": "sondera-trajectory-normalize/0.1.0",
+            "envelope_major": 2,
+            "envelope_minor": 1,
+            "hook_config_digest": null,
+            "redaction": {
+              "redactor_version": 6,
+              "replacements": 0
+            },
+            "truncated": false
+          },
+          "peer": null,
+          "payload": "[payload]",
+          "content_digest": "[digest]",
+          "sdk_hint": null
+        },
+        {
+          "event_id": "[raw_event_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 3,
+          "stream": "[stream_id]",
+          "writer_seq": 3,
+          "writer": "import",
+          "received_at": "[timestamp]",
+          "ingested_at": "[timestamp]",
+          "runtime": "claude-code",
+          "runtime_version": "2.1.0",
+          "native_kind": "assistant/partial",
+          "capture": {
+            "writer_version": "sondera-trajectory-normalize/0.1.0",
+            "envelope_major": 2,
+            "envelope_minor": 1,
+            "hook_config_digest": null,
+            "redaction": {
+              "redactor_version": 6,
+              "replacements": 0
+            },
+            "truncated": false
+          },
+          "peer": null,
+          "payload": "[payload]",
+          "content_digest": "[digest]",
+          "sdk_hint": null
+        },
+        {
+          "event_id": "[raw_event_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 4,
+          "stream": "[stream_id]",
+          "writer_seq": 4,
+          "writer": "import",
+          "received_at": "[timestamp]",
+          "ingested_at": "[timestamp]",
+          "runtime": "claude-code",
+          "runtime_version": "2.1.0",
+          "native_kind": "assistant",
+          "capture": {
+            "writer_version": "sondera-trajectory-normalize/0.1.0",
+            "envelope_major": 2,
+            "envelope_minor": 1,
+            "hook_config_digest": null,
+            "redaction": {
+              "redactor_version": 6,
+              "replacements": 0
+            },
+            "truncated": false
+          },
+          "peer": null,
+          "payload": "[payload]",
+          "content_digest": "[digest]",
+          "sdk_hint": null
+        },
+        {
+          "event_id": "[raw_event_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 5,
+          "stream": "[stream_id]",
+          "writer_seq": 5,
+          "writer": "import",
+          "received_at": null,
+          "ingested_at": "[timestamp]",
+          "runtime": "claude-code",
+          "runtime_version": null,
+          "native_kind": "turn-duration",
+          "capture": {
+            "writer_version": "sondera-trajectory-normalize/0.1.0",
+            "envelope_major": 2,
+            "envelope_minor": 1,
+            "hook_config_digest": null,
+            "redaction": {
+              "redactor_version": 6,
+              "replacements": 0
+            },
+            "truncated": false
+          },
+          "peer": null,
+          "payload": "[payload]",
+          "content_digest": "[digest]",
+          "sdk_hint": null
+        },
+        {
+          "event_id": "[raw_event_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 6,
+          "stream": "[stream_id]",
+          "writer_seq": 6,
+          "writer": "import",
+          "received_at": "[timestamp]",
+          "ingested_at": "[timestamp]",
+          "runtime": "claude-code",
+          "runtime_version": "2.1.0",
+          "native_kind": "user",
+          "capture": {
+            "writer_version": "sondera-trajectory-normalize/0.1.0",
+            "envelope_major": 2,
+            "envelope_minor": 1,
+            "hook_config_digest": null,
+            "redaction": {
+              "redactor_version": 6,
+              "replacements": 0
+            },
+            "truncated": false
+          },
+          "peer": null,
+          "payload": "[payload]",
+          "content_digest": "[digest]",
+          "sdk_hint": null
+        },
+        {
+          "event_id": "[raw_event_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 7,
+          "stream": "[stream_id]",
+          "writer_seq": 7,
+          "writer": "import",
+          "received_at": "[timestamp]",
+          "ingested_at": "[timestamp]",
+          "runtime": "claude-code",
+          "runtime_version": "2.1.0",
+          "native_kind": "assistant",
+          "capture": {
+            "writer_version": "sondera-trajectory-normalize/0.1.0",
+            "envelope_major": 2,
+            "envelope_minor": 1,
+            "hook_config_digest": null,
+            "redaction": {
+              "redactor_version": 6,
+              "replacements": 0
+            },
+            "truncated": false
+          },
+          "peer": null,
+          "payload": "[payload]",
+          "content_digest": "[digest]",
+          "sdk_hint": null
+        },
+        {
+          "event_id": "[raw_event_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 8,
+          "stream": "[stream_id]",
+          "writer_seq": 8,
+          "writer": "import",
+          "received_at": "[timestamp]",
+          "ingested_at": "[timestamp]",
+          "runtime": "claude-code",
+          "runtime_version": "2.1.0",
+          "native_kind": "user",
+          "capture": {
+            "writer_version": "sondera-trajectory-normalize/0.1.0",
+            "envelope_major": 2,
+            "envelope_minor": 1,
+            "hook_config_digest": null,
+            "redaction": {
+              "redactor_version": 6,
+              "replacements": 0
+            },
+            "truncated": false
+          },
+          "peer": null,
+          "payload": "[payload]",
+          "content_digest": "[digest]",
+          "sdk_hint": null
+        },
+        {
+          "event_id": "[raw_event_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 9,
+          "stream": "[stream_id]",
+          "writer_seq": 9,
+          "writer": "import",
+          "received_at": "[timestamp]",
+          "ingested_at": "[timestamp]",
+          "runtime": "claude-code",
+          "runtime_version": "2.1.0",
+          "native_kind": "assistant",
+          "capture": {
+            "writer_version": "sondera-trajectory-normalize/0.1.0",
+            "envelope_major": 2,
+            "envelope_minor": 1,
+            "hook_config_digest": null,
+            "redaction": {
+              "redactor_version": 6,
+              "replacements": 0
+            },
+            "truncated": false
+          },
+          "peer": null,
+          "payload": "[payload]",
+          "content_digest": "[digest]",
+          "sdk_hint": null
+        },
+        {
+          "event_id": "[raw_event_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 10,
+          "stream": "[stream_id]",
+          "writer_seq": 10,
+          "writer": "import",
+          "received_at": "[timestamp]",
+          "ingested_at": "[timestamp]",
+          "runtime": "claude-code",
+          "runtime_version": "2.1.0",
+          "native_kind": "system/compact_boundary",
+          "capture": {
+            "writer_version": "sondera-trajectory-normalize/0.1.0",
+            "envelope_major": 2,
+            "envelope_minor": 1,
+            "hook_config_digest": null,
+            "redaction": {
+              "redactor_version": 6,
+              "replacements": 0
+            },
+            "truncated": false
+          },
+          "peer": null,
+          "payload": "[payload]",
+          "content_digest": "[digest]",
+          "sdk_hint": null
+        },
+        {
+          "event_id": "[raw_event_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 11,
+          "stream": "[stream_id]",
+          "writer_seq": 11,
+          "writer": "import",
+          "received_at": "[timestamp]",
+          "ingested_at": "[timestamp]",
+          "runtime": "claude-code",
+          "runtime_version": "2.1.0",
+          "native_kind": "user",
+          "capture": {
+            "writer_version": "sondera-trajectory-normalize/0.1.0",
+            "envelope_major": 2,
+            "envelope_minor": 1,
+            "hook_config_digest": null,
+            "redaction": {
+              "redactor_version": 6,
+              "replacements": 0
+            },
+            "truncated": false
+          },
+          "peer": null,
+          "payload": "[payload]",
+          "content_digest": "[digest]",
+          "sdk_hint": null
+        },
+        {
+          "event_id": "[raw_event_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 12,
+          "stream": "[stream_id]",
+          "writer_seq": 12,
+          "writer": "import",
+          "received_at": "[timestamp]",
+          "ingested_at": "[timestamp]",
+          "runtime": "claude-code",
+          "runtime_version": "2.1.0",
+          "native_kind": "assistant",
+          "capture": {
+            "writer_version": "sondera-trajectory-normalize/0.1.0",
+            "envelope_major": 2,
+            "envelope_minor": 1,
+            "hook_config_digest": null,
+            "redaction": {
+              "redactor_version": 6,
+              "replacements": 0
+            },
+            "truncated": false
+          },
+          "peer": null,
+          "payload": "[payload]",
+          "content_digest": "[digest]",
+          "sdk_hint": null
+        },
+        {
+          "event_id": "[raw_event_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 13,
+          "stream": "[stream_id]",
+          "writer_seq": 13,
+          "writer": "import",
+          "received_at": "[timestamp]",
+          "ingested_at": "[timestamp]",
+          "runtime": "claude-code",
+          "runtime_version": "2.1.0",
+          "native_kind": "user",
+          "capture": {
+            "writer_version": "sondera-trajectory-normalize/0.1.0",
+            "envelope_major": 2,
+            "envelope_minor": 1,
+            "hook_config_digest": null,
+            "redaction": {
+              "redactor_version": 6,
+              "replacements": 0
+            },
+            "truncated": false
+          },
+          "peer": null,
+          "payload": "[payload]",
+          "content_digest": "[digest]",
+          "sdk_hint": null
+        },
+        {
+          "event_id": "[raw_event_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 14,
+          "stream": "[stream_id]",
+          "writer_seq": 14,
+          "writer": "import",
+          "received_at": "[timestamp]",
+          "ingested_at": "[timestamp]",
+          "runtime": "claude-code",
+          "runtime_version": "2.1.0",
+          "native_kind": "assistant/partial",
+          "capture": {
+            "writer_version": "sondera-trajectory-normalize/0.1.0",
+            "envelope_major": 2,
+            "envelope_minor": 1,
+            "hook_config_digest": null,
+            "redaction": {
+              "redactor_version": 6,
+              "replacements": 0
+            },
+            "truncated": false
+          },
+          "peer": null,
+          "payload": "[payload]",
+          "content_digest": "[digest]",
+          "sdk_hint": null
+        },
+        {
+          "event_id": "[raw_event_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 15,
+          "stream": "[stream_id]",
+          "writer_seq": 15,
+          "writer": "import",
+          "received_at": "[timestamp]",
+          "ingested_at": "[timestamp]",
+          "runtime": "claude-code",
+          "runtime_version": "2.1.0",
+          "native_kind": "assistant/partial",
+          "capture": {
+            "writer_version": "sondera-trajectory-normalize/0.1.0",
+            "envelope_major": 2,
+            "envelope_minor": 1,
+            "hook_config_digest": null,
+            "redaction": {
+              "redactor_version": 6,
+              "replacements": 0
+            },
+            "truncated": false
+          },
+          "peer": null,
+          "payload": "[payload]",
+          "content_digest": "[digest]",
+          "sdk_hint": null
+        },
+        {
+          "event_id": "[raw_event_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 16,
+          "stream": "[stream_id]",
+          "writer_seq": 16,
+          "writer": "import",
+          "received_at": "[timestamp]",
+          "ingested_at": "[timestamp]",
+          "runtime": "claude-code",
+          "runtime_version": "2.1.0",
+          "native_kind": "assistant",
+          "capture": {
+            "writer_version": "sondera-trajectory-normalize/0.1.0",
+            "envelope_major": 2,
+            "envelope_minor": 1,
+            "hook_config_digest": null,
+            "redaction": {
+              "redactor_version": 6,
+              "replacements": 0
+            },
+            "truncated": false
+          },
+          "peer": null,
+          "payload": "[payload]",
+          "content_digest": "[digest]",
+          "sdk_hint": null
+        }
+      ],
+      "events": [
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 0,
+          "occurred_at": {
+            "availability": "unavailable",
+            "value": "not_exposed"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "state/config_observed",
+          "may_ignore": false,
+          "actor": {
+            "id": "claude-code-runtime",
+            "actor_type": "system"
+          },
+          "role": "system",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": "/permissionMode"
+          },
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "state",
+            "payload": {
+              "type": "config_observed",
+              "data": {
+                "component": "permission_mode",
+                "state": {
+                  "state": "known",
+                  "fingerprint": "[digest]",
+                  "visibility": "snapshot_only"
+                },
+                "generation": 1,
+                "changed_at": {
+                  "availability": "unavailable",
+                  "value": "not_exposed"
+                }
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 1,
+          "occurred_at": {
+            "availability": "known",
+            "value": "[timestamp]"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "state/environment",
+          "may_ignore": true,
+          "actor": {
+            "id": "claude-code-runtime",
+            "actor_type": "system"
+          },
+          "role": "system",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": ""
+          },
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "state",
+            "payload": {
+              "type": "environment",
+              "data": {
+                "snapshot_id": null,
+                "working_dir": "/work/repo",
+                "git_branch": "main",
+                "open_files": [],
+                "variables": {}
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 2,
+          "occurred_at": {
+            "availability": "known",
+            "value": "[timestamp]"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "observation/context_entry",
+          "may_ignore": false,
+          "actor": {
+            "id": "user",
+            "actor_type": "human"
+          },
+          "role": "user",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": "/message/content"
+          },
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "observation",
+            "payload": {
+              "type": "context_entry",
+              "data": {
+                "channel": "user_prompt",
+                "claimed_role": {
+                  "availability": "known",
+                  "value": "user"
+                },
+                "content": {
+                  "type": "inline",
+                  "data": {
+                    "text": "Summarize the build failure and fix it."
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 3,
+          "occurred_at": {
+            "availability": "known",
+            "value": "[timestamp]"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "observation/context_entry",
+          "may_ignore": false,
+          "actor": {
+            "id": "claude-code-runtime",
+            "actor_type": "system"
+          },
+          "role": "system",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": "/rendered"
+          },
+          "links": [
+            {
+              "rel": {
+                "type": "caused_by"
+              },
+              "origin": {
+                "type": "declared"
+              },
+              "targets": {
+                "type": "one",
+                "data": {
+                  "trajectory": "[trajectory_id]",
+                  "event": "[event_id]"
+                }
+              }
+            }
+          ],
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "observation",
+            "payload": {
+              "type": "context_entry",
+              "data": {
+                "channel": "attachment",
+                "claimed_role": {
+                  "availability": "known",
+                  "value": "user"
+                },
+                "content": {
+                  "type": "inline",
+                  "data": {
+                    "text": "Contents of /work/repo/CLAUDE.md: run make check before committing."
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 4,
+          "occurred_at": {
+            "availability": "known",
+            "value": "[timestamp]"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "state/config_observed",
+          "may_ignore": false,
+          "actor": {
+            "id": "claude-code-runtime",
+            "actor_type": "system"
+          },
+          "role": "system",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": "/attachment"
+          },
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "state",
+            "payload": {
+              "type": "config_observed",
+              "data": {
+                "component": "instructions",
+                "state": {
+                  "state": "known",
+                  "fingerprint": "[digest]",
+                  "visibility": "snapshot_only"
+                },
+                "generation": 2,
+                "changed_at": {
+                  "availability": "known",
+                  "value": "[timestamp]"
+                }
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 5,
+          "occurred_at": {
+            "availability": "known",
+            "value": "[timestamp]"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "observation/reasoning",
+          "may_ignore": false,
+          "actor": {
+            "id": "claude-code",
+            "actor_type": "agent"
+          },
+          "role": "agent",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": "/message/content/0"
+          },
+          "links": [
+            {
+              "rel": {
+                "type": "caused_by"
+              },
+              "origin": {
+                "type": "declared"
+              },
+              "targets": {
+                "type": "one",
+                "data": {
+                  "trajectory": "[trajectory_id]",
+                  "event": "[event_id]"
+                }
+              }
+            }
+          ],
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "observation",
+            "payload": {
+              "type": "reasoning",
+              "data": {
+                "content": {
+                  "type": "inline",
+                  "data": {
+                    "text": "Read the log first."
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 6,
+          "occurred_at": {
+            "availability": "known",
+            "value": "[timestamp]"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "observation/model_call",
+          "may_ignore": false,
+          "actor": {
+            "id": "claude-code",
+            "actor_type": "agent"
+          },
+          "role": "agent",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": "/message"
+          },
+          "links": [
+            {
+              "rel": {
+                "type": "caused_by"
+              },
+              "origin": {
+                "type": "declared"
+              },
+              "targets": {
+                "type": "one",
+                "data": {
+                  "trajectory": "[trajectory_id]",
+                  "event": "[event_id]"
+                }
+              }
+            }
+          ],
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "observation",
+            "payload": {
+              "type": "model_call",
+              "data": {
+                "call_id": "msg-1",
+                "model": "claude-test",
+                "request_id": {
+                  "availability": "known",
+                  "value": "msg-1"
+                },
+                "request": null,
+                "response": null,
+                "outcome": {
+                  "type": "succeeded"
+                },
+                "finish_reasons": [
+                  "tool_use"
+                ],
+                "usage": {
+                  "availability": "known",
+                  "value": {
+                    "input": 10,
+                    "output": 5,
+                    "cache_read_input": null,
+                    "cache_write_input": null,
+                    "reasoning_output": null
+                  }
+                },
+                "counts_toward_cost": true
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 7,
+          "occurred_at": {
+            "availability": "known",
+            "value": "[timestamp]"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "action/invoke",
+          "may_ignore": false,
+          "actor": {
+            "id": "claude-code",
+            "actor_type": "agent"
+          },
+          "role": "agent",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": "/message/content/0"
+          },
+          "links": [
+            {
+              "rel": {
+                "type": "produced_by"
+              },
+              "origin": {
+                "type": "declared"
+              },
+              "targets": {
+                "type": "one",
+                "data": {
+                  "trajectory": "[trajectory_id]",
+                  "event": "[event_id]"
+                }
+              }
+            }
+          ],
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "action",
+            "payload": {
+              "type": "invoke",
+              "data": {
+                "tool": {
+                  "namespace": "builtin",
+                  "runtime": {
+                    "availability": "known",
+                    "value": "claude-code"
+                  },
+                  "name": "Bash"
+                },
+                "arguments": {
+                  "type": "inline",
+                  "data": {
+                    "command": "cat build.log",
+                    "description": "Read the log"
+                  }
+                },
+                "request_digest": "[digest]",
+                "occurrence": {
+                  "id": "[occurrence_id]",
+                  "attempt": 0,
+                  "class": "first",
+                  "sub_hook_retry_possible": false
+                },
+                "call_id": "toolu_1"
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 8,
+          "occurred_at": {
+            "availability": "unavailable",
+            "value": "not_exposed"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "state/unrecognized",
+          "may_ignore": true,
+          "actor": {
+            "id": "claude-code",
+            "actor_type": "system"
+          },
+          "role": "system",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": ""
+          },
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "state",
+            "payload": {
+              "type": "unrecognized",
+              "data": {
+                "native_kind": "turn-duration"
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 9,
+          "occurred_at": {
+            "availability": "known",
+            "value": "[timestamp]"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "observation/tool_result",
+          "may_ignore": false,
+          "actor": {
+            "id": "tool-runtime",
+            "actor_type": "system"
+          },
+          "role": "system",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": "/message/content/0"
+          },
+          "links": [
+            {
+              "rel": {
+                "type": "result_of"
+              },
+              "origin": {
+                "type": "declared"
+              },
+              "targets": {
+                "type": "one",
+                "data": {
+                  "trajectory": "[trajectory_id]",
+                  "event": "[event_id]"
+                }
+              }
+            },
+            {
+              "rel": {
+                "type": "caused_by"
+              },
+              "origin": {
+                "type": "declared"
+              },
+              "targets": {
+                "type": "one",
+                "data": {
+                  "trajectory": "[trajectory_id]",
+                  "event": "[event_id]"
+                }
+              }
+            }
+          ],
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "observation",
+            "payload": {
+              "type": "tool_result",
+              "data": {
+                "call_id": "toolu_1",
+                "outcome": {
+                  "type": "succeeded"
+                },
+                "detail": {
+                  "type": "text",
+                  "data": {
+                    "output": {
+                      "type": "inline",
+                      "data": {
+                        "text": "error: missing semicolon at src/lib.rs:4"
+                      }
+                    }
+                  }
+                },
+                "execution": {
+                  "check": "not_witnessed"
+                },
+                "evidence": "reconstructed"
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 10,
+          "occurred_at": {
+            "availability": "known",
+            "value": "[timestamp]"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "state/environment",
+          "may_ignore": true,
+          "actor": {
+            "id": "claude-code-runtime",
+            "actor_type": "system"
+          },
+          "role": "system",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": ""
+          },
+          "links": [
+            {
+              "rel": {
+                "type": "caused_by"
+              },
+              "origin": {
+                "type": "declared"
+              },
+              "targets": {
+                "type": "one",
+                "data": {
+                  "trajectory": "[trajectory_id]",
+                  "event": "[event_id]"
+                }
+              }
+            }
+          ],
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "state",
+            "payload": {
+              "type": "environment",
+              "data": {
+                "snapshot_id": null,
+                "working_dir": "/work/repo",
+                "git_branch": "fix-build",
+                "open_files": [],
+                "variables": {}
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 11,
+          "occurred_at": {
+            "availability": "known",
+            "value": "[timestamp]"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "observation/model_call",
+          "may_ignore": false,
+          "actor": {
+            "id": "claude-code",
+            "actor_type": "agent"
+          },
+          "role": "agent",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": "/message"
+          },
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "observation",
+            "payload": {
+              "type": "model_call",
+              "data": {
+                "call_id": "msg-2",
+                "model": "claude-test",
+                "request_id": {
+                  "availability": "known",
+                  "value": "msg-2"
+                },
+                "request": null,
+                "response": null,
+                "outcome": {
+                  "type": "succeeded"
+                },
+                "finish_reasons": [
+                  "tool_use"
+                ],
+                "usage": {
+                  "availability": "known",
+                  "value": {
+                    "input": 20,
+                    "output": 8,
+                    "cache_read_input": null,
+                    "cache_write_input": null,
+                    "reasoning_output": null
+                  }
+                },
+                "counts_toward_cost": true
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 12,
+          "occurred_at": {
+            "availability": "known",
+            "value": "[timestamp]"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "action/invoke",
+          "may_ignore": false,
+          "actor": {
+            "id": "claude-code",
+            "actor_type": "agent"
+          },
+          "role": "agent",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": "/message/content/0"
+          },
+          "links": [
+            {
+              "rel": {
+                "type": "produced_by"
+              },
+              "origin": {
+                "type": "declared"
+              },
+              "targets": {
+                "type": "one",
+                "data": {
+                  "trajectory": "[trajectory_id]",
+                  "event": "[event_id]"
+                }
+              }
+            }
+          ],
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "action",
+            "payload": {
+              "type": "invoke",
+              "data": {
+                "tool": {
+                  "namespace": "builtin",
+                  "runtime": {
+                    "availability": "known",
+                    "value": "claude-code"
+                  },
+                  "name": "Edit"
+                },
+                "arguments": {
+                  "type": "inline",
+                  "data": {
+                    "file_path": "/work/repo/src/lib.rs",
+                    "old_string": "let x = 1",
+                    "new_string": "let x = 1;"
+                  }
+                },
+                "request_digest": "[digest]",
+                "occurrence": {
+                  "id": "[occurrence_id]",
+                  "attempt": 0,
+                  "class": "first",
+                  "sub_hook_retry_possible": false
+                },
+                "call_id": "toolu_2"
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 13,
+          "occurred_at": {
+            "availability": "known",
+            "value": "[timestamp]"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "observation/tool_result",
+          "may_ignore": false,
+          "actor": {
+            "id": "tool-runtime",
+            "actor_type": "system"
+          },
+          "role": "system",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": "/message/content/0"
+          },
+          "links": [
+            {
+              "rel": {
+                "type": "result_of"
+              },
+              "origin": {
+                "type": "declared"
+              },
+              "targets": {
+                "type": "one",
+                "data": {
+                  "trajectory": "[trajectory_id]",
+                  "event": "[event_id]"
+                }
+              }
+            },
+            {
+              "rel": {
+                "type": "caused_by"
+              },
+              "origin": {
+                "type": "declared"
+              },
+              "targets": {
+                "type": "one",
+                "data": {
+                  "trajectory": "[trajectory_id]",
+                  "event": "[event_id]"
+                }
+              }
+            }
+          ],
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "observation",
+            "payload": {
+              "type": "tool_result",
+              "data": {
+                "call_id": "toolu_2",
+                "outcome": {
+                  "type": "succeeded"
+                },
+                "detail": {
+                  "type": "text",
+                  "data": {
+                    "output": {
+                      "type": "inline",
+                      "data": {
+                        "text": "The file was updated."
+                      }
+                    }
+                  }
+                },
+                "execution": {
+                  "check": "not_witnessed"
+                },
+                "evidence": "reconstructed"
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 14,
+          "occurred_at": {
+            "availability": "known",
+            "value": "[timestamp]"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "observation/model_call",
+          "may_ignore": false,
+          "actor": {
+            "id": "claude-code",
+            "actor_type": "agent"
+          },
+          "role": "agent",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": "/message"
+          },
+          "links": [
+            {
+              "rel": {
+                "type": "caused_by"
+              },
+              "origin": {
+                "type": "declared"
+              },
+              "targets": {
+                "type": "one",
+                "data": {
+                  "trajectory": "[trajectory_id]",
+                  "event": "[event_id]"
+                }
+              }
+            }
+          ],
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "observation",
+            "payload": {
+              "type": "model_call",
+              "data": {
+                "call_id": "msg-3",
+                "model": "claude-test",
+                "request_id": {
+                  "availability": "known",
+                  "value": "msg-3"
+                },
+                "request": null,
+                "response": null,
+                "outcome": {
+                  "type": "succeeded"
+                },
+                "finish_reasons": [
+                  "tool_use"
+                ],
+                "usage": {
+                  "availability": "known",
+                  "value": {
+                    "input": 30,
+                    "output": 9,
+                    "cache_read_input": null,
+                    "cache_write_input": null,
+                    "reasoning_output": null
+                  }
+                },
+                "counts_toward_cost": true
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 15,
+          "occurred_at": {
+            "availability": "known",
+            "value": "[timestamp]"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "action/invoke",
+          "may_ignore": false,
+          "actor": {
+            "id": "claude-code",
+            "actor_type": "agent"
+          },
+          "role": "agent",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": "/message/content/0"
+          },
+          "links": [
+            {
+              "rel": {
+                "type": "produced_by"
+              },
+              "origin": {
+                "type": "declared"
+              },
+              "targets": {
+                "type": "one",
+                "data": {
+                  "trajectory": "[trajectory_id]",
+                  "event": "[event_id]"
+                }
+              }
+            }
+          ],
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "action",
+            "payload": {
+              "type": "invoke",
+              "data": {
+                "tool": {
+                  "namespace": "builtin",
+                  "runtime": {
+                    "availability": "known",
+                    "value": "claude-code"
+                  },
+                  "name": "WebFetch"
+                },
+                "arguments": {
+                  "type": "inline",
+                  "data": {
+                    "url": "https://docs.example.com/errors",
+                    "prompt": "what does E0001 mean"
+                  }
+                },
+                "request_digest": "[digest]",
+                "occurrence": {
+                  "id": "[occurrence_id]",
+                  "attempt": 0,
+                  "class": "first",
+                  "sub_hook_retry_possible": false
+                },
+                "call_id": "toolu_3"
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 16,
+          "occurred_at": {
+            "availability": "known",
+            "value": "[timestamp]"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "state/compaction",
+          "may_ignore": false,
+          "actor": {
+            "id": "claude-code-runtime",
+            "actor_type": "system"
+          },
+          "role": "system",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": "/compactMetadata"
+          },
+          "links": [
+            {
+              "rel": {
+                "type": "caused_by"
+              },
+              "origin": {
+                "type": "declared"
+              },
+              "targets": {
+                "type": "one",
+                "data": {
+                  "trajectory": "[trajectory_id]",
+                  "event": "[event_id]"
+                }
+              }
+            }
+          ],
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "state",
+            "payload": {
+              "type": "compaction",
+              "data": {
+                "trigger": "auto",
+                "tokens_before": {
+                  "availability": "known",
+                  "value": 180000
+                },
+                "tokens_after": {
+                  "availability": "unavailable",
+                  "value": "not_exposed"
+                },
+                "summary": null
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 17,
+          "occurred_at": {
+            "availability": "known",
+            "value": "[timestamp]"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "observation/context_entry",
+          "may_ignore": false,
+          "actor": {
+            "id": "claude-code-runtime",
+            "actor_type": "system"
+          },
+          "role": "system",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": "/message/content"
+          },
+          "links": [
+            {
+              "rel": {
+                "type": "caused_by"
+              },
+              "origin": {
+                "type": "declared"
+              },
+              "targets": {
+                "type": "one",
+                "data": {
+                  "trajectory": "[trajectory_id]",
+                  "event": "[event_id]"
+                }
+              }
+            }
+          ],
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "observation",
+            "payload": {
+              "type": "context_entry",
+              "data": {
+                "channel": "compaction_summary",
+                "claimed_role": {
+                  "availability": "known",
+                  "value": "user"
+                },
+                "content": {
+                  "type": "inline",
+                  "data": {
+                    "text": "Summary: the build failed on a missing semicolon, which was fixed."
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 18,
+          "occurred_at": {
+            "availability": "known",
+            "value": "[timestamp]"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "observation/model_call",
+          "may_ignore": false,
+          "actor": {
+            "id": "claude-code",
+            "actor_type": "agent"
+          },
+          "role": "agent",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": "/message"
+          },
+          "links": [
+            {
+              "rel": {
+                "type": "caused_by"
+              },
+              "origin": {
+                "type": "declared"
+              },
+              "targets": {
+                "type": "one",
+                "data": {
+                  "trajectory": "[trajectory_id]",
+                  "event": "[event_id]"
+                }
+              }
+            }
+          ],
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "observation",
+            "payload": {
+              "type": "model_call",
+              "data": {
+                "call_id": "msg-4",
+                "model": "claude-test",
+                "request_id": {
+                  "availability": "known",
+                  "value": "msg-4"
+                },
+                "request": null,
+                "response": null,
+                "outcome": {
+                  "type": "succeeded"
+                },
+                "finish_reasons": [
+                  "end_turn"
+                ],
+                "usage": {
+                  "availability": "known",
+                  "value": {
+                    "input": 40,
+                    "output": 7,
+                    "cache_read_input": null,
+                    "cache_write_input": null,
+                    "reasoning_output": null
+                  }
+                },
+                "counts_toward_cost": true
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 19,
+          "occurred_at": {
+            "availability": "known",
+            "value": "[timestamp]"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "observation/context_entry",
+          "may_ignore": false,
+          "actor": {
+            "id": "claude-code",
+            "actor_type": "agent"
+          },
+          "role": "agent",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": "/message/content/0"
+          },
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "observation",
+            "payload": {
+              "type": "context_entry",
+              "data": {
+                "channel": "model_output",
+                "claimed_role": {
+                  "availability": "known",
+                  "value": "agent"
+                },
+                "content": {
+                  "type": "inline",
+                  "data": {
+                    "text": "Fixed: added the missing semicolon."
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 20,
+          "occurred_at": {
+            "availability": "known",
+            "value": "[timestamp]"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "observation/context_entry",
+          "may_ignore": false,
+          "actor": {
+            "id": "user",
+            "actor_type": "human"
+          },
+          "role": "user",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": "/message/content"
+          },
+          "links": [
+            {
+              "rel": {
+                "type": "caused_by"
+              },
+              "origin": {
+                "type": "declared"
+              },
+              "targets": {
+                "type": "one",
+                "data": {
+                  "trajectory": "[trajectory_id]",
+                  "event": "[event_id]"
+                }
+              }
+            }
+          ],
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "observation",
+            "payload": {
+              "type": "context_entry",
+              "data": {
+                "channel": "user_prompt",
+                "claimed_role": {
+                  "availability": "known",
+                  "value": "user"
+                },
+                "content": {
+                  "type": "inline",
+                  "data": {
+                    "text": "Explain the fix in detail. A screenshot is attached."
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 21,
+          "occurred_at": {
+            "availability": "known",
+            "value": "[timestamp]"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "observation/reasoning",
+          "may_ignore": false,
+          "actor": {
+            "id": "claude-code",
+            "actor_type": "agent"
+          },
+          "role": "agent",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": "/message/content/0"
+          },
+          "links": [
+            {
+              "rel": {
+                "type": "caused_by"
+              },
+              "origin": {
+                "type": "declared"
+              },
+              "targets": {
+                "type": "one",
+                "data": {
+                  "trajectory": "[trajectory_id]",
+                  "event": "[event_id]"
+                }
+              }
+            }
+          ],
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "observation",
+            "payload": {
+              "type": "reasoning",
+              "data": {
+                "content": {
+                  "type": "inline",
+                  "data": {
+                    "text": "Start from the compiler message."
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 22,
+          "occurred_at": {
+            "availability": "known",
+            "value": "[timestamp]"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "state/unrecognized",
+          "may_ignore": true,
+          "actor": {
+            "id": "claude-code",
+            "actor_type": "system"
+          },
+          "role": "system",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": ""
+          },
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "state",
+            "payload": {
+              "type": "unrecognized",
+              "data": {
+                "native_kind": "assistant/partial"
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 23,
+          "occurred_at": {
+            "availability": "known",
+            "value": "[timestamp]"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "observation/model_call",
+          "may_ignore": false,
+          "actor": {
+            "id": "claude-code",
+            "actor_type": "agent"
+          },
+          "role": "agent",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": "/message"
+          },
+          "links": [
+            {
+              "rel": {
+                "type": "caused_by"
+              },
+              "origin": {
+                "type": "declared"
+              },
+              "targets": {
+                "type": "one",
+                "data": {
+                  "trajectory": "[trajectory_id]",
+                  "event": "[event_id]"
+                }
+              }
+            }
+          ],
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "observation",
+            "payload": {
+              "type": "model_call",
+              "data": {
+                "call_id": "msg-5",
+                "model": "claude-test",
+                "request_id": {
+                  "availability": "known",
+                  "value": "msg-5"
+                },
+                "request": null,
+                "response": null,
+                "outcome": {
+                  "type": "failed",
+                  "data": {
+                    "kind": "truncated",
+                    "message": "max_tokens"
+                  }
+                },
+                "finish_reasons": [
+                  "max_tokens"
+                ],
+                "usage": {
+                  "availability": "known",
+                  "value": {
+                    "input": 50,
+                    "output": 4096,
+                    "cache_read_input": null,
+                    "cache_write_input": null,
+                    "reasoning_output": null
+                  }
+                },
+                "counts_toward_cost": true
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 24,
+          "occurred_at": {
+            "availability": "known",
+            "value": "[timestamp]"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "observation/context_entry",
+          "may_ignore": false,
+          "actor": {
+            "id": "claude-code",
+            "actor_type": "agent"
+          },
+          "role": "agent",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": "/message/content/0"
+          },
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "observation",
+            "payload": {
+              "type": "context_entry",
+              "data": {
+                "channel": "model_output",
+                "claimed_role": {
+                  "availability": "known",
+                  "value": "agent"
+                },
+                "content": {
+                  "type": "inline",
+                  "data": {
+                    "text": "The compiler stopped at src/lib.rs:4 because the statement"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "derived": [
+        {
+          "event_id": "[derived_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 0,
+          "inputs": [
+            {
+              "primitive": "normalized",
+              "trajectory": "[trajectory_id]",
+              "id": "[event_id]",
+              "generation": 0
+            }
+          ],
+          "transform": {
+            "id": "sondera.import-reconciler",
+            "version": "2"
+          },
+          "grade": "reconstructed",
+          "lossy": false,
+          "supersedes": null,
+          "recorded_at": "[timestamp]",
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "body": {
+            "kind": "lapse",
+            "data": {
+              "action": "[event_id]",
+              "cause": "input_ended"
+            }
+          }
+        },
+        {
+          "event_id": "[derived_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 1,
+          "inputs": [
+            {
+              "primitive": "trajectory",
+              "trajectory": "[trajectory_id]",
+              "raw_count": 17,
+              "raw_digest": "[digest]"
+            }
+          ],
+          "transform": {
+            "id": "claude-code",
+            "version": "3.9.0+scrub.v6"
+          },
+          "grade": "reconstructed",
+          "lossy": false,
+          "supersedes": null,
+          "recorded_at": "[timestamp]",
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "body": {
+            "kind": "coverage",
+            "data": {
+              "unread": [
+                {
+                  "native_kind": "assistant/partial",
+                  "count": 1,
+                  "benign": true
+                },
+                {
+                  "native_kind": "turn-duration",
+                  "count": 1,
+                  "benign": false
+                }
+              ],
+              "raw_total": 17,
+              "raw_read": 15
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

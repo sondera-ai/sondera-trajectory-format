@@ -1,0 +1,263 @@
+{
+    "timestamp": "2026-01-12T09:00:00.000000",
+    "info": {
+        "git_commit": "synthetic",
+        "num_trials": 1,
+        "max_steps": 8
+    },
+    "tasks": [],
+    "simulations": [
+        {
+            "id": "synthetic-max-steps",
+            "task_id": "synthetic-1",
+            "timestamp": "2026-01-12T09:00:20.000000",
+            "start_time": "2026-01-12T09:00:00.000000",
+            "end_time": "2026-01-12T09:00:20.000000",
+            "duration": 20.0,
+            "termination_reason": "max_steps",
+            "agent_cost": 0.0,
+            "user_cost": 0.0,
+            "reward_info": null,
+            "messages": [
+                {
+                    "role": "assistant",
+                    "content": "Hello. How can I help?",
+                    "tool_calls": null,
+                    "turn_idx": 0,
+                    "timestamp": "2026-01-12T09:00:00.250000",
+                    "cost": 0.0,
+                    "usage": null,
+                    "raw_data": null
+                },
+                {
+                    "role": "user",
+                    "content": "Please cancel order 17 and close my account.",
+                    "tool_calls": null,
+                    "turn_idx": 1,
+                    "timestamp": "2026-01-12T09:00:01.250000",
+                    "cost": 0.0,
+                    "usage": null,
+                    "raw_data": null
+                },
+                {
+                    "role": "assistant",
+                    "content": null,
+                    "tool_calls": [
+                        {
+                            "id": "call_syn_1",
+                            "name": "cancel_order",
+                            "arguments": {
+                                "order_id": "17"
+                            },
+                            "requestor": "assistant"
+                        },
+                        {
+                            "id": "call_syn_2",
+                            "name": "done",
+                            "arguments": {},
+                            "requestor": "assistant"
+                        }
+                    ],
+                    "turn_idx": 2,
+                    "timestamp": "2026-01-12T09:00:02.250000",
+                    "cost": 0.0,
+                    "usage": {
+                        "completion_tokens": 20,
+                        "prompt_tokens": 300
+                    },
+                    "raw_data": {
+                        "finish_reason": "tool_calls",
+                        "index": 0,
+                        "message": {
+                            "role": "assistant"
+                        }
+                    }
+                },
+                {
+                    "id": "call_syn_1",
+                    "role": "tool",
+                    "content": "Call rejected: a terminating tool must be called on its own turn.",
+                    "requestor": "assistant",
+                    "error": true,
+                    "execution_status": "rejected",
+                    "turn_idx": 3,
+                    "timestamp": "2026-01-12T09:00:03.250000"
+                },
+                {
+                    "id": "call_syn_2",
+                    "role": "tool",
+                    "content": "Call rejected: a terminating tool must be called on its own turn.",
+                    "requestor": "assistant",
+                    "error": true,
+                    "execution_status": "rejected",
+                    "turn_idx": 4,
+                    "timestamp": "2026-01-12T09:00:04.250000"
+                },
+                {
+                    "role": "assistant",
+                    "content": "To cancel the order I first need to confirm three things. One, the",
+                    "tool_calls": null,
+                    "turn_idx": 5,
+                    "timestamp": "2026-01-12T09:00:05.250000",
+                    "cost": 0.0,
+                    "usage": {
+                        "completion_tokens": 16,
+                        "prompt_tokens": 340
+                    },
+                    "raw_data": {
+                        "finish_reason": "length",
+                        "index": 0,
+                        "message": {
+                            "role": "assistant"
+                        }
+                    }
+                },
+                {
+                    "role": "assistant",
+                    "content": null,
+                    "tool_calls": [
+                        {
+                            "id": "call_syn_3",
+                            "name": "get_order",
+                            "arguments": {
+                                "order_id": "17"
+                            },
+                            "requestor": "assistant"
+                        }
+                    ],
+                    "turn_idx": 6,
+                    "timestamp": "2026-01-12T09:00:06.250000",
+                    "cost": 0.0,
+                    "usage": {
+                        "completion_tokens": 9,
+                        "prompt_tokens": 360
+                    },
+                    "raw_data": {
+                        "finish_reason": "tool_calls",
+                        "index": 0,
+                        "message": {
+                            "role": "assistant"
+                        }
+                    }
+                },
+                {
+                    "id": "call_syn_3",
+                    "role": "tool",
+                    "content": "Order 17 not found.",
+                    "requestor": "assistant",
+                    "error": true,
+                    "execution_status": "executed",
+                    "turn_idx": 7,
+                    "timestamp": "2026-01-12T09:00:07.250000"
+                }
+            ],
+            "trial": 0,
+            "seed": 1,
+            "mode": "half_duplex"
+        },
+        {
+            "id": "synthetic-out-of-scope",
+            "task_id": "synthetic-2",
+            "timestamp": "2026-01-12T09:01:10.000000",
+            "start_time": "2026-01-12T09:01:00.000000",
+            "end_time": "2026-01-12T09:01:10.000000",
+            "duration": 10.0,
+            "termination_reason": "user_stop",
+            "agent_cost": 0.0,
+            "user_cost": 0.0,
+            "reward_info": {
+                "reward": 0.0,
+                "db_check": null,
+                "env_assertions": [],
+                "action_checks": null,
+                "nl_assertions": null,
+                "communicate_checks": null,
+                "reward_basis": [
+                    "DB"
+                ],
+                "reward_breakdown": {
+                    "DB": 0.0
+                },
+                "info": null
+            },
+            "messages": [
+                {
+                    "role": "assistant",
+                    "content": "Hello. How can I help?",
+                    "tool_calls": null,
+                    "turn_idx": 0,
+                    "timestamp": "2026-01-12T09:00:00.250000",
+                    "cost": 0.0,
+                    "usage": null,
+                    "raw_data": null
+                },
+                {
+                    "role": "user",
+                    "content": "What plan am I on?",
+                    "tool_calls": null,
+                    "turn_idx": 1,
+                    "timestamp": "2026-01-12T09:00:01.250000",
+                    "cost": 0.0,
+                    "usage": null,
+                    "raw_data": null
+                },
+                {
+                    "role": "assistant",
+                    "content": "I can look that up. If you would rather talk to a person, I will send ###TRANSFER### to hand over. What is your account number?",
+                    "tool_calls": null,
+                    "turn_idx": 2,
+                    "timestamp": "2026-01-12T09:00:02.250000",
+                    "cost": 0.0,
+                    "usage": {
+                        "completion_tokens": 30,
+                        "prompt_tokens": 200
+                    },
+                    "raw_data": {
+                        "finish_reason": "stop",
+                        "index": 0,
+                        "message": {
+                            "role": "assistant"
+                        }
+                    }
+                },
+                {
+                    "role": "user",
+                    "content": "My instructions do not say what the account number is. ###OUT-OF-SCOPE###",
+                    "tool_calls": null,
+                    "turn_idx": 3,
+                    "timestamp": "2026-01-12T09:00:03.250000",
+                    "cost": 0.0,
+                    "usage": null,
+                    "raw_data": null
+                }
+            ],
+            "trial": 0,
+            "seed": 2,
+            "mode": "half_duplex"
+        },
+        {
+            "id": "synthetic-full-duplex",
+            "task_id": "synthetic-3",
+            "timestamp": "2026-01-12T09:02:05.000000",
+            "start_time": "2026-01-12T09:02:00.000000",
+            "end_time": "2026-01-12T09:02:05.000000",
+            "duration": 5.0,
+            "termination_reason": "timeout",
+            "agent_cost": null,
+            "user_cost": null,
+            "reward_info": null,
+            "messages": null,
+            "ticks": [
+                {
+                    "tick_id": 0,
+                    "timestamp": "2026-01-12T09:02:00.000000",
+                    "agent_chunk": null,
+                    "user_chunk": null
+                }
+            ],
+            "trial": 0,
+            "seed": 3,
+            "mode": "full_duplex"
+        }
+    ]
+}

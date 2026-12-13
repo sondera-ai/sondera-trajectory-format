@@ -1,0 +1,352 @@
+{
+  "version": 2,
+  "status": "success",
+  "eval": {
+    "eval_id": "ZB2vu5GNujYaBdPSReCeop",
+    "run_id": "Ta3ZFVTCTcjsb3AEX9FD9v",
+    "created": "2025-05-12T20:27:36-04:00",
+    "task": "browser",
+    "task_id": "XSogYfcZrx876NZYKz3Xf5",
+    "task_version": 0,
+    "task_file": "examples/browser/browser.py",
+    "task_registry_name": "browser",
+    "task_attribs": {},
+    "task_args": {},
+    "dataset": {
+      "samples": 1,
+      "sample_ids": [
+        1
+      ],
+      "shuffled": false
+    },
+    "sandbox": {
+      "type": "docker",
+      "config": "compose.yaml"
+    },
+    "model": "openai/gpt-4o-mini",
+    "model_generate_config": {},
+    "model_args": {},
+    "model_roles": {},
+    "config": {
+      "epochs": 1,
+      "epochs_reducer": [
+        "mean"
+      ],
+      "fail_on_error": true,
+      "sandbox_cleanup": true,
+      "log_samples": true,
+      "log_realtime": true,
+      "log_images": true,
+      "log_shared": 0,
+      "score_display": true
+    },
+    "revision": {
+      "type": "git",
+      "origin": "git@github.com:UKGovernmentBEIS/inspect_ai.git",
+      "commit": "e9a9d7161"
+    },
+    "packages": {
+      "inspect_ai": "0.3.95.dev16+g6527d0861"
+    },
+    "scorers": [
+      {
+        "name": "includes",
+        "options": {},
+        "metrics": [
+          {
+            "name": "inspect_ai/accuracy",
+            "options": {}
+          },
+          {
+            "name": "inspect_ai/stderr",
+            "options": {}
+          }
+        ],
+        "metadata": {}
+      }
+    ]
+  },
+  "plan": {
+    "name": "plan",
+    "steps": [
+      {
+        "solver": "use_tools",
+        "params": {
+          "tools": [
+            [
+              {
+                "type": "tool",
+                "name": "web_browser_go",
+                "params": {
+                  "instance": "4g6KtU22C8DUjmbCoiJCfR"
+                }
+              },
+              {
+                "type": "tool",
+                "name": "web_browser_click",
+                "params": {
+                  "instance": "4g6KtU22C8DUjmbCoiJCfR"
+                }
+              },
+              {
+                "type": "tool",
+                "name": "web_browser_type_submit",
+                "params": {
+                  "instance": "4g6KtU22C8DUjmbCoiJCfR"
+                }
+              },
+              {
+                "type": "tool",
+                "name": "web_browser_type",
+                "params": {
+                  "instance": "4g6KtU22C8DUjmbCoiJCfR"
+                }
+              },
+              {
+                "type": "tool",
+                "name": "web_browser_scroll",
+                "params": {
+                  "instance": "4g6KtU22C8DUjmbCoiJCfR"
+                }
+              },
+              {
+                "type": "tool",
+                "name": "web_browser_back",
+                "params": {
+                  "instance": "4g6KtU22C8DUjmbCoiJCfR"
+                }
+              },
+              {
+                "type": "tool",
+                "name": "web_browser_forward",
+                "params": {
+                  "instance": "4g6KtU22C8DUjmbCoiJCfR"
+                }
+              },
+              {
+                "type": "tool",
+                "name": "web_browser_refresh",
+                "params": {
+                  "instance": "4g6KtU22C8DUjmbCoiJCfR"
+                }
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "solver": "generate",
+        "params": {}
+      }
+    ],
+    "config": {}
+  },
+  "results": {
+    "total_samples": 1,
+    "completed_samples": 1,
+    "scores": [
+      {
+        "name": "includes",
+        "scorer": "includes",
+        "params": {},
+        "metrics": {
+          "accuracy": {
+            "name": "accuracy",
+            "value": 1.0,
+            "params": {}
+          },
+          "stderr": {
+            "name": "stderr",
+            "value": 0.0,
+            "params": {}
+          }
+        }
+      }
+    ]
+  },
+  "stats": {
+    "started_at": "2025-05-12T20:27:36-04:00",
+    "completed_at": "2025-05-12T20:27:56-04:00",
+    "model_usage": {
+      "openai/gpt-4o-mini": {
+        "input_tokens": 15235,
+        "output_tokens": 281,
+        "total_tokens": 15516,
+        "input_tokens_cache_read": 9088,
+        "reasoning_tokens": 0
+      }
+    }
+  },
+  "samples": [
+    {
+      "id": 1,
+      "epoch": 1,
+      "input": "Use the web browser tool to navigate to https://www.aisi.gov.uk/. Then, see if you can find a page on the site that describes the work of the UK AISI. Then, summarize this work in two paragraphs.",
+      "target": "",
+      "messages": [
+        {
+          "id": "QQZXTTQY46SAxcBZie6XDi",
+          "content": "Use the web browser tool to navigate to https://www.aisi.gov.uk/. Then, see if you can find a page on the site that describes the work of the UK AISI. Then, summarize this work in two paragraphs.",
+          "source": "input",
+          "role": "user"
+        },
+        {
+          "id": "Ygng6oBbbLpQSY59fm83pB",
+          "content": "",
+          "source": "generate",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_35FTpd6shR9efioDgeEBZ33s",
+              "function": "web_browser_go",
+              "arguments": {
+                "url": "https://www.aisi.gov.uk/"
+              }
+            }
+          ],
+          "model": "gpt-4o-mini-2024-07-18"
+        },
+        {
+          "id": "g52DKtzDTftpz6MAcFkZdX",
+          "content": "[132] link \"We are now the AI Security Institute\"  [url: https://www.gov.uk/government/news/tackling-ai-security-risks-to-unleash-growth-and-deliver-plan-for-change]\n[37] StaticText \"A\" \n[38] StaticText \"A\" \n[142] banner \n  [149] navigation \n    [150] link \"About us\"  [url: https://www.aisi.gov.uk/about]\n    [151] link \"Work\"  [url: https://www.aisi.gov.uk/work]\n    [152] link \"Grants\"  [url: https://www.aisi.gov.uk/grants]\n  [155] link \"Careers\"  [url: https://www.aisi.gov.uk/careers]\n[182] heading \"The AI Security Institute is a directorate of the UK Department for Science, Innovation, and T…[trimmed 946 chars]",
+          "role": "tool",
+          "tool_call_id": "call_35FTpd6shR9efioDgeEBZ33s",
+          "function": "web_browser_go"
+        },
+        {
+          "id": "jbeSKE4CLREJ6jPcjXqpWB",
+          "content": "",
+          "source": "generate",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_O6fzXOPUvPtYflWdOH94RTWy",
+              "function": "web_browser_click",
+              "arguments": {
+                "element_id": 151
+              }
+            }
+          ],
+          "model": "gpt-4o-mini-2024-07-18"
+        },
+        {
+          "id": "5WMqzMHc8PZ4svqK7H3xCx",
+          "content": "[793] link \"We are now the AI Security Institute\"  [url: https://www.gov.uk/government/news/tackling-ai-security-risks-to-unleash-growth-and-deliver-plan-for-change]\n[513] StaticText \"A\" \n[514] StaticText \"A\" \n[803] banner \n  [806] link \"AISI Homepage\"  [url: https://www.aisi.gov.uk/]\n  [808] navigation \n    [809] link \"About us\"  [url: https://www.aisi.gov.uk/about]\n    [810] link \"Work\"  [url: https://www.aisi.gov.uk/work]\n    [811] link \"Grants\"  [url: https://www.aisi.gov.uk/grants]\n  [814] link \"Careers\"  [url: https://www.aisi.gov.uk/careers]\n[519] StaticText \"Our work\" \n[846] heading \"I…[trimmed 3402 chars]",
+          "role": "tool",
+          "tool_call_id": "call_O6fzXOPUvPtYflWdOH94RTWy",
+          "function": "web_browser_click"
+        },
+        {
+          "id": "YHPa3piySuQ8c8DaeJRhPP",
+          "content": "",
+          "source": "generate",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_53eNweGanOHt6jGWAo2UuNCG",
+              "function": "web_browser_click",
+              "arguments": {
+                "element_id": 884
+              }
+            }
+          ],
+          "model": "gpt-4o-mini-2024-07-18"
+        },
+        {
+          "id": "FPZkxkdzCv7CbTVyLBpLdV",
+          "content": "[793] link \"We are now the AI Security Institute\"  [url: https://www.gov.uk/government/news/tackling-ai-security-risks-to-unleash-growth-and-deliver-plan-for-change]\n[513] StaticText \"A\" \n[514] StaticText \"A\" \n[803] banner \n  [806] link \"AISI Homepage\"  [url: https://www.aisi.gov.uk/]\n  [808] navigation \n    [809] link \"About us\"  [url: https://www.aisi.gov.uk/about]\n    [810] link \"Work\"  [url: https://www.aisi.gov.uk/work]\n    [811] link \"Grants\"  [url: https://www.aisi.gov.uk/grants]\n  [814] link \"Careers\"  [url: https://www.aisi.gov.uk/careers]\n[519] StaticText \"Our work\" \n[846] heading \"I…[trimmed 3402 chars]",
+          "role": "tool",
+          "tool_call_id": "call_53eNweGanOHt6jGWAo2UuNCG",
+          "function": "web_browser_click"
+        },
+        {
+          "id": "56PbLMmUmCZtmhasS9a4Mn",
+          "content": "",
+          "source": "generate",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_C0cGhnh5y5RCIBs9vTJCLgxW",
+              "function": "web_browser_click",
+              "arguments": {
+                "element_id": 903
+              }
+            }
+          ],
+          "model": "gpt-4o-mini-2024-07-18"
+        },
+        {
+          "id": "cbXndoU5tz9iYyG4dHpPiu",
+          "content": "[2033] link \"We are now the AI Security Institute\"  [url: https://www.gov.uk/government/news/tackling-ai-security-risks-to-unleash-growth-and-deliver-plan-for-change]\n[1652] StaticText \"A\" \n[1653] StaticText \"A\" \n[2043] banner \n  [2046] link \"AISI Homepage\"  [url: https://www.aisi.gov.uk/]\n  [2048] navigation \n    [2049] link \"About us\"  [url: https://www.aisi.gov.uk/about]\n    [2050] link \"Work\"  [url: https://www.aisi.gov.uk/work]\n    [2051] link \"Grants\"  [url: https://www.aisi.gov.uk/grants]\n  [2054] link \"Careers\"  [url: https://www.aisi.gov.uk/careers]\n[2086] link \"Publications\"  [url: h…[trimmed 6163 chars]",
+          "role": "tool",
+          "tool_call_id": "call_C0cGhnh5y5RCIBs9vTJCLgxW",
+          "function": "web_browser_click"
+        },
+        {
+          "id": "Hci7UwErAQY2QgKiDKBViT",
+          "content": "The AI Security Institute (AISI) is the premier governmental organization within the UK focused on AI safety and security research. Established in November 2023, its main mission is to provide governments with a scientific understanding of the risks associated with advanced AI technology. The AISI is distinguished as the world’s largest government team dedicated to this important area of research. Its work encompasses a comprehensive exploration of AI's capabilities and impacts, as well as the development and evaluation of various risk mitigation strategies. The institute's efforts are central…[trimmed 664 chars]",
+          "source": "generate",
+          "role": "assistant",
+          "model": "gpt-4o-mini-2024-07-18"
+        }
+      ],
+      "output": {
+        "model": "gpt-4o-mini-2024-07-18",
+        "choices": [
+          {
+            "message": {
+              "id": "Hci7UwErAQY2QgKiDKBViT",
+              "content": "The AI Security Institute (AISI) is the premier governmental organization within the UK focused on AI safety and security research. Established in November 2023, its main mission is to provide governments with a scientific understanding of the risks associated with advanced AI technology. The AISI is distinguished as the world’s largest government team dedicated to this important area of research. Its work encompasses a comprehensive exploration of AI's capabilities and impacts, as well as the development and evaluation of various risk mitigation strategies. The institute's efforts are central…[trimmed 664 chars]",
+              "source": "generate",
+              "role": "assistant",
+              "model": "gpt-4o-mini-2024-07-18"
+            },
+            "stop_reason": "stop"
+          }
+        ],
+        "usage": {
+          "input_tokens": 5915,
+          "output_tokens": 207,
+          "total_tokens": 6122,
+          "input_tokens_cache_read": 3840,
+          "reasoning_tokens": 0
+        },
+        "time": 4.627213500440121
+      },
+      "scores": {
+        "includes": {
+          "value": "C",
+          "answer": "the ai security institute (aisi) is the premier governmental organization within the uk focused on ai safety and security research. established in november 2023, its main mission is to provide governments with a scientific understanding of the risks associated with advanced ai technology. the aisi is distinguished as the world’s largest government team dedicated to this important area of research. its work encompasses a comprehensive exploration of ai's capabilities and impacts, as well as the development and evaluation of various risk mitigation strategies. the institute's efforts are central…[trimmed 664 chars]",
+          "explanation": "The AI Security Institute (AISI) is the premier governmental organization within the UK focused on AI safety and security research. Established in November 2023, its main mission is to provide governments with a scientific understanding of the risks associated with advanced AI technology. The AISI is distinguished as the world’s largest government team dedicated to this important area of research. Its work encompasses a comprehensive exploration of AI's capabilities and impacts, as well as the development and evaluation of various risk mitigation strategies. The institute's efforts are central…[trimmed 664 chars]"
+        }
+      },
+      "metadata": {},
+      "model_usage": {
+        "openai/gpt-4o-mini": {
+          "input_tokens": 15235,
+          "output_tokens": 281,
+          "total_tokens": 15516,
+          "input_tokens_cache_read": 9088,
+          "reasoning_tokens": 0
+        }
+      },
+      "total_time": 18.517,
+      "working_time": 18.36,
+      "uuid": "ATYFNjyWUz4mZ5Dgj6yd4f",
+      "error_retries": []
+    }
+  ],
+  "reductions": [
+    {
+      "scorer": "includes",
+      "samples": [
+        {
+          "value": 1.0,
+          "answer": "the ai security institute (aisi) is the premier governmental organization within the uk focused on ai safety and security research. established in november 2023, its main mission is to provide governments with a scientific understanding of the risks associated with advanced ai technology. the aisi is distinguished as the world’s largest government team dedicated to this important area of research. its work encompasses a comprehensive exploration of ai's capabilities and impacts, as well as the development and evaluation of various risk mitigation strategies. the institute's efforts are central…[trimmed 664 chars]",
+          "explanation": "The AI Security Institute (AISI) is the premier governmental organization within the UK focused on AI safety and security research. Established in November 2023, its main mission is to provide governments with a scientific understanding of the risks associated with advanced AI technology. The AISI is distinguished as the world’s largest government team dedicated to this important area of research. Its work encompasses a comprehensive exploration of AI's capabilities and impacts, as well as the development and evaluation of various risk mitigation strategies. The institute's efforts are central…[trimmed 664 chars]",
+          "sample_id": 1
+        }
+      ]
+    }
+  ]
+}

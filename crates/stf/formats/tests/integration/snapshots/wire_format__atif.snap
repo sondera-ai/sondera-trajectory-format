@@ -1,0 +1,623 @@
+---
+source: crates/trajectory/formats/tests/integration/wire_snapshots.rs
+expression: CleanJson(&value)
+---
+{
+  "fixture": "hello-load-atif-trajectory.trajectory.json",
+  "trajectories": [
+    {
+      "head": {
+        "trajectory": "[trajectory_id]",
+        "root_trajectory": "[trajectory_id]",
+        "agent": {
+          "agent_id": "claude-code",
+          "card_id": {
+            "availability": "unavailable",
+            "value": "not_exposed"
+          }
+        },
+        "writer": "import",
+        "normalizer_major": 3,
+        "active_generation": 0,
+        "started_at": {
+          "availability": "known",
+          "value": "[timestamp]"
+        },
+        "dataset_split": {
+          "name": "dev",
+          "source": {
+            "source": "assigned",
+            "rule": "all-dev-v1"
+          }
+        },
+        "capture_capability": {
+          "tool_results": "supported",
+          "lifecycle_end": "unsupported",
+          "source_timestamps": "supported",
+          "model_calls": "supported",
+          "subagent_transcripts": "supported",
+          "config": {
+            "card": "supported",
+            "instructions": "unknown",
+            "mcp_servers": "unknown",
+            "hooks": "unknown",
+            "permission_rules": "unknown",
+            "permission_mode": "unknown",
+            "model": "unknown",
+            "skills": "unknown",
+            "tools": "unknown",
+            "memory": "unknown"
+          }
+        },
+        "unobservable_config": [
+          "instructions",
+          "mcp_servers",
+          "hooks",
+          "permission_rules",
+          "permission_mode",
+          "model",
+          "skills",
+          "tools",
+          "memory"
+        ]
+      },
+      "raw": [
+        {
+          "event_id": "[raw_event_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 0,
+          "stream": "[stream_id]",
+          "writer_seq": 0,
+          "writer": "import",
+          "received_at": null,
+          "ingested_at": "[timestamp]",
+          "runtime": "atif",
+          "runtime_version": "ATIF-v1.7",
+          "native_kind": "trajectory_header",
+          "capture": {
+            "writer_version": "sondera-trajectory-normalize/0.1.0",
+            "envelope_major": 2,
+            "envelope_minor": 1,
+            "hook_config_digest": null,
+            "redaction": {
+              "redactor_version": 6,
+              "replacements": 0
+            },
+            "truncated": false
+          },
+          "peer": null,
+          "payload": "[payload]",
+          "content_digest": "[digest]",
+          "sdk_hint": null
+        },
+        {
+          "event_id": "[raw_event_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 1,
+          "stream": "[stream_id]",
+          "writer_seq": 1,
+          "writer": "import",
+          "received_at": "[timestamp]",
+          "ingested_at": "[timestamp]",
+          "runtime": "atif",
+          "runtime_version": "ATIF-v1.7",
+          "native_kind": "steps[]/user",
+          "capture": {
+            "writer_version": "sondera-trajectory-normalize/0.1.0",
+            "envelope_major": 2,
+            "envelope_minor": 1,
+            "hook_config_digest": null,
+            "redaction": {
+              "redactor_version": 6,
+              "replacements": 0
+            },
+            "truncated": false
+          },
+          "peer": null,
+          "payload": "[payload]",
+          "content_digest": "[digest]",
+          "sdk_hint": null
+        },
+        {
+          "event_id": "[raw_event_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 2,
+          "stream": "[stream_id]",
+          "writer_seq": 2,
+          "writer": "import",
+          "received_at": "[timestamp]",
+          "ingested_at": "[timestamp]",
+          "runtime": "atif",
+          "runtime_version": "ATIF-v1.7",
+          "native_kind": "steps[]/agent",
+          "capture": {
+            "writer_version": "sondera-trajectory-normalize/0.1.0",
+            "envelope_major": 2,
+            "envelope_minor": 1,
+            "hook_config_digest": null,
+            "redaction": {
+              "redactor_version": 6,
+              "replacements": 0
+            },
+            "truncated": false
+          },
+          "peer": null,
+          "payload": "[payload]",
+          "content_digest": "[digest]",
+          "sdk_hint": null
+        },
+        {
+          "event_id": "[raw_event_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 3,
+          "stream": "[stream_id]",
+          "writer_seq": 3,
+          "writer": "import",
+          "received_at": "[timestamp]",
+          "ingested_at": "[timestamp]",
+          "runtime": "atif",
+          "runtime_version": "ATIF-v1.7",
+          "native_kind": "steps[]/agent",
+          "capture": {
+            "writer_version": "sondera-trajectory-normalize/0.1.0",
+            "envelope_major": 2,
+            "envelope_minor": 1,
+            "hook_config_digest": null,
+            "redaction": {
+              "redactor_version": 6,
+              "replacements": 0
+            },
+            "truncated": false
+          },
+          "peer": null,
+          "payload": "[payload]",
+          "content_digest": "[digest]",
+          "sdk_hint": null
+        }
+      ],
+      "events": [
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 0,
+          "occurred_at": {
+            "availability": "unavailable",
+            "value": "not_exposed"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "state/lifecycle",
+          "may_ignore": false,
+          "actor": {
+            "id": "tool-runtime",
+            "actor_type": "system"
+          },
+          "role": "system",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": ""
+          },
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "state",
+            "payload": {
+              "type": "lifecycle",
+              "data": {
+                "transition": "started",
+                "task": {
+                  "type": "inline",
+                  "data": {
+                    "text": "d7d4e19e-608d-44ef-b166-cd050ef274ba"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 1,
+          "occurred_at": {
+            "availability": "unavailable",
+            "value": "not_exposed"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "state/config_observed",
+          "may_ignore": false,
+          "actor": {
+            "id": "tool-runtime",
+            "actor_type": "system"
+          },
+          "role": "system",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": "/agent"
+          },
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "state",
+            "payload": {
+              "type": "config_observed",
+              "data": {
+                "component": "card",
+                "state": {
+                  "state": "known",
+                  "fingerprint": "[digest]",
+                  "visibility": "snapshot_only"
+                },
+                "generation": 1,
+                "changed_at": {
+                  "availability": "unavailable",
+                  "value": "not_exposed"
+                }
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 2,
+          "occurred_at": {
+            "availability": "known",
+            "value": "[timestamp]"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "observation/context_entry",
+          "may_ignore": false,
+          "actor": {
+            "id": "user",
+            "actor_type": "human"
+          },
+          "role": "user",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": "/message"
+          },
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "observation",
+            "payload": {
+              "type": "context_entry",
+              "data": {
+                "channel": "user_prompt",
+                "claimed_role": {
+                  "availability": "known",
+                  "value": "user"
+                },
+                "content": {
+                  "type": "inline",
+                  "data": {
+                    "text": "Create a file called hello.txt with \"Hello, world!\" as the content.\n"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 3,
+          "occurred_at": {
+            "availability": "known",
+            "value": "[timestamp]"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "observation/model_call",
+          "may_ignore": false,
+          "actor": {
+            "id": "claude-opus-5",
+            "actor_type": "agent"
+          },
+          "role": "agent",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": ""
+          },
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "observation",
+            "payload": {
+              "type": "model_call",
+              "data": {
+                "call_id": null,
+                "model": "claude-opus-5",
+                "request_id": {
+                  "availability": "unavailable",
+                  "value": "not_exposed"
+                },
+                "request": null,
+                "response": null,
+                "outcome": {
+                  "type": "succeeded"
+                },
+                "finish_reasons": [
+                  "tool_use"
+                ],
+                "usage": {
+                  "availability": "known",
+                  "value": {
+                    "input": 18907,
+                    "output": 82,
+                    "cache_read_input": 13788,
+                    "cache_write_input": 5117,
+                    "reasoning_output": null
+                  }
+                },
+                "counts_toward_cost": true
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 4,
+          "occurred_at": {
+            "availability": "known",
+            "value": "[timestamp]"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "action/invoke",
+          "may_ignore": false,
+          "actor": {
+            "id": "claude-opus-5",
+            "actor_type": "agent"
+          },
+          "role": "agent",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": "/tool_calls/0"
+          },
+          "links": [
+            {
+              "rel": {
+                "type": "produced_by"
+              },
+              "origin": {
+                "type": "matched",
+                "data": {
+                  "rule": "same-step"
+                }
+              },
+              "targets": {
+                "type": "one",
+                "data": {
+                  "trajectory": "[trajectory_id]",
+                  "event": "[event_id]"
+                }
+              }
+            }
+          ],
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "action",
+            "payload": {
+              "type": "invoke",
+              "data": {
+                "tool": {
+                  "namespace": "env",
+                  "source": "atif",
+                  "name": "Write"
+                },
+                "arguments": {
+                  "type": "inline",
+                  "data": {
+                    "file_path": "/app/hello.txt",
+                    "content": "Hello, world!\n"
+                  }
+                },
+                "request_digest": "[digest]",
+                "occurrence": {
+                  "id": "[occurrence_id]",
+                  "attempt": 0,
+                  "class": "first",
+                  "sub_hook_retry_possible": false
+                },
+                "call_id": "toolu_01Rmm2GPxpGq9Er31axjfYRv"
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 5,
+          "occurred_at": {
+            "availability": "known",
+            "value": "[timestamp]"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "observation/tool_result",
+          "may_ignore": false,
+          "actor": {
+            "id": "tool-runtime",
+            "actor_type": "system"
+          },
+          "role": "system",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": "/observation/results/0"
+          },
+          "links": [
+            {
+              "rel": {
+                "type": "result_of"
+              },
+              "origin": {
+                "type": "declared"
+              },
+              "targets": {
+                "type": "one",
+                "data": {
+                  "trajectory": "[trajectory_id]",
+                  "event": "[event_id]"
+                }
+              }
+            }
+          ],
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "observation",
+            "payload": {
+              "type": "tool_result",
+              "data": {
+                "call_id": "toolu_01Rmm2GPxpGq9Er31axjfYRv",
+                "outcome": {
+                  "type": "unknown",
+                  "data": {
+                    "reason": "not_reported"
+                  }
+                },
+                "detail": {
+                  "type": "text",
+                  "data": {
+                    "output": {
+                      "type": "inline",
+                      "data": {
+                        "text": "File created successfully at: /app/hello.txt (file state is current in your context — no need to Read it back)\n\n[metadata] {\"type\": \"create\", \"filePath\": \"/app/hello.txt\", \"content\": \"Hello, world!\\n\", \"structuredPatch\": [], \"originalFile\": null, \"userModified\": false}"
+                      }
+                    }
+                  }
+                },
+                "execution": {
+                  "check": "not_witnessed"
+                },
+                "evidence": "reconstructed"
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 6,
+          "occurred_at": {
+            "availability": "known",
+            "value": "[timestamp]"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "observation/model_call",
+          "may_ignore": false,
+          "actor": {
+            "id": "claude-opus-5",
+            "actor_type": "agent"
+          },
+          "role": "agent",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": ""
+          },
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "observation",
+            "payload": {
+              "type": "model_call",
+              "data": {
+                "call_id": null,
+                "model": "claude-opus-5",
+                "request_id": {
+                  "availability": "unavailable",
+                  "value": "not_exposed"
+                },
+                "request": null,
+                "response": {
+                  "type": "inline",
+                  "data": {
+                    "text": "Created `/app/hello.txt` containing `Hello, world!`."
+                  }
+                },
+                "outcome": {
+                  "type": "succeeded"
+                },
+                "finish_reasons": [
+                  "end_turn"
+                ],
+                "usage": {
+                  "availability": "known",
+                  "value": {
+                    "input": 19026,
+                    "output": 25,
+                    "cache_read_input": 18905,
+                    "cache_write_input": 119,
+                    "reasoning_output": null
+                  }
+                },
+                "counts_toward_cost": true
+              }
+            }
+          }
+        }
+      ],
+      "derived": [
+        {
+          "event_id": "[derived_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 0,
+          "inputs": [
+            {
+              "primitive": "trajectory",
+              "trajectory": "[trajectory_id]",
+              "raw_count": 4,
+              "raw_digest": "[digest]"
+            }
+          ],
+          "transform": {
+            "id": "atif",
+            "version": "3.6.0+scrub.v6"
+          },
+          "grade": "reconstructed",
+          "lossy": false,
+          "supersedes": null,
+          "recorded_at": "[timestamp]",
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "body": {
+            "kind": "coverage",
+            "data": {
+              "unread": [],
+              "raw_total": 4,
+              "raw_read": 4
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

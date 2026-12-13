@@ -1,0 +1,27 @@
+[package]
+name = "sondera-shell-parse"
+version = "0.1.0"
+edition.workspace = true
+publish = false
+license = "Apache-2.0"
+repository = "https://github.com/sondera-ai/sondera-trajectory-format"
+description = "Shell command parser: the recorded Shell analysis and its client destination records"
+keywords = ["sondera", "shell", "parser", "tree-sitter"]
+categories = ["parsing"]
+
+[features]
+# Exposes `OBSERVED_PARSE_COUNTS` so another crate's tests can count parses.
+test-support = []
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+sondera-shell = { workspace = true }
+# Pin the 0.25 runtime to match tree-sitter-bash's ABI line; 0.26 risks a
+# Language/ABI mismatch at set_language until a grammar built against it ships.
+tree-sitter = "0.25"
+tree-sitter-bash = "0.25"
+url = "2"
+
+[lints]
+workspace = true

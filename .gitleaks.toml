@@ -1,0 +1,19 @@
+# Gitleaks configuration for this repository.
+# Allowlists only the verified test and benchmark fixture files that hold
+# synthetic credential-scrub inputs or upstream benchmark fixture text.
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Synthetic credential-scrub test inputs and upstream benchmark fixture text"
+paths = [
+    # Synthetic credential-scrub unit test inputs.
+    '^crates/stf/scrub/src/lib\.rs$',
+    # Synthetic credential-scrub integration test inputs.
+    '^crates/stf/normalize/tests/integration\.rs$',
+    # Synthetic credential-scrub trajectory projection test inputs.
+    '^crates/engines/asp/src/trajectory\.rs$',
+    # Upstream AgentHazard benchmark fixture text.
+    '^crates/stf/formats/tests/fixtures/agenthazard/openclaw/gpt-5\.4-0305-global_1772_session\.jsonl$',
+]

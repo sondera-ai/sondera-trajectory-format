@@ -1,0 +1,8 @@
+agent_url: https://github.com/langchain-ai/deepagents
+agent_display_name: "Deep Agents"
+agent_org_display_name: "LangChain"
+models:
+  - model_name: gpt-5.2-codex
+    model_provider: openai
+    model_display_name: "GPT-5.2-Codex"
+    model_org_display_name: "OpenAI"

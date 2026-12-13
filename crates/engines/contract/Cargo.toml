@@ -1,0 +1,17 @@
+[package]
+name = "sondera-policy-engine-core"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+description = "The policy-engine contract the STF-native engines implement: the engine trait, its event context, and what an engine returns"
+repository = "https://github.com/sondera-ai/sondera-trajectory-format"
+
+[dependencies]
+async-trait = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sondera-trajectory-record = { workspace = true }
+sondera-trajectory-transcript = { workspace = true }
+
+[lints]
+workspace = true

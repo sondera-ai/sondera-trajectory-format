@@ -1,0 +1,73 @@
+# cargo-deny policy for this workspace: `cargo deny --locked check`.
+[graph]
+targets = [
+    "x86_64-unknown-linux-gnu",
+    "aarch64-unknown-linux-gnu",
+    "x86_64-pc-windows-gnu",
+    "aarch64-apple-darwin",
+]
+all-features = false
+no-default-features = false
+
+[output]
+feature-depth = 1
+
+[advisories]
+unused-ignored-advisory = "deny"
+unsound = "all"
+yanked = "deny"
+ignore = [
+    { id = "RUSTSEC-2026-0543", reason = "chrono is marked unmaintained; turso and cedar-policy-core still require it." },
+]
+
+[licenses]
+allow = [
+    "MIT",
+    "MIT-0",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Unicode-3.0",
+    "CC0-1.0",
+    "MPL-2.0",
+    "Unlicense",
+    "Zlib",
+    "0BSD",
+    "CDLA-Permissive-2.0",
+    "bzip2-1.0.6",
+    "BSL-1.0",
+]
+confidence-threshold = 0.8
+
+[licenses.private]
+ignore = true
+registries = []
+
+[bans]
+multiple-versions = "warn"
+wildcards = "allow"
+highlight = "all"
+workspace-default-features = "allow"
+external-default-features = "allow"
+allow = []
+deny = [
+    { crate = "openssl@<1.1", reason = "Vulnerable OpenSSL versions" },
+    { crate = "chrono@<0.4.20", reason = "Time parsing vulnerabilities" },
+    { crate = "time@<0.3.17", reason = "Local time vulnerabilities" },
+    { crate = "regex@<1.5.5", reason = "ReDoS vulnerabilities" },
+    { crate = "smallvec@<1.6.1", reason = "Buffer overflow vulnerabilities" },
+]
+skip = []
+skip-tree = []
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+# The zetesis answer-set solver and its themelios frontend are git-only.
+allow-git = [
+    "https://github.com/GregoryGelfond/zetesis",
+    "https://github.com/GregoryGelfond/themelios.git",
+]

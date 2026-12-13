@@ -1,0 +1,50 @@
+# Config for `stf-release stage` and `index`. Copy it, set hub.repo_id, and
+# point the `local` entries at the release's card and notice.
+#
+# `from`: a file inside the sealed export directory (`--export`).
+# `local`: a path relative to this file. `to`: the path in the Hub repo.
+# Paths and the commit message may use {store} and {seal} (from SEAL.json),
+# {export} (the export directory name) and {commit} (SEAL.json's loader_commit).
+
+[hub]
+repo_id = "<namespace>/<dataset-name>"   # replace; the placeholder is refused
+# Use revision = "main" for the full compressed (.db.zst) release, or a branch
+# such as "demo-4k" for an uncompressed sample store.
+revision = "main"
+# New repos are created private. Set false only for a release meant to be
+# public at upload: a public upload can't be recalled.
+private = true
+# commit_message = "Release {export} (seal {seal})"   # the default
+
+[export]
+# Source prefixes refused by `stf-release index`.
+excluded_sources = []
+# Additional regex patterns refused in staged text/JSON files (on top of the
+# built-in local home path and private cloud storage URI checks).
+forbidden_patterns = []
+
+[[files]]
+from = "{store}"
+to = "store/{store}"
+
+[[files]]
+from = "SEAL.json"
+to = "store/SEAL.json"
+
+[[files]]
+from = "load-report.json"
+to = "provenance/load-report.json"
+
+[[files]]
+local = "card/README.md"
+to = "README.md"
+
+[[files]]
+local = "card/NOTICE.md"
+to = "NOTICE.md"
+
+# The trajectory index (`stf-release index`). Leave the table out to skip it.
+[index]
+path = "index/trajectories.parquet"
+# outcome_transform = "sondera-source-outcome-label"   # the defaults
+# outcome_version = "3"

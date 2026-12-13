@@ -1,0 +1,18 @@
+[package]
+name = "sondera-shell"
+version = "0.1.0"
+edition.workspace = true
+publish = false
+license = "Apache-2.0"
+repository = "https://github.com/sondera-ai/sondera-trajectory-format"
+description = "Shell domain values: the structured URL parse that shell destinations and WebFetch facts share"
+keywords = ["sondera", "shell", "url"]
+categories = ["parsing"]
+
+[dependencies]
+serde_json = { workspace = true }
+# WHATWG URL parsing for host, scheme and port.
+url = "2"
+
+[lints]
+workspace = true

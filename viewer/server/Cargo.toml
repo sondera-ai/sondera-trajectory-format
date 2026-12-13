@@ -1,0 +1,44 @@
+[package]
+name = "sondera-trajectory-viewer"
+version = "0.1.0"
+edition.workspace = true
+description = "gRPC server over Sondera Trajectory Format stores on disk that never writes to them, for the trajectory viewer UI"
+publish.workspace = true
+license = "Apache-2.0"
+repository = "https://github.com/sondera-ai/sondera-trajectory-format"
+
+[lib]
+name = "sondera_trajectory_viewer"
+test = false
+
+[[bin]]
+name = "trajectory-viewer"
+path = "src/main.rs"
+test = false
+
+[[test]]
+name = "integration"
+path = "tests/integration.rs"
+
+[dependencies]
+anyhow = { workspace = true }
+clap = { workspace = true, features = ["derive"] }
+jiff = { workspace = true }
+prost-types = { workspace = true }
+serde_json = { workspace = true }
+sondera-db-turso = { workspace = true }
+sondera-trajectory-corpus = { workspace = true }
+sondera-trajectory-formats = { workspace = true }
+sondera-trajectory-record = { workspace = true }
+sondera-trajectory-transcript = { workspace = true }
+sondera-trajectory-view = { workspace = true }
+sondera-trajectory-viewer-pb = { workspace = true }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "fs", "net", "signal"] }
+tonic = { version = "0.14", default-features = false, features = ["transport"] }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+uuid = { workspace = true }
+
+[lints]
+workspace = true

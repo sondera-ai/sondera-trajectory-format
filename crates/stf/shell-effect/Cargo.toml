@@ -1,0 +1,20 @@
+[package]
+name = "sondera-shell-effect"
+version = "0.1.0"
+edition.workspace = true
+publish = false
+license = "Apache-2.0"
+repository = "https://github.com/sondera-ai/sondera-trajectory-format"
+description = "What a shell command means: the tool tables' information-flow facets, effect class and destination classes, read from the recorded Shell parse"
+keywords = ["sondera", "shell", "facets"]
+categories = ["parsing"]
+
+[dependencies]
+serde = { workspace = true }
+sondera-shell-parse = { workspace = true }
+
+[dev-dependencies]
+serde_json = { workspace = true }
+
+[lints]
+workspace = true

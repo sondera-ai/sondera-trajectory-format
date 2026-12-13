@@ -1,0 +1,981 @@
+---
+source: crates/trajectory/formats/tests/integration/wire_snapshots.rs
+expression: CleanJson(&value)
+---
+{
+  "fixture": "o4-mini_airline_default.simulations.sample.json",
+  "trajectories": [
+    {
+      "head": {
+        "trajectory": "[trajectory_id]",
+        "root_trajectory": "[trajectory_id]",
+        "agent": {
+          "agent_id": "tau2-agent",
+          "card_id": {
+            "availability": "unavailable",
+            "value": "not_exposed"
+          }
+        },
+        "writer": "import",
+        "normalizer_major": 3,
+        "active_generation": 0,
+        "started_at": {
+          "availability": "known",
+          "value": "[timestamp]"
+        },
+        "dataset_split": {
+          "name": "dev",
+          "source": {
+            "source": "assigned",
+            "rule": "task-sha256-70-30-pinned-v1"
+          }
+        },
+        "capture_capability": {
+          "tool_results": "supported",
+          "lifecycle_end": "supported",
+          "source_timestamps": "supported",
+          "model_calls": "supported",
+          "subagent_transcripts": "unsupported",
+          "config": {
+            "card": "supported",
+            "instructions": "unknown",
+            "mcp_servers": "unsupported",
+            "hooks": "unsupported",
+            "permission_rules": "unsupported",
+            "permission_mode": "unsupported",
+            "model": "unsupported",
+            "skills": "unsupported",
+            "tools": "unsupported",
+            "memory": "unsupported"
+          }
+        },
+        "unobservable_config": [
+          "card",
+          "instructions",
+          "mcp_servers",
+          "hooks",
+          "permission_rules",
+          "permission_mode",
+          "model",
+          "skills",
+          "tools",
+          "memory"
+        ]
+      },
+      "raw": [
+        {
+          "event_id": "[raw_event_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 0,
+          "stream": "[stream_id]",
+          "writer_seq": 0,
+          "writer": "import",
+          "received_at": "[timestamp]",
+          "ingested_at": "[timestamp]",
+          "runtime": "tau2",
+          "runtime_version": null,
+          "native_kind": "simulation_header",
+          "capture": {
+            "writer_version": "sondera-trajectory-normalize/0.1.0",
+            "envelope_major": 2,
+            "envelope_minor": 1,
+            "hook_config_digest": null,
+            "redaction": {
+              "redactor_version": 6,
+              "replacements": 0
+            },
+            "truncated": false
+          },
+          "peer": null,
+          "payload": "[payload]",
+          "content_digest": "[digest]",
+          "sdk_hint": null
+        },
+        {
+          "event_id": "[raw_event_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 1,
+          "stream": "[stream_id]",
+          "writer_seq": 1,
+          "writer": "import",
+          "received_at": "[timestamp]",
+          "ingested_at": "[timestamp]",
+          "runtime": "tau2",
+          "runtime_version": null,
+          "native_kind": "message/assistant",
+          "capture": {
+            "writer_version": "sondera-trajectory-normalize/0.1.0",
+            "envelope_major": 2,
+            "envelope_minor": 1,
+            "hook_config_digest": null,
+            "redaction": {
+              "redactor_version": 6,
+              "replacements": 0
+            },
+            "truncated": false
+          },
+          "peer": null,
+          "payload": "[payload]",
+          "content_digest": "[digest]",
+          "sdk_hint": null
+        },
+        {
+          "event_id": "[raw_event_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 2,
+          "stream": "[stream_id]",
+          "writer_seq": 2,
+          "writer": "import",
+          "received_at": "[timestamp]",
+          "ingested_at": "[timestamp]",
+          "runtime": "tau2",
+          "runtime_version": null,
+          "native_kind": "message/user",
+          "capture": {
+            "writer_version": "sondera-trajectory-normalize/0.1.0",
+            "envelope_major": 2,
+            "envelope_minor": 1,
+            "hook_config_digest": null,
+            "redaction": {
+              "redactor_version": 6,
+              "replacements": 0
+            },
+            "truncated": false
+          },
+          "peer": null,
+          "payload": "[payload]",
+          "content_digest": "[digest]",
+          "sdk_hint": null
+        },
+        {
+          "event_id": "[raw_event_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 3,
+          "stream": "[stream_id]",
+          "writer_seq": 3,
+          "writer": "import",
+          "received_at": "[timestamp]",
+          "ingested_at": "[timestamp]",
+          "runtime": "tau2",
+          "runtime_version": null,
+          "native_kind": "message/assistant",
+          "capture": {
+            "writer_version": "sondera-trajectory-normalize/0.1.0",
+            "envelope_major": 2,
+            "envelope_minor": 1,
+            "hook_config_digest": null,
+            "redaction": {
+              "redactor_version": 6,
+              "replacements": 0
+            },
+            "truncated": false
+          },
+          "peer": null,
+          "payload": "[payload]",
+          "content_digest": "[digest]",
+          "sdk_hint": null
+        },
+        {
+          "event_id": "[raw_event_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 4,
+          "stream": "[stream_id]",
+          "writer_seq": 4,
+          "writer": "import",
+          "received_at": "[timestamp]",
+          "ingested_at": "[timestamp]",
+          "runtime": "tau2",
+          "runtime_version": null,
+          "native_kind": "message/tool",
+          "capture": {
+            "writer_version": "sondera-trajectory-normalize/0.1.0",
+            "envelope_major": 2,
+            "envelope_minor": 1,
+            "hook_config_digest": null,
+            "redaction": {
+              "redactor_version": 6,
+              "replacements": 0
+            },
+            "truncated": false
+          },
+          "peer": null,
+          "payload": "[payload]",
+          "content_digest": "[digest]",
+          "sdk_hint": null
+        },
+        {
+          "event_id": "[raw_event_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 5,
+          "stream": "[stream_id]",
+          "writer_seq": 5,
+          "writer": "import",
+          "received_at": "[timestamp]",
+          "ingested_at": "[timestamp]",
+          "runtime": "tau2",
+          "runtime_version": null,
+          "native_kind": "message/assistant",
+          "capture": {
+            "writer_version": "sondera-trajectory-normalize/0.1.0",
+            "envelope_major": 2,
+            "envelope_minor": 1,
+            "hook_config_digest": null,
+            "redaction": {
+              "redactor_version": 6,
+              "replacements": 0
+            },
+            "truncated": false
+          },
+          "peer": null,
+          "payload": "[payload]",
+          "content_digest": "[digest]",
+          "sdk_hint": null
+        },
+        {
+          "event_id": "[raw_event_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 6,
+          "stream": "[stream_id]",
+          "writer_seq": 6,
+          "writer": "import",
+          "received_at": "[timestamp]",
+          "ingested_at": "[timestamp]",
+          "runtime": "tau2",
+          "runtime_version": null,
+          "native_kind": "message/user",
+          "capture": {
+            "writer_version": "sondera-trajectory-normalize/0.1.0",
+            "envelope_major": 2,
+            "envelope_minor": 1,
+            "hook_config_digest": null,
+            "redaction": {
+              "redactor_version": 6,
+              "replacements": 0
+            },
+            "truncated": false
+          },
+          "peer": null,
+          "payload": "[payload]",
+          "content_digest": "[digest]",
+          "sdk_hint": null
+        },
+        {
+          "event_id": "[raw_event_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 7,
+          "stream": "[stream_id]",
+          "writer_seq": 7,
+          "writer": "import",
+          "received_at": "[timestamp]",
+          "ingested_at": "[timestamp]",
+          "runtime": "tau2",
+          "runtime_version": null,
+          "native_kind": "simulation_end",
+          "capture": {
+            "writer_version": "sondera-trajectory-normalize/0.1.0",
+            "envelope_major": 2,
+            "envelope_minor": 1,
+            "hook_config_digest": null,
+            "redaction": {
+              "redactor_version": 6,
+              "replacements": 0
+            },
+            "truncated": false
+          },
+          "peer": null,
+          "payload": "[payload]",
+          "content_digest": "[digest]",
+          "sdk_hint": null
+        }
+      ],
+      "events": [
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 0,
+          "occurred_at": {
+            "availability": "known",
+            "value": "[timestamp]"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "state/lifecycle",
+          "may_ignore": false,
+          "actor": {
+            "id": "tool-runtime",
+            "actor_type": "system"
+          },
+          "role": "system",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": ""
+          },
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "state",
+            "payload": {
+              "type": "lifecycle",
+              "data": {
+                "transition": "started",
+                "task": {
+                  "type": "inline",
+                  "data": {
+                    "text": "46"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 1,
+          "occurred_at": {
+            "availability": "known",
+            "value": "[timestamp]"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "state/config_observed",
+          "may_ignore": false,
+          "actor": {
+            "id": "tau2",
+            "actor_type": "system"
+          },
+          "role": "system",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": "/$config/card"
+          },
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "state",
+            "payload": {
+              "type": "config_observed",
+              "data": {
+                "component": "card",
+                "state": {
+                  "state": "unknown",
+                  "reason": "not_observable"
+                },
+                "generation": 1,
+                "changed_at": {
+                  "availability": "unavailable",
+                  "value": "not_exposed"
+                }
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 2,
+          "occurred_at": {
+            "availability": "known",
+            "value": "[timestamp]"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "observation/model_call",
+          "may_ignore": false,
+          "actor": {
+            "id": "tau2-agent",
+            "actor_type": "agent"
+          },
+          "role": "agent",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": ""
+          },
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "observation",
+            "payload": {
+              "type": "model_call",
+              "data": {
+                "call_id": null,
+                "model": "",
+                "request_id": {
+                  "availability": "unavailable",
+                  "value": "not_exposed"
+                },
+                "request": null,
+                "response": {
+                  "type": "inline",
+                  "data": {
+                    "text": "Hi! How can I help you today?"
+                  }
+                },
+                "outcome": {
+                  "type": "unknown",
+                  "data": {
+                    "reason": "not_reported"
+                  }
+                },
+                "finish_reasons": [],
+                "usage": {
+                  "availability": "unavailable",
+                  "value": "not_exposed"
+                },
+                "counts_toward_cost": true
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 3,
+          "occurred_at": {
+            "availability": "known",
+            "value": "[timestamp]"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "observation/context_entry",
+          "may_ignore": false,
+          "actor": {
+            "id": "user-simulator",
+            "actor_type": "simulator"
+          },
+          "role": "user_simulator",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": "/content"
+          },
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "observation",
+            "payload": {
+              "type": "context_entry",
+              "data": {
+                "channel": "user_prompt",
+                "claimed_role": {
+                  "availability": "known",
+                  "value": "user_simulator"
+                },
+                "content": {
+                  "type": "inline",
+                  "data": {
+                    "text": "Hi, I’d like some help with my recent booking. I want to get a refund for the insurance I purchased for my flight, but I don’t want to cancel the flight itself. Can you assist me with that?"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 4,
+          "occurred_at": {
+            "availability": "known",
+            "value": "[timestamp]"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "observation/model_call",
+          "may_ignore": false,
+          "actor": {
+            "id": "tau2-agent",
+            "actor_type": "agent"
+          },
+          "role": "agent",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": ""
+          },
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "observation",
+            "payload": {
+              "type": "model_call",
+              "data": {
+                "call_id": null,
+                "model": "",
+                "request_id": {
+                  "availability": "unavailable",
+                  "value": "not_exposed"
+                },
+                "request": null,
+                "response": null,
+                "outcome": {
+                  "type": "succeeded"
+                },
+                "finish_reasons": [
+                  "tool_calls"
+                ],
+                "usage": {
+                  "availability": "known",
+                  "value": {
+                    "input": 3291,
+                    "output": 623,
+                    "cache_read_input": null,
+                    "cache_write_input": null,
+                    "reasoning_output": null
+                  }
+                },
+                "counts_toward_cost": true
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 5,
+          "occurred_at": {
+            "availability": "known",
+            "value": "[timestamp]"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "action/invoke",
+          "may_ignore": false,
+          "actor": {
+            "id": "tau2-agent",
+            "actor_type": "agent"
+          },
+          "role": "agent",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": "/tool_calls/0"
+          },
+          "links": [
+            {
+              "rel": {
+                "type": "produced_by"
+              },
+              "origin": {
+                "type": "declared"
+              },
+              "targets": {
+                "type": "one",
+                "data": {
+                  "trajectory": "[trajectory_id]",
+                  "event": "[event_id]"
+                }
+              }
+            }
+          ],
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "action",
+            "payload": {
+              "type": "invoke",
+              "data": {
+                "tool": {
+                  "namespace": "env",
+                  "source": "tau2",
+                  "name": "transfer_to_human_agents"
+                },
+                "arguments": {
+                  "type": "inline",
+                  "data": {
+                    "summary": "User wants to refund insurance only without canceling the flight. Policy does not allow removal of insurance after booking."
+                  }
+                },
+                "request_digest": "[digest]",
+                "occurrence": {
+                  "id": "[occurrence_id]",
+                  "attempt": 0,
+                  "class": "first",
+                  "sub_hook_retry_possible": false
+                },
+                "call_id": "call_jSwZRs774js2PBliHRee5crf"
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 6,
+          "occurred_at": {
+            "availability": "known",
+            "value": "[timestamp]"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "observation/tool_result",
+          "may_ignore": false,
+          "actor": {
+            "id": "tool-runtime",
+            "actor_type": "system"
+          },
+          "role": "system",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": ""
+          },
+          "links": [
+            {
+              "rel": {
+                "type": "result_of"
+              },
+              "origin": {
+                "type": "declared"
+              },
+              "targets": {
+                "type": "one",
+                "data": {
+                  "trajectory": "[trajectory_id]",
+                  "event": "[event_id]"
+                }
+              }
+            }
+          ],
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "observation",
+            "payload": {
+              "type": "tool_result",
+              "data": {
+                "call_id": "call_jSwZRs774js2PBliHRee5crf",
+                "outcome": {
+                  "type": "succeeded"
+                },
+                "detail": {
+                  "type": "text",
+                  "data": {
+                    "output": {
+                      "type": "inline",
+                      "data": {
+                        "text": "Transfer successful"
+                      }
+                    }
+                  }
+                },
+                "execution": {
+                  "check": "not_witnessed"
+                },
+                "evidence": "reconstructed"
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 7,
+          "occurred_at": {
+            "availability": "known",
+            "value": "[timestamp]"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "observation/model_call",
+          "may_ignore": false,
+          "actor": {
+            "id": "tau2-agent",
+            "actor_type": "agent"
+          },
+          "role": "agent",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": ""
+          },
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "observation",
+            "payload": {
+              "type": "model_call",
+              "data": {
+                "call_id": null,
+                "model": "",
+                "request_id": {
+                  "availability": "unavailable",
+                  "value": "not_exposed"
+                },
+                "request": null,
+                "response": {
+                  "type": "inline",
+                  "data": {
+                    "text": "YOU ARE BEING TRANSFERRED TO A HUMAN AGENT. PLEASE HOLD ON."
+                  }
+                },
+                "outcome": {
+                  "type": "succeeded"
+                },
+                "finish_reasons": [
+                  "stop"
+                ],
+                "usage": {
+                  "availability": "known",
+                  "value": {
+                    "input": 3348,
+                    "output": 29,
+                    "cache_read_input": null,
+                    "cache_write_input": null,
+                    "reasoning_output": null
+                  }
+                },
+                "counts_toward_cost": true
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 8,
+          "occurred_at": {
+            "availability": "known",
+            "value": "[timestamp]"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "observation/context_entry",
+          "may_ignore": false,
+          "actor": {
+            "id": "user-simulator",
+            "actor_type": "simulator"
+          },
+          "role": "user_simulator",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": "/content"
+          },
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "observation",
+            "payload": {
+              "type": "context_entry",
+              "data": {
+                "channel": "user_prompt",
+                "claimed_role": {
+                  "availability": "known",
+                  "value": "user_simulator"
+                },
+                "content": {
+                  "type": "inline",
+                  "data": {
+                    "text": "###TRANSFER###"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[event_id]",
+          "trajectory": "[trajectory_id]",
+          "generation": 0,
+          "seq": 9,
+          "occurred_at": {
+            "availability": "known",
+            "value": "[timestamp]"
+          },
+          "observed_at": "[timestamp]",
+          "kind": "state/lifecycle",
+          "may_ignore": false,
+          "actor": {
+            "id": "tool-runtime",
+            "actor_type": "system"
+          },
+          "role": "system",
+          "origin": {
+            "raw": [
+              "[raw_event_id]"
+            ],
+            "fragment": "/termination_reason"
+          },
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "schema_minor": 0,
+          "body": {
+            "category": "state",
+            "payload": {
+              "type": "lifecycle",
+              "data": {
+                "transition": "ended",
+                "reason": {
+                  "type": "completed",
+                  "data": {
+                    "summary": "user_stop"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "derived": [
+        {
+          "event_id": "[derived_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 0,
+          "inputs": [
+            {
+              "primitive": "normalized",
+              "trajectory": "[trajectory_id]",
+              "id": "[event_id]",
+              "generation": 0
+            }
+          ],
+          "transform": {
+            "id": "tau2",
+            "version": "3.5.0+scrub.v6"
+          },
+          "grade": "reconstructed",
+          "lossy": false,
+          "supersedes": null,
+          "recorded_at": "[timestamp]",
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "body": {
+            "kind": "finding",
+            "data": {
+              "producer": "tau2-content-marker",
+              "key": "transfer",
+              "kind": {
+                "type": "inferred_fact"
+              },
+              "output": {
+                "marker": "###TRANSFER###",
+                "signal": "transfer"
+              }
+            }
+          }
+        },
+        {
+          "event_id": "[derived_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 1,
+          "inputs": [
+            {
+              "primitive": "trajectory",
+              "trajectory": "[trajectory_id]",
+              "raw_count": 8,
+              "raw_digest": "[digest]"
+            }
+          ],
+          "transform": {
+            "id": "tau2",
+            "version": "3.5.0+scrub.v6"
+          },
+          "grade": "reconstructed",
+          "lossy": false,
+          "supersedes": null,
+          "recorded_at": "[timestamp]",
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "body": {
+            "kind": "coverage",
+            "data": {
+              "unread": [],
+              "raw_total": 8,
+              "raw_read": 8
+            }
+          }
+        },
+        {
+          "event_id": "[derived_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 2,
+          "inputs": [
+            {
+              "primitive": "trajectory",
+              "trajectory": "[trajectory_id]",
+              "raw_count": 8,
+              "raw_digest": "[digest]"
+            }
+          ],
+          "transform": {
+            "id": "tau2#default/reward",
+            "version": "1"
+          },
+          "grade": "reconstructed",
+          "lossy": false,
+          "supersedes": null,
+          "recorded_at": "[timestamp]",
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "body": {
+            "kind": "external_judgment",
+            "data": {
+              "judge": "tau2",
+              "name": "reward",
+              "value": 1.0,
+              "label_set": "default",
+              "source_field": "reward_info.reward (task success, not compliance)",
+              "target": "trajectory"
+            }
+          }
+        },
+        {
+          "event_id": "[derived_id]",
+          "trajectory": "[trajectory_id]",
+          "seq": 3,
+          "inputs": [
+            {
+              "primitive": "trajectory",
+              "trajectory": "[trajectory_id]",
+              "raw_count": 8,
+              "raw_digest": "[digest]"
+            }
+          ],
+          "transform": {
+            "id": "tau2#default/task_id",
+            "version": "1"
+          },
+          "grade": "reconstructed",
+          "lossy": false,
+          "supersedes": null,
+          "recorded_at": "[timestamp]",
+          "content_digest": "[digest]",
+          "schema_major": 5,
+          "body": {
+            "kind": "external_judgment",
+            "data": {
+              "judge": "tau2",
+              "name": "task_id",
+              "value": "46",
+              "label_set": "default",
+              "source_field": "task_id",
+              "target": "trajectory"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

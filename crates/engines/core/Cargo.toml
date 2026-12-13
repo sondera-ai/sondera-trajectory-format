@@ -1,0 +1,25 @@
+[package]
+name = "stf-engine-core"
+version = "0.1.0"
+edition.workspace = true
+license = "Apache-2.0"
+publish = false
+repository = "https://github.com/sondera-ai/sondera-trajectory-format"
+description = "STF-native policy engine trait, canonical event projection, and evaluation outcome types over sondera-trajectory-record and sondera-shell-parse"
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+sondera-policy-engine-core = { workspace = true }
+sondera-shell = { workspace = true }
+sondera-shell-effect = { workspace = true }
+sondera-shell-parse = { workspace = true }
+sondera-trajectory-record = { workspace = true }
+sondera-trajectory-transcript = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["macros", "rt"] }
+
+[lints]
+workspace = true

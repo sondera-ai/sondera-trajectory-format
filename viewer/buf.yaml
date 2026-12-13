@@ -1,0 +1,4 @@
+version: v2
+modules:
+  - path: contracts
+  - path: third-party/proto

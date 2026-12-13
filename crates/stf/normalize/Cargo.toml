@@ -1,0 +1,21 @@
+[package]
+name = "sondera-trajectory-normalize"
+version = "0.1.0"
+edition.workspace = true
+publish = false
+license = "Apache-2.0"
+repository = "https://github.com/sondera-ai/sondera-trajectory-format"
+description = "Import, Export, and Normalizer traits, tool-call pairing, configuration tracking, and reconstruction recorder for trajectory records"
+keywords = ["sondera", "trajectory", "normalizer", "pairing", "export"]
+categories = ["data-structures", "parsing"]
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+sondera-trajectory-record = { workspace = true }
+sondera-trajectory-scrub = { workspace = true }
+sondera-trajectory-transcript = { workspace = true }
+thiserror = { workspace = true }
+
+[lints]
+workspace = true

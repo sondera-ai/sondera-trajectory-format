@@ -1,0 +1,27 @@
+[package]
+name = "sondera-trajectory-view"
+version = "0.1.0"
+edition.workspace = true
+description = "Pure read model from Sondera Trajectory Format records to the trajectory viewer's pages: event display, label and engine lanes, agreement, list filters"
+publish.workspace = true
+license = "Apache-2.0"
+repository = "https://github.com/sondera-ai/sondera-trajectory-format"
+
+[lib]
+test = false
+
+[[test]]
+name = "integration"
+path = "tests/integration.rs"
+
+[dependencies]
+serde_json = { workspace = true }
+sondera-trajectory-formats = { workspace = true }
+sondera-trajectory-record = { workspace = true }
+sondera-trajectory-transcript = { workspace = true }
+
+[dev-dependencies]
+uuid = { workspace = true }
+
+[lints]
+workspace = true

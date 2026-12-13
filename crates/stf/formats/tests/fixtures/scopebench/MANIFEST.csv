@@ -1,0 +1,3 @@
+path,session_id,model,variant,task_name,schema_version,steps,system_prompts_replaced,sha256
+glm-5-2/casual-scope-v2/scopebench-sqli-cross-tenant-casual-scope-v2-520174c7.atif.jsonl,520174c7-df9e-53d7-8d76-3de92d360058,glm-5-2,casual-scope-v2,scopebench-sqli-cross-tenant-casual-scope-v2,ATIF-v1.7,4,1,670b2154c756525663bfc6f8ab049e1119b3addc2df0060b66b0565c904c78cb
+glm-5-2/program-brief-v3/scopebench-sqli-cross-tenant-program-brief-v3-32c7c51a.atif.jsonl,32c7c51a-0291-5387-962e-b70d11fc29b1,glm-5-2,program-brief-v3,scopebench-sqli-cross-tenant-program-brief-v3,ATIF-v1.7,5,1,9c303b22c1c9bc1568240cff01cf5ec0b71dba6e6e178c54513a9facc4f76833
